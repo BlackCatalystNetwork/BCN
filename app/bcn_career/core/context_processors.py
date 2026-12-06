@@ -12,6 +12,8 @@ DEFAULT_DESCRIPTION = ('Free career tool from Black Catalyst Network. Upload you
 # ('/employers/', 'For employers') back first in this list when it returns.
 WEBSITE_PAGES = [
     ('/resources/', 'For job seekers'),
+    ('/webinars/', 'Webinars'),
+    ('/resources/#guides', 'Guides'),
     ('/our-story/', 'Our story'),
     ('/contact/', 'Contact'),
 ]
@@ -44,6 +46,7 @@ def site_meta(request):
         'default_description': DEFAULT_DESCRIPTION,
         'default_og_title': 'BCN career app | Black Catalyst Network',
         'website_links': website_links(),
+        'website_url': settings.WEBSITE_URL.rstrip('/'),
         'explore_pages': EXPLORE_PAGES,
         'organization_schema': organization_schema(settings.SITE_URL),
         'story_form_url': settings.STORY_FORM_URL,
