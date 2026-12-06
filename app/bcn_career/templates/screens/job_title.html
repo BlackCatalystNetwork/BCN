@@ -42,6 +42,10 @@
     <h2 class="text-bcn-navy font-bold text-xl mb-3">Look up another title</h2>
     {% include "components/title_search.html" %}
 
+    <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 mb-6 text-sm">
+      <a href="{% url 'resume_check' %}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Free resume check</a>
+      <a href="{{ website_url }}/resources/how-to-convert-your-nigerian-resume-to-canadian-format/" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Canadian resume guide</a>
+    </div>
     <div class="flex justify-center">{% include "components/share_page.html" %}</div>
   </div>
 </div>
