@@ -101,6 +101,26 @@ class RetentionTests(MediaTestCase):
         self.assertEqual(sp.extracted_skills, ['Excel'])
 
 
+class OrphanResumeTests(MediaTestCase):
+    """Deleting a member or a skill profile any other way (e.g. the admin) still removes the file."""
+    def _profile(self):
+        u = User.objects.create_user('c@x.ca', 'c@x.ca', 'longpass123')
+        sp = SkillProfile.objects.create(user=u, source='resume_upload')
+        sp.resume_file.save('r.pdf', ContentFile(b'%PDF-1.4'))
+        return u, sp, sp.resume_file.path
+
+    def test_deleting_the_user_removes_the_file(self):
+        u, sp, path = self._profile()
+        u.delete()
+        self.assertFalse(os.path.exists(path))
+
+    def test_deleting_the_skill_profile_removes_the_file(self):
+        u, sp, path = self._profile()
+        sp.delete()
+        self.assertFalse(os.path.exists(path))
+        self.assertTrue(User.objects.filter(pk=u.pk).exists())
+
+
 class UploadValidationTests(MediaTestCase):
     def setUp(self):
         super().setUp()
