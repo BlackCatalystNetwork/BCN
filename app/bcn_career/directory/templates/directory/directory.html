@@ -75,7 +75,7 @@
 
     <nav aria-label="Employer lists" class="flex gap-1 overflow-x-auto border-b border-bcn-line mb-4 text-sm">
       {% for v in views %}
-      <a href="?{{ v.query }}" class="whitespace-nowrap min-h-11 inline-flex items-center px-3 border-b-2 font-medium transition-colors {% if v.key == f.view %}border-bcn-green text-bcn-navy{% else %}border-transparent text-slate-600 hover:text-bcn-navy{% endif %}"{% if v.key == f.view %} aria-current="page"{% endif %}>{{ v.label }}<span class="ml-1.5 text-xs text-slate-500">{{ v.count|floatformat:"0g" }}</span></a>
+      <a href="?{{ v.query }}" class="whitespace-nowrap min-h-11 inline-flex items-center px-3 border-b-2 font-medium transition-colors {% if v.key == f.view %}border-bcn-green text-bcn-navy{% else %}border-transparent text-slate-600 hover:text-bcn-navy{% endif %}"{% if v.key == f.view %} aria-current="page"{% endif %}>{{ v.label }}<span class="ml-1.5 text-xs text-slate-600">{{ v.count|floatformat:"0g" }}</span></a>
       {% endfor %}
     </nav>
 
@@ -87,7 +87,7 @@
       <article class="bg-white border border-bcn-line rounded-xl p-4 flex flex-col gap-2 min-w-0">
         <div>
           <h2 class="text-bcn-navy font-semibold leading-snug break-words">{{ e.name }}</h2>
-          <p class="text-xs text-slate-500">{{ e.place }}</p>
+          <p class="text-xs text-slate-600">{{ e.place }}</p>
         </div>
         <div class="flex flex-wrap gap-1.5 text-xs">
           {% if e.openings %}<span class="rounded px-2 py-0.5 bg-bcn-green/10 text-bcn-green-dark font-semibold">Hiring now · {{ e.openings }} opening{{ e.openings|pluralize }}{% if e.remote_openings %} ({{ e.remote_openings }} remote){% endif %}</span>{% endif %}
@@ -98,7 +98,7 @@
         {% if e.industry %}<p class="text-sm text-slate-700">{{ e.industry }}</p>{% endif %}
         {% if e.description %}<p class="text-sm text-slate-600">{{ e.description }}</p>{% endif %}
         {% if e.work_sites %}<p class="text-sm text-bcn-navy border-l-2 border-bcn-gold pl-2">Work sites: {{ e.work_sites }}</p>{% endif %}
-        {% if e.area_labels %}<p class="text-xs text-slate-500">Fits: {{ e.area_labels|join:" · " }}</p>{% endif %}
+        {% if e.area_labels %}<p class="text-xs text-slate-600">Fits: {{ e.area_labels|join:" · " }}</p>{% endif %}
         <div class="mt-auto pt-1">
           {% if e.careers_url %}
           <a href="{{ e.careers_url }}" target="_blank" rel="noopener" class="inline-flex items-center min-h-11 text-sm font-semibold text-bcn-green hover:underline">Careers page<span class="sr-only"> (opens in new tab)</span></a>
@@ -121,7 +121,7 @@
     </nav>
     {% endif %}
 
-    <div class="mt-10 space-y-2 text-xs text-slate-500">
+    <div class="mt-10 space-y-2 text-xs text-slate-600">
       <p>Hiring now means BCN saw openings from this employer in job alerts from {{ hiring_seen }}. Always check the employer's own careers page and apply there. BCN is not connected to these employers.</p>
       <p>Contains information licensed under the Open Government Licence – Canada.</p>
     </div>

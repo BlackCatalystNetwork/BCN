@@ -19,13 +19,13 @@
         <a href="{% url 'resume_template' %}" target="_blank" rel="noopener" class="font-semibold underline">resume template<span class="sr-only"> (opens in new tab)</span></a> and upload it again.</p>
     </div>
     {% endif %}
-    <h2 class="text-2xl font-bold text-bcn-navy mb-6">{% if skills %}Untick any skill you don't have{% else %}Add your skills{% endif %}</h2>
+    <h1 class="text-2xl font-bold text-bcn-navy mb-6">{% if skills %}Untick any skill you don't have{% else %}Add your skills{% endif %}</h1>
 
     <form method="post">
       {% csrf_token %}
       <div class="flex flex-wrap gap-2 mb-8" id="skill-chips">
         {% for skill in skills %}
-        <label class="inline-flex items-center gap-1.5 max-w-full min-h-11 break-words px-3.5 py-2 rounded-full text-sm font-medium border border-slate-200 bg-slate-100 text-slate-600 line-through cursor-pointer transition-colors has-[:checked]:bg-bcn-leaf/15 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green has-[:checked]:no-underline">
+        <label class="inline-flex items-center gap-1.5 max-w-full min-h-11 break-words px-3.5 py-2 rounded-full text-sm font-medium border border-slate-200 bg-slate-100 text-slate-600 line-through cursor-pointer transition-colors has-[:checked]:bg-bcn-leaf/15 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green-dark has-[:checked]:no-underline">
           <input type="checkbox" name="skills" value="{{ skill }}" checked class="sr-only">
           <svg class="w-3.5 h-3.5 check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
           <span class="min-w-0 break-words">{{ skill }}</span>

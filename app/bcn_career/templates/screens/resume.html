@@ -4,7 +4,7 @@
 {% block content %}
 <div class="min-h-screen flex flex-col items-center justify-center px-6 animate-fade-in">
   <div class="w-full max-w-lg">
-    <h2 class="text-2xl font-bold text-bcn-navy mb-8 text-center">Share your experience</h2>
+    <h1 class="text-2xl font-bold text-bcn-navy mb-8 text-center">Share your experience</h1>
 
     <details class="bg-white border border-bcn-line rounded-xl mb-6">
       <summary class="p-4 text-sm font-semibold text-bcn-navy cursor-pointer">What happens to your resume</summary>
@@ -25,7 +25,7 @@
     <!-- Upload mode -->
     <div id="upload-section" class="space-y-4">
       {% if uploads_left == 0 %}
-      <p class="text-sm text-slate-700 bg-white border border-bcn-line rounded-xl p-4">You've used both of your resume uploads. Answer a few questions below instead, or email <a href="mailto:info@blackcatalystnetwork.ca" class="text-bcn-green hover:underline">info@blackcatalystnetwork.ca</a> if you need to upload a new resume.</p>
+      <p class="text-sm text-slate-700 bg-white border border-bcn-line rounded-xl p-4">You've used both of your resume uploads. Answer a few questions below instead, or email <a href="mailto:info@blackcatalystnetwork.ca" class="text-bcn-green underline">info@blackcatalystnetwork.ca</a> if you need to upload a new resume.</p>
       {% else %}
       {% if uploads_left == 1 %}<p class="text-sm text-slate-600">You have 1 resume upload left.</p>{% endif %}
       <form method="post" enctype="multipart/form-data" id="upload-form">
@@ -70,7 +70,7 @@
       </form>
       {% endif %}
       <p class="text-sm text-center mt-3">
-        <a href="{% url 'resume_template' %}" target="_blank" rel="noopener" class="text-bcn-green font-medium hover:underline">Resume template<span class="sr-only"> (opens in new tab)</span></a></p>
+        <a href="{% url 'resume_template' %}" target="_blank" rel="noopener" class="text-bcn-green font-medium underline">Resume template<span class="sr-only"> (opens in new tab)</span></a></p>
 
       <div class="relative my-6">
         <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-bcn-line"></div></div>

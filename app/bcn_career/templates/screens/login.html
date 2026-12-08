@@ -5,7 +5,7 @@
 {% block content %}
 <div class="min-h-screen flex flex-col items-center justify-center px-6 animate-fade-in">
   <div class="w-full max-w-md">
-    <h2 class="text-2xl font-bold text-bcn-navy mb-8">Sign in</h2>
+    <h1 class="text-2xl font-bold text-bcn-navy mb-8">Sign in</h1>
 
     {% if error %}
     <div class="bg-red-50 border border-red-200 rounded-xl p-4 mb-6">
@@ -33,7 +33,7 @@
     </form>
 
     <p class="text-center text-sm text-slate-600 mt-6">
-      Don't have an account? <a href="{% url 'register' %}" class="text-bcn-green hover:underline">Create one</a>
+      Don't have an account? <a href="{% url 'register' %}" class="text-bcn-green underline">Create one</a>
     </p>
   </div>
 </div>
