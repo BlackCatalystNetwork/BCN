@@ -3,6 +3,8 @@ from datetime import timedelta
 
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 from django.utils import timezone
 from django.contrib.auth.models import User
 
@@ -162,6 +164,14 @@ class SkillProfile(models.Model):
 
     def __str__(self):
         return f"Profile for {self.user.username} ({self.source})"
+
+
+@receiver(post_delete, sender=SkillProfile)
+def _remove_resume_file(sender, instance, **kwargs):
+    """A resume leaves the disk with its row, however the row goes (admin, cascade from a deleted
+    user, a script), not only through delete_member and the 6-month purge (live audit, 2026-12-08)."""
+    if instance.resume_file:
+        instance.resume_file.delete(save=False)
 
 
 class GapReport(models.Model):
