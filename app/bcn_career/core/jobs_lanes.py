@@ -408,6 +408,22 @@ LANE_JOBS = [
                              'Apply to food processors and plants'],
      'max_score_without_cert': 85},
 
+    # Regulatory work outside finance (Banks, 2026-12-09: a tester whose Health Canada NHP and food
+    # protein-claim compliance work had no lane, so the matcher read it as finance compliance).
+    # No market-scan entry yet: the October 2026 scan covered the 49 lanes then seeded.
+    {'id': 'regulatory_affairs_associate', 'sector': 'science_agriculture',
+     'title': 'Regulatory Affairs Associate', 'tier': 3,
+     'core_skills': ['Regulatory compliance', 'HACCP', 'Food safety', 'Quality audits', 'Record keeping'],
+     'supporting_skills': ['Root cause analysis', 'Report writing', 'Stakeholder communication'],
+     'missing_certifications': [],
+     'terminology_gap': '"Regulatory Affairs Officer" abroad = "Regulatory Affairs Associate" in Canada. '
+                        'Health Canada Natural Health Product (NHP) and food labelling work fits here; '
+                        'financial compliance work maps to Compliance Officer instead.',
+     'recommended_actions': ['Learn Health Canada NHP and food labelling rules from the Health Canada guidance pages',
+                             'Take a HACCP certification course',
+                             'Apply to food, natural health product and pharmaceutical manufacturers'],
+     'max_score_without_cert': 100},
+
     # ── Creative, Language & Media ──
     {'id': 'graphic_designer', 'sector': 'creative_language', 'title': 'Graphic Designer', 'tier': 3,
      'core_skills': ['Adobe Creative Suite', 'Layout design', 'Branding', 'Typography', 'Design portfolio'],

@@ -24,10 +24,10 @@ class LaneTests(TestCase):
             self.assertEqual(SECTOR_STATUS[s], 'complete')
             self.assertTrue(JobTitle.objects.filter(sector=s).exists(), s)
 
-    def test_49_roles_seeded_and_trades_stay_out(self):
+    def test_50_roles_seeded_and_trades_stay_out(self):
         ids = {j['id'] for j in LANE_JOBS}
-        self.assertEqual(len(ids), 49)
-        self.assertEqual(JobTitle.objects.filter(id__in=ids).count(), 49)
+        self.assertEqual(len(ids), 50)
+        self.assertEqual(JobTitle.objects.filter(id__in=ids).count(), 50)
         self.assertFalse(ids & TRADES)
         self.assertFalse(JobTitle.objects.filter(id__in=TRADES).exists())
 
@@ -60,3 +60,10 @@ class LaneTests(TestCase):
         self.assertEqual(normalize_title('Medical Laboratory Scientist')['job_ids'][0],
                          'medical_laboratory_technologist')
         self.assertEqual(normalize_title('Information Security Officer')['job_ids'][0], 'cybersecurity_analyst')
+
+    def test_regulatory_skills_match_the_new_lane(self):
+        # Banks, 2026-12-09: a manufacturing / regulatory resume had no lane to match,
+        # so its skills matched nothing outside IT and finance
+        skills = ['Regulatory compliance', 'HACCP', 'Food safety', 'Quality audits', 'Record keeping']
+        ids = [r['job'].id for r in get_results_for_user(skills, ['science_agriculture'])]
+        self.assertIn('regulatory_affairs_associate', ids)

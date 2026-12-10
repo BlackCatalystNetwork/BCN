@@ -161,13 +161,38 @@ def _not_shown(skills, rest):
     return [s for s in skills if not re.search(r'(?<![a-z0-9])' + re.escape(s.lower()) + r'(?![a-z0-9])', rest)]
 
 
+# Words a duty starts with, never a job title ("Managed compliance with Health Canada rules"
+# is a duty, not a title). Title words that look like verbs ("Lead", "Head") are not in this list.
+DUTY_VERBS = {
+    'managed', 'led', 'ensured', 'coordinated', 'handled', 'supported', 'provided', 'worked',
+    'developed', 'implemented', 'reviewed', 'prepared', 'monitored', 'maintained', 'oversaw',
+    'supervised', 'conducted', 'performed', 'assisted', 'created', 'built', 'improved', 'reduced',
+    'increased', 'trained', 'delivered', 'achieved', 'established', 'introduced', 'responsible',
+    'managing', 'leading', 'ensuring', 'coordinating', 'handling', 'supporting', 'providing',
+    'developing', 'implementing', 'reviewing', 'preparing', 'monitoring',
+}
+
+
 def _title_notes(experience_lines):
-    """Canadian names for job titles in the experience section, from the app's title table."""
+    """Canadian names for job titles in the experience section, from the app's title table.
+
+    Only lines that look like a title line are checked. A title line names the job with its
+    employer or dates ("Relationship Officer, First Bank, 2019 to 2025"), or stands alone as a
+    few words with no full stop ("Relationship Officer"). A duty bullet is a sentence on its
+    own line ("Canada protein claim compliance."), or starts with a duty verb ("Managed
+    compliance, audits and reporting"), and is never a title, however short it is.
+    """
     notes = []
     for line in experience_lines:
         if not line.strip() or len(line.split()) > 10:
             continue
-        title = re.split(r',|\||–|—|\s-\s|\bat\b|\(|\d', line, maxsplit=1)[0].strip()
+        parts = re.split(r',|\||–|—|\s-\s|\bat\b|\(|\d', line, maxsplit=1)
+        title = parts[0].strip()
+        has_remainder = len(parts) > 1 and parts[1].strip() != ''
+        if not has_remainder and (len(title.split()) > 4 or line.strip().endswith('.')):
+            continue
+        if title.split() and title.split()[0].lower() in DUTY_VERBS:
+            continue
         found = normalize_title(title) if title else None
         # Only titles Canada usually names differently; "same title" and "used in Canada too" add nothing here
         if (found and 'same title in Canada' not in found['note'] and 'used in Canada too' not in found['note']

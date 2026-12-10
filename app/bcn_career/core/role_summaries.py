@@ -514,6 +514,11 @@ ROLE_INFO = {
         'Makes sure food is produced, stored and served safely by setting checks and training staff in food '
         'handling rules.',
         ['Inspect processes and records for food safety', 'Train staff in safe handling', 'Investigate problems and agree fixes']),
+    'regulatory_affairs_associate': (
+        'Makes sure products meet Health Canada and food safety rules before they reach customers, by checking '
+        'labels, claims and records.',
+        ['Check product labels and claims against Health Canada rules', 'Keep compliance records and prepare submissions',
+         'Work with production and quality teams to fix problems']),
 
     # Creative, language & media
     'graphic_designer': (

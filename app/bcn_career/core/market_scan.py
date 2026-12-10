@@ -1,4 +1,5 @@
-"""Market scan, October 22, 2026 (Banks): 251 live Canadian postings for the 49 roles in jobs_lanes.py,
+"""Market scan, October 22, 2026 (Banks): 251 live Canadian postings for 49 of the 50 roles in jobs_lanes.py
+(the Regulatory Affairs Associate lane, added 2026-12-09, has no scan entry yet),
 from Canada Job Bank first, then Indeed Canada and LinkedIn public listings (3-8 per role).
 
 seed_jobs applies these on top of each role's definition. What changes:

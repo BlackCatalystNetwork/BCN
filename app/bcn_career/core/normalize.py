@@ -262,7 +262,8 @@ TITLE_EQUIVALENTS = [
     (['machine operator', 'production operator', 'plant operator'],
      'Machine Operator or Production Operator',
      ['machine_operator']),
-    (['quality control officer', 'quality control inspector', 'qc officer', 'qc analyst', 'quality inspector'],
+    (['quality control officer', 'quality control inspector', 'qc officer', 'qc analyst', 'quality inspector',
+      'quality assurance officer', 'qa officer'],
      'Quality Control Inspector (Manufacturing)',
      ['manufacturing_quality_inspector', 'food_safety_specialist']),
     (['production manager', 'production officer', 'production supervisor', 'shift supervisor'],
@@ -321,6 +322,13 @@ TITLE_EQUIVALENTS = [
     (['food safety officer', 'food scientist', 'food technologist'],
      'Food Safety / Quality Specialist',
      ['food_safety_specialist', 'manufacturing_quality_inspector']),
+    # Regulatory work outside finance (Banks, 2026-12-09: a tester whose Health Canada NHP and food
+    # protein-claim compliance work was wrongly mapped to the finance "Compliance Officer or AML Analyst"
+    # entry). Financial compliance still maps to Compliance Officer, not here.
+    (['regulatory affairs officer', 'regulatory affairs associate', 'regulatory affairs specialist',
+      'regulatory affairs manager', 'regulatory affairs coordinator', 'regulatory affairs'],
+     'Regulatory Affairs Associate',
+     ['regulatory_affairs_associate', 'food_safety_specialist', 'manufacturing_quality_inspector']),
     (['graphic designer', 'graphics designer', 'graphic artist'],
      'Graphic Designer',
      ['graphic_designer']),
@@ -650,6 +658,15 @@ TITLE_EQUIVALENTS = [
      ['teacher_educator', 'training_coordinator'],
      '"{original}" maps to Teacher / Educator (needs provincial certification) '
      'or Training Coordinator in Canada.'),
+    # Lanes whose Canadian title is the same as the foreign one (Banks, 2026-12-09: title-table
+    # cross-check against the lanes). The resume check skips "same title" notes; these exist so
+    # the matcher and the "What's my job called in Canada?" tool find the lane.
+    (['operations analyst'],
+     'Operations Analyst',
+     ['operations_analyst']),
+    (['research assistant'],
+     'Research Assistant',
+     ['research_assistant']),
 ]
 
 # Abbreviations in a title, expanded before matching ("Snr. RO" -> "senior relationship officer").
@@ -1324,6 +1341,9 @@ def _has_phrase(haystack, phrase):
     return re.search(r'(^| )' + re.escape(phrase) + r'( |$)', haystack) is not None
 
 
+# A one-word pattern only matches a title-like input (see find_title).
+TITLE_WORD_LIMIT = 3
+
 _PATTERNS = sorted(
     ((_clean(p), i) for i, entry in enumerate(TITLE_EQUIVALENTS) for p in entry[0]),
     key=lambda x: len(x[0]), reverse=True,
@@ -1331,11 +1351,20 @@ _PATTERNS = sorted(
 
 
 def find_title(title):
-    """Index into TITLE_EQUIVALENTS of the entry a title matches, or None."""
+    """Index into TITLE_EQUIVALENTS of the entry a title matches, or None.
+
+    A one-word pattern is a field or an activity as often as a title ("compliance",
+    "banking", "audit"), so it only matches a short input that reads like a title.
+    Longer text is a duty or a sentence, not a title: "Canada protein claim
+    compliance." must not map to Compliance Officer or AML Analyst.
+    """
     cleaned = _expand_abbreviations(_clean(title))
     if not cleaned:
         return None
+    words = len(cleaned.split())
     for pattern, i in _PATTERNS:
+        if ' ' not in pattern and words > TITLE_WORD_LIMIT:
+            continue
         if _has_phrase(cleaned, pattern):
             return i
     return None
