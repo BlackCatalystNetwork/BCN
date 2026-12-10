@@ -6,3 +6,11 @@ document.addEventListener('click', function (e) {
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') document.querySelectorAll('details[data-menu][open]').forEach(function (d) { d.open = false; });
 });
+// Keep aria-expanded in step with each menu, so assistive tech knows its state.
+// The toggle event also fires when a menu is closed from the handlers above.
+document.querySelectorAll('details[data-menu]').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    var s = d.querySelector('summary');
+    if (s) s.setAttribute('aria-expanded', d.open ? 'true' : 'false');
+  });
+});
