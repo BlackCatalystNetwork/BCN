@@ -405,3 +405,29 @@ class NewsletterSubscriber(models.Model):
 
     def __str__(self):
         return f"{self.email} ({'subscribed' if self.is_subscribed else 'unsubscribed'})"
+
+
+class PageViewDaily(models.Model):
+    """First-party page-view counts (Banks, 2026-12-10): one row per page per day.
+
+    This is the app's own analytics, so members are never tracked by a third
+    party. Privacy is by construction: the only things stored are the path, the
+    date and the count. No IP addresses, user IDs, user agents or query strings
+    (a query string can carry a token, so it is stripped before counting).
+    Banks reads the totals in admin to see which pages members actually open —
+    in particular the two employer pages, for the merge decision.
+    """
+    path = models.CharField(max_length=500, help_text="Page path, without any query string")
+    date = models.DateField()
+    count = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['-date', '-count', 'path']
+        verbose_name = 'page view (daily)'
+        verbose_name_plural = 'page views (daily)'
+        constraints = [
+            models.UniqueConstraint(fields=['path', 'date'], name='unique_page_view_per_day'),
+        ]
+
+    def __str__(self):
+        return f"{self.path} — {self.date}: {self.count}"

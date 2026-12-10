@@ -1,0 +1,20 @@
+{% extends "admin/change_list.html" %}
+{% block content %}
+{% if page_view_totals_30d %}
+<div class="module">
+  <h2>Page totals, last 30 days (since {{ page_view_totals_since }})</h2>
+  <table>
+    <thead>
+      <tr><th>Page</th><th>Visits</th></tr>
+    </thead>
+    <tbody>
+      {% for row in page_view_totals_30d %}
+      <tr><td>{{ row.path }}</td><td>{{ row.total }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p>Counts are visits to each page, with no personal data behind them. The daily rows below are the same counts broken down by day.</p>
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}
