@@ -44,6 +44,36 @@ class NormalizeTitleTests(SimpleTestCase):
         self.assertIn('NCA assessment', note)
         self.assertNotIn('usually called', note)
 
+    def test_bare_generic_words_do_not_match_duty_text(self):
+        # Banks, 2026-12-09: a tester's duty bullets about Health Canada NHP and food
+        # protein-claim compliance were read as the finance title "Compliance Officer"
+        for text in ('Canada protein claim compliance.',
+                     'customer technical requirements and Health Canada NHP compliance',
+                     'Managed compliance with Health Canada rules'):
+            self.assertIsNone(normalize_title(text), text)
+
+    def test_short_compliance_titles_still_map(self):
+        eq = normalize_title('Compliance Officer')
+        self.assertEqual(eq['job_ids'], ['compliance_officer', 'aml_analyst'])
+        self.assertEqual(normalize_title('Head of Compliance')['job_ids'],
+                         ['compliance_officer', 'aml_analyst'])
+
+    def test_regulatory_affairs_maps_to_the_new_lane(self):
+        eq = normalize_title('Regulatory Affairs Officer')
+        self.assertEqual(eq['job_ids'][0], 'regulatory_affairs_associate')
+        self.assertEqual(normalize_title('Regulatory Affairs Associate')['note'],
+                         '"Regulatory Affairs Associate" is the same title in Canada.')
+
+    def test_quality_assurance_officer_maps_to_manufacturing(self):
+        self.assertEqual(normalize_title('Quality Assurance Officer')['job_ids'][0],
+                         'manufacturing_quality_inspector')
+        self.assertEqual(normalize_title('QA Officer')['job_ids'][0],
+                         'manufacturing_quality_inspector')
+
+    def test_same_title_lanes_are_found(self):
+        self.assertEqual(normalize_title('Operations Analyst')['job_ids'], ['operations_analyst'])
+        self.assertEqual(normalize_title('Research Assistant')['job_ids'], ['research_assistant'])
+
 
 class NormalizeSkillsTests(SimpleTestCase):
     def test_adds_canonical_skills_and_keeps_originals(self):

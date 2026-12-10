@@ -181,6 +181,30 @@ class NewerChecksTests(SimpleTestCase):
         self.assertTrue(found[0]['text'].startswith('"Relationship Officer" is usually called Account Manager'))
         self.assertIn('add it in brackets after your title', found[0]['text'])
 
+    def test_duty_bullets_are_not_read_as_titles(self):
+        # Banks, 2026-12-09: a tester's NHP and protein-claim compliance bullets were read as
+        # the finance title "Compliance Officer or AML Analyst"; only the real title on the
+        # resume (Quality Assurance Officer) should get a Canadian name
+        text = GOOD.replace(
+            'AML Analyst, Commercial Bank, 2019 to 2025',
+            'Quality Assurance Officer, Food Manufacturer, 2019 to 2025\n'
+            'customer technical requirements and Health Canada NHP compliance.\n'
+            'Canada protein claim compliance.\n'
+            'Led compliance audits across three plants')
+        found = check_resume(text, pages=2)
+        self.assertEqual([f['key'] for f in found], ['canadian_title'])
+        self.assertTrue(found[0]['text'].startswith(
+            '"Quality Assurance Officer" is usually called Quality Control Inspector'))
+        self.assertNotIn('AML Analyst', ' '.join(f['text'] for f in found))
+
+    def test_regulatory_affairs_title_gets_the_new_canadian_title(self):
+        text = GOOD.replace('AML Analyst, Commercial Bank',
+                            'Regulatory Affairs Officer, Natural Health Products Ltd')
+        found = check_resume(text, pages=2)
+        self.assertEqual([f['key'] for f in found], ['canadian_title'])
+        self.assertTrue(found[0]['text'].startswith(
+            '"Regulatory Affairs Officer" is usually called Regulatory Affairs Associate'))
+
 
 class ReadResumeTests(SimpleTestCase):
     def test_docx_pictures_are_noticed(self):

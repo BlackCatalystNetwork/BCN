@@ -9,7 +9,7 @@ from .normalize import normalize_title, skills_in_text
 
 
 class MarketScanTests(TestCase):
-    """Market scan of 251 postings (2026-10-22) applied to the 49 lane roles."""
+    """Market scan of 251 postings (2026-10-22) applied to 49 of the 50 lane roles."""
 
     @classmethod
     def setUpTestData(cls):
