@@ -58,5 +58,31 @@ class HiringFromCanadaTests(TestCase):
         for url in ['/careers/hiring-from-canada/', '/careers/resume-template/']:
             self.assertEqual(self.client.get(url).content.decode().count('data-share-url='), 2, url)
 
+    def test_no_composite_role_family(self):
+        # Lean formalization (Banks, 2026-12-09) found 'Tech/Data' broke the field filter:
+        # employer_filter.js matches families exactly, so an employer tagged only
+        # 'Tech/Data' never matched a Tech or Data filter.
+        from .employers import CANADIAN_EMPLOYERS, FIELDS
+        vocab = {'AI', 'Admin', 'Community', 'Data', 'Engineering', 'Entry level',
+                 'Finance', 'HR', 'Health & care', 'Marketing & comms', 'Operations',
+                 'Supply chain', 'Tech'}
+        for e in EMPLOYERS + CANADIAN_EMPLOYERS:
+            self.assertNotIn('Tech/Data', e[3], e[0])
+            self.assertEqual(len(e[3]), len(set(e[3])), e[0])
+            for f in e[3]:
+                self.assertIn(f, vocab, e[0])
+        self.assertEqual(set(FIELDS), vocab)
+
+    def test_former_tech_data_employer_matches_tech_filter(self):
+        # DraftKings was tagged 'Tech/Data'; its card must now carry Tech and Data
+        # as separate tokens, so the exact-match field filter finds it under Tech.
+        html = self.client.get('/careers/hiring-from-canada/').content.decode()
+        m = re.search(r'data-fields="([^"]+)"[^>]*>\s*<h3[^>]*>DraftKings', html)
+        self.assertIsNotNone(m, 'DraftKings card on page')
+        fields = m.group(1).split('|')
+        self.assertIn('Tech', fields)
+        self.assertIn('Data', fields)
+        self.assertNotIn('Tech/Data', fields)
+
     def test_in_sitemap(self):
         self.assertContains(self.client.get('/sitemap.xml'), '/careers/hiring-from-canada/')
