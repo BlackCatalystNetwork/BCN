@@ -101,9 +101,9 @@
         {% if e.area_labels %}<p class="text-xs text-slate-600">Fits: {{ e.area_labels|join:" · " }}</p>{% endif %}
         <div class="mt-auto pt-1">
           {% if e.careers_url %}
-          <a href="{{ e.careers_url }}" target="_blank" rel="noopener" class="inline-flex items-center min-h-11 text-sm font-semibold text-bcn-green hover:underline">Careers page<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="{{ e.careers_url }}" target="_blank" rel="noopener" class="inline-flex items-center min-h-11 text-sm font-semibold text-bcn-green hover:underline">Careers page<span class="sr-only"> for {{ e.name }} (opens in new tab)</span></a>
           {% else %}
-          <a href="https://www.google.com/search?q={{ e.name|urlencode }}%20careers%20Canada" target="_blank" rel="noopener nofollow" class="inline-flex items-center min-h-11 text-sm font-semibold text-bcn-green hover:underline">Find their careers page<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="https://www.google.com/search?q={{ e.name|urlencode }}%20careers%20Canada" target="_blank" rel="noopener nofollow" class="inline-flex items-center min-h-11 text-sm font-semibold text-bcn-green hover:underline">Find their careers page<span class="sr-only"> for {{ e.name }} (opens in new tab)</span></a>
           {% endif %}
         </div>
       </article>

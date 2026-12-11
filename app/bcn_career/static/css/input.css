@@ -36,3 +36,67 @@ padding: 0.65rem 1rem; color: #032742; font-size: 0.875rem;
 }
 .talent-form .errorlist { color: #b91c1c; font-size: 0.75rem; margin-top: 0.25rem; }
 .talent-form select:focus, .talent-form input:focus { outline: none; border-color: rgba(31,123,68,0.6); box-shadow: 0 0 0 2px rgba(31,123,68,0.25); }
+
+/* Light/dark mode (Banks, 2026-12-11). The toggle lives in the header
+   (templates/components/theme_toggle.html, static/js/theme.js sets html.dark
+   before first paint from the visitor's system setting or saved choice).
+   Templates use the light palette's utility classes throughout, so dark mode
+   remaps those utilities here instead of adding dark: variants to every
+   template. Colours are the locked BCN navy/green/gold family, harmonised
+   with the app's existing light palette; every text pair below is WCAG AA
+   (4.5:1+) on the dark surfaces. The light theme is unchanged. */
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+.logo-dark, .theme-icon-sun, .theme-label-light { display: none; }
+html.dark .logo-light, html.dark .theme-icon-moon, html.dark .theme-label-dark { display: none; }
+html.dark .logo-dark, html.dark .theme-icon-sun, html.dark .theme-label-light { display: block; }
+html.dark .theme-label-light { display: inline; }
+/* Gentle colour change on toggle only; off for people who ask for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  body, header, footer { transition: background-color 0.2s ease, color 0.2s ease; }
+}
+html.dark body { background: #081f36; color: #eaf2f8; }
+html.dark ::-webkit-scrollbar-thumb { background: #2a4e73; }
+/* Surfaces */
+html.dark .bg-white { background-color: #0b2c4a; }
+html.dark .bg-bcn-bg, html.dark .hover\:bg-bcn-bg:hover, html.dark .hover\:bg-slate-50:hover,
+html.dark .bg-slate-50, html.dark .bg-slate-100 { background-color: #0e3557; }
+html.dark .bg-slate-200 { background-color: #2a4e73; }
+html.dark .bg-amber-50 { background-color: #3a2f14; }
+html.dark .bg-red-50 { background-color: #3d1a1a; }
+html.dark .bg-sky-50 { background-color: #12344d; }
+html.dark .hover\:bg-bcn-navy:hover { background-color: #17613a; }
+html.dark header .bg-bcn-navy { background-color: #eaf2f8; } /* hamburger bars */
+/* Text */
+html.dark .text-bcn-navy, html.dark .hover\:text-bcn-navy:hover { color: #eaf2f8; }
+html.dark .text-slate-700, html.dark .text-slate-600 { color: #c3d3df; }
+html.dark .text-slate-500 { color: #a9bfce; }
+html.dark .text-bcn-muted { color: #b7c9d6; }
+html.dark .text-bcn-green, html.dark .hover\:text-bcn-green:hover,
+html.dark .group-hover\:text-bcn-green { color: #5cc98a; }
+html.dark .text-bcn-green-dark, html.dark .hover\:text-bcn-green-dark:hover,
+html.dark .group-hover\:text-bcn-green-dark { color: #7fd6a4; }
+html.dark .text-amber-900, html.dark .text-amber-800 { color: #f5d9a0; }
+html.dark .text-red-700 { color: #f3a3a3; }
+html.dark .placeholder-slate-400::placeholder { color: #8fa9ba; }
+/* Borders and dividers */
+html.dark .border-bcn-line, html.dark .divide-bcn-line > :not([hidden]) ~ :not([hidden]) { border-color: #4a7ca8; }
+html.dark .border-slate-300, html.dark .border-slate-200, html.dark .border-slate-400,
+html.dark .hover\:border-slate-400:hover { border-color: #4a7ca8; }
+html.dark .border-amber-200 { border-color: #8a6d2f; }
+html.dark .border-red-200 { border-color: #8a4444; }
+html.dark .border-sky-200 { border-color: #2f6188; }
+/* Form controls, including ones with no background class of their own */
+html.dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=submit]):not([type=button]),
+html.dark select, html.dark textarea {
+  background-color: #0e3557; color: #eaf2f8; border-color: #4a7ca8;
+}
+html.dark .talent-form select, html.dark .talent-form input[type=text], html.dark .talent-form input[type=date] {
+  background: #0e3557; border-color: #4a7ca8; color: #eaf2f8;
+}
+html.dark .talent-form .errorlist { color: #f3a3a3; }
+/* Privacy policy and terms */
+html.dark .legal h1, html.dark .legal strong { color: #eaf2f8; }
+html.dark .legal h2, html.dark .legal a { color: #5cc98a; }
+html.dark .legal p, html.dark .legal li { color: #c3d3df; }
+html.dark .legal .updated { color: #a9bfce; }

@@ -11,7 +11,7 @@
   <link rel="icon" href="{% static 'favicon.ico' %}" sizes="any">
   <link rel="icon" href="{% static 'images/favicon-32.png' %}" type="image/png">
   <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
-  <meta name="theme-color" content="#1f7b44">
+  <meta name="theme-color" id="theme-color" content="#1f7b44">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Black Catalyst Network">
   <meta property="og:title" content="{% block og_title %}{{ default_og_title }}{% endblock %}">
@@ -25,6 +25,8 @@
   {# Brand fonts are self-hosted in static/fonts (same files as the website) and declared in static/css/input.css; no preload, it slowed first paint on slow phones #}
   {# Built from static/css/input.css and tailwind.config.js by deploy/build_css.sh (deploys run it; run it locally after cloning) #}
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {# Sets light/dark before first paint; external file because the CSP blocks inline scripts #}
+  <script src="{% static 'js/theme.js' %}"></script>
   <script type="application/ld+json">{{ organization_schema }}</script>
   {% block extra_head %}{% endblock %}
 </head>
@@ -35,7 +37,8 @@
   <header class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-bcn-line">
     <div class="max-w-[1120px] mx-auto px-4 sm:px-5 h-[72px] flex items-center justify-between gap-3">
       <a href="{% if member_ready %}{% url 'results' %}{% else %}{% url 'landing' %}{% endif %}" class="shrink-0" aria-label="BCN careers home">
-        <img src="{% static 'images/bcn-logo-full.webp' %}" alt="Black Catalyst Network" width="250" height="120" class="h-10 sm:h-11 w-auto">
+        <img src="{% static 'images/bcn-logo-full.webp' %}" alt="Black Catalyst Network" width="250" height="120" class="logo-light h-10 sm:h-11 w-auto">
+        <img src="{% static 'images/bcn-logo-white.webp' %}" alt="" aria-hidden="true" width="640" height="316" class="logo-dark h-10 sm:h-11 w-auto">
       </a>
       {% if user.is_authenticated %}
       <nav class="hidden md:flex items-center gap-6 text-[15px] font-medium" aria-label="Main">
@@ -44,6 +47,7 @@
         <a href="{% url 'employer_directory' %}" class="text-bcn-navy hover:text-bcn-green {% if here in explore_pages %}text-bcn-green shadow-[inset_0_-2px_0_#1f7b44]{% endif %}"{% if here in explore_pages %} aria-current="page"{% endif %}>Explore careers</a>
         <a href="{% url 'network' %}" class="text-bcn-navy hover:text-bcn-green {% if here == 'network' %}text-bcn-green shadow-[inset_0_-2px_0_#1f7b44]{% endif %}"{% if here == 'network' %} aria-current="page"{% endif %}>Community</a>
         {% endif %}
+        {% include "components/theme_toggle.html" %}
         <details class="relative" data-menu>
           <summary class="list-none cursor-pointer flex items-center gap-2 text-bcn-navy hover:text-bcn-green [&::-webkit-details-marker]:hidden">
             <span class="w-8 h-8 rounded-full bg-bcn-leaf text-white font-bold text-sm flex items-center justify-center" aria-hidden="true">{{ user.first_name|default:"M"|first|upper }}</span>
@@ -55,7 +59,9 @@
           </div>
         </details>
       </nav>
-      <details class="md:hidden group" data-menu>
+      <div class="md:hidden flex items-center gap-1">
+      {% include "components/theme_toggle.html" %}
+      <details class="group" data-menu>
         <summary class="list-none cursor-pointer p-2.5 min-h-11 min-w-11 flex items-center justify-center [&::-webkit-details-marker]:hidden" aria-label="Menu">
           <span class="grid gap-[5px] group-open:hidden"><span class="block w-6 h-0.5 bg-bcn-navy"></span><span class="block w-6 h-0.5 bg-bcn-navy"></span><span class="block w-6 h-0.5 bg-bcn-navy"></span></span>
           <svg class="hidden group-open:block w-6 h-6 text-bcn-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg>
@@ -70,9 +76,11 @@
           <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="py-2.5 text-left text-bcn-navy">Sign out</button></form>
         </nav>
       </details>
+      </div>
       {% else %}
       <nav class="flex items-center gap-4 sm:gap-6 text-[15px] font-medium" aria-label="Main">
         <a href="{% url 'employer_directory' %}" class="inline-flex items-center min-h-11 whitespace-nowrap hover:text-bcn-green {% if here in explore_pages %}text-bcn-green{% else %}text-bcn-navy{% endif %}"{% if here in explore_pages %} aria-current="page"{% endif %}>Explore careers</a>
+        {% include "components/theme_toggle.html" %}
         <a href="{% url 'login' %}" class="inline-flex items-center min-h-11 whitespace-nowrap bg-bcn-green hover:bg-bcn-navy text-white font-semibold rounded-full px-4 sm:px-5 py-2 transition-colors">Sign in</a>
       </nav>
       {% endif %}
