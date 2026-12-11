@@ -82,3 +82,13 @@ class ExperienceEmailTests(TestCase):
         self.assertNotIn('Share your story', html)
         self.assertNotIn('Review us on Google', html)
         self.assertNotIn('Support BCN', html)
+
+    def test_feedback_button_offers_whatsapp_and_email(self):
+        # Banks, 2026-12-09: floating Feedback button opens a chooser, not one link
+        html = self.client.get('/').content.decode()
+        self.assertIn('href="https://wa.me/14038894257?text=Hi%20Black%20Catalyst%20Network%2C%20I%20have%20feedback%20about%20the%20career%20app%3A%20"', html)
+        self.assertIn('href="mailto:info@blackcatalystnetwork.ca?subject=Feedback%20on%20the%20BCN%20career%20app&amp;body=Hi%20Black%20Catalyst%20Network%2C%20I%20have%20feedback%20about%20the%20career%20app%3A%20"', html)
+        self.assertIn('aria-label="Give feedback"', html)
+        self.assertIn('aria-expanded="false"', html)
+        self.assertIn('WhatsApp<span class="sr-only"> (opens in new tab)</span>', html)
+        self.assertIn('>Email</a>', html)
