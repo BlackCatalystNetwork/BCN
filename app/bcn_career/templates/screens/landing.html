@@ -12,7 +12,7 @@
     <h1 class="text-4xl sm:text-5xl font-bold text-bcn-navy leading-tight text-balance">See where your skills stand in&nbsp;Canada</h1>
     <ol class="mt-6 space-y-2 text-bcn-navy font-medium">
       {% for step, text in how_it_works %}
-      <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-bcn-green text-white text-xs font-bold flex items-center justify-center flex-shrink-0">{{ forloop.counter }}</span>{{ step }}</li>
+      <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-bcn-green text-white text-xs font-bold flex items-center justify-center flex-shrink-0" aria-hidden="true">{{ forloop.counter }}</span>{{ step }}</li>
       {% endfor %}
     </ol>
     <a href="{% url 'register' %}" class="mt-8 inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-8 py-3.5 rounded-xl transition-colors">

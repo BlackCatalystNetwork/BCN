@@ -42,7 +42,7 @@
           <h3 class="text-bcn-navy font-semibold">{{ e.name }}{% if e.nonprofit %} <span class="text-[10px] font-medium text-bcn-green bg-bcn-leaf/15 rounded px-1.5 py-0.5 align-middle">Nonprofit / UN</span>{% endif %}</h3>
           <p class="text-sm text-slate-700 mt-1 mb-2">{{ e.catch }}</p>
           <p class="text-xs text-slate-500 mb-3">Hires for: {{ e.fields|join:", " }}</p>
-          <a href="{{ e.url }}" target="_blank" rel="noopener" class="mt-auto text-sm font-semibold text-bcn-green hover:underline">Careers page<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="{{ e.url }}" target="_blank" rel="noopener" class="mt-auto text-sm font-semibold text-bcn-green hover:underline">Careers page<span class="sr-only"> for {{ e.name }} (opens in new tab)</span></a>
         </div>
         {% endfor %}
       </div>
