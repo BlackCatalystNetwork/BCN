@@ -1,4 +1,9 @@
+from django.db import IntegrityError
+from django.db.models import F
+from django.utils import timezone
 from django.utils.cache import patch_cache_control
+
+from .models import PageViewDaily
 
 # The app never needs the camera, microphone, location, payments or USB,
 # so browsers are told to block them on every page.
@@ -45,4 +50,52 @@ class NoStoreForMembersMiddleware:
         user = getattr(request, 'user', None)
         if user is not None and user.is_authenticated and not response.has_header('Cache-Control'):
             patch_cache_control(response, no_store=True, private=True)
+        return response
+
+
+# First-party page-view counts (Banks, 2026-12-10): the app counts its own visits, one row per
+# page per day, so Banks can see which pages members open without any third-party tracker.
+# Nothing personal is ever recorded: request.path already drops the query string (which can
+# carry a token), and the counter never looks at the IP, the user or the user agent.
+PAGE_VIEW_EXCLUDED_PREFIXES = ('/static/', '/media/', '/admin/')
+PAGE_VIEW_EXCLUDED_PATHS = {'/healthz/', '/favicon.ico', '/robots.txt', '/sitemap.xml', '/llms.txt'}
+
+
+def should_count_page_view(request):
+    """Only a GET of a real app page counts: no POSTs, no files, no admin, no health check."""
+    if request.method != 'GET':
+        return False
+    path = request.path
+    if path in PAGE_VIEW_EXCLUDED_PATHS:
+        return False
+    return not path.startswith(PAGE_VIEW_EXCLUDED_PREFIXES)
+
+
+def record_page_view(path):
+    """Atomic daily increment. Counting must never break a page, so a database failure is
+    swallowed: the worst case is a missing count, never a 500 for a member."""
+    today = timezone.localdate()
+    try:
+        updated = PageViewDaily.objects.filter(path=path, date=today).update(count=F('count') + 1)
+        if not updated:
+            try:
+                PageViewDaily.objects.create(path=path, date=today, count=1)
+            except IntegrityError:
+                # Another request created the row first; the increment above missed it.
+                PageViewDaily.objects.filter(path=path, date=today).update(count=F('count') + 1)
+    except Exception:
+        pass
+
+
+class PageViewMiddleware:
+    """Counts a page visit once the page was actually served (status 200 only, so redirects
+    and missing pages don't count as visits)."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        if response.status_code == 200 and should_count_page_view(request):
+            record_page_view(request.path)
         return response

@@ -62,6 +62,7 @@ MIDDLEWARE = [
     'core.middleware.PermissionsPolicyMiddleware',  # also sends the Content-Security-Policy
     'core.middleware.NoStoreForMembersMiddleware',
     'core.email_confirm.EmailConfirmationMiddleware',
+    'core.middleware.PageViewMiddleware',  # first-party page-view counts (Banks, 2026-12-10)
 ]
 
 # Members must confirm their email before using the app (core/email_confirm.py).

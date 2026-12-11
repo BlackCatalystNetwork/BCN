@@ -1,13 +1,16 @@
 import csv
+from datetime import timedelta
 
 from django.contrib import admin, messages
 from django.db import models
+from django.db.models import Sum
 from django.http import HttpResponse
+from django.utils import timezone
 from .csv_safe import safe_row
 from .models import (
     VERIFICATION_VALID_DAYS, Profile, JobTitle, SkillProfile, GapReport,
     ShareToken, KitFailure, OutcomeTracking, Transaction,
-    MemberConnection, VerifiedEmployer, NewsletterSubscriber,
+    MemberConnection, VerifiedEmployer, NewsletterSubscriber, PageViewDaily,
 )
 
 
@@ -176,6 +179,33 @@ class NewsletterSubscriberAdmin(admin.ModelAdmin):
     @admin.display(description='First name')
     def first_name(self, obj):
         return obj.user.first_name
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(PageViewDaily)
+class PageViewDailyAdmin(admin.ModelAdmin):
+    """Read-only counts: what Banks needs is which pages members open, not who opened them.
+    The list is daily rows; the totals for the last 30 days sit at the top of the list, so the
+    two employer pages can be compared at a glance for the merge decision."""
+    list_display = ['path', 'date', 'count']
+    list_filter = ['date']
+    search_fields = ['path']
+    ordering = ['-date', '-count']
+    date_hierarchy = 'date'
+
+    def changelist_view(self, request, extra_context=None):
+        since = timezone.localdate() - timedelta(days=29)
+        totals = (PageViewDaily.objects.filter(date__gte=since)
+                  .values('path').annotate(total=Sum('count')).order_by('-total'))
+        extra_context = extra_context or {}
+        extra_context['page_view_totals_30d'] = totals
+        extra_context['page_view_totals_since'] = since
+        return super().changelist_view(request, extra_context=extra_context)
 
     def has_add_permission(self, request):
         return False
