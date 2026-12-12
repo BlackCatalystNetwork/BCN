@@ -1,9 +1,10 @@
 import re
 
 from django.core.management import call_command
-from django.test import SimpleTestCase, TestCase
+from django.template import Context, Template
+from django.test import SimpleTestCase, TestCase, override_settings
 
-from .career_paths import CAREER_PATHS, CERT_VALUES, FIELDS, missing_roles, paths_for_role
+from .career_paths import CAREER_PATHS, CERT_VALUES, FIELDS, missing_roles, paths_for_role, stories_for_role
 from .models import JobTitle
 
 MONEY = re.compile(r'\$|\bsalar|\bwages?\b|\bper hour\b|\b\d+k\b', re.I)
@@ -61,6 +62,7 @@ class CareerPathShapeTests(SimpleTestCase):
             self.assertTrue(p['app_role_ids'] or p['missing_from_app'], p['id'])
 
 
+@override_settings(WEBSITE_URL='https://blackcatalystnetwork.ca')
 class CareerPathAppRoleTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -73,4 +75,29 @@ class CareerPathAppRoleTests(TestCase):
 
     def test_lookups(self):
         self.assertIn('business_analyst_to_grc', [p['id'] for p in paths_for_role('it_risk_grc_analyst')])
-        self.assertIn('Pricing analyst', [r for r, _ in missing_roles()])
+
+    def test_roles_members_moved_into_are_in_the_app(self):
+        # Added 2026-12-12 (core/jobs_member_paths.py); only engineering stays out on purpose.
+        for role in ['pricing_analyst', 'technical_program_manager', 'food_product_developer',
+                     'market_liquidity_risk_analyst']:
+            self.assertTrue(JobTitle.objects.filter(id=role).exists(), role)
+            self.assertTrue(paths_for_role(role), role)
+        self.assertEqual([p for _, p in missing_roles()], ['electrical_engineer_to_peng'])
+
+    def test_every_story_has_a_short_title(self):
+        for p in CAREER_PATHS:
+            self.assertTrue(0 < len(p['source']['title']) <= 60, p['id'])
+            self.assertNotIn('→', p['source']['title'])
+
+    def test_match_card_links_the_member_story(self):
+        stories = stories_for_role('pricing_analyst')
+        self.assertEqual(stories[0], {'title': 'Soil technician to pricing analyst',
+                                      'url': 'https://blackcatalystnetwork.ca/resources/'
+                                             'soil-technician-to-pricing-analyst-in-canada/'})
+        self.assertLessEqual(len(stories_for_role('project_manager')), 2)
+        self.assertEqual(stories_for_role('aml_analyst'), [])
+        html = Template('{% load bcn %}{% include "components/match_card.html" %}').render(Context({
+            'r': {'job_id': 'pricing_analyst', 'title': 'Pricing Analyst', 'score': 80}}))
+        self.assertIn('Member stories', html)
+        self.assertIn('href="https://blackcatalystnetwork.ca/resources/soil-technician-to-pricing-analyst-in-canada/"',
+                      html)

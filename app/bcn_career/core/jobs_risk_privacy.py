@@ -111,4 +111,18 @@ RISK_PRIVACY_JOBS = [
                              'Learn the basics of a data catalogue tool, such as Collibra or Microsoft Purview',
                              'Optional: DAMA CDMP'],
      'max_score_without_cert': 100},
+
+    # Career knowledge base (Banks, 2026-12-12): from the risk analyst to AVP, market and liquidity risk story.
+    {'id': 'market_liquidity_risk_analyst', 'sector': 'risk_privacy', 'title': 'Market / Liquidity Risk Analyst',
+     'tier': 3,
+     'core_skills': ['Market risk', 'Liquidity risk', 'Risk reporting', 'Excel (advanced)',
+                     'Presenting to senior management'],
+     'supporting_skills': ['Treasury products', 'Credit risk', 'Operational risk', 'Python or SQL'],
+     'missing_certifications': [],
+     'terminology_gap': '"Market Risk Officer" or "Treasury Risk Officer" at a bank abroad = "Market Risk Analyst" '
+                        'or "Liquidity Risk Analyst" in Canada.',
+     'recommended_actions': ['Optional: the CFA or FRM, which Canadian banks recognise',
+                             'Apply to international banks operating in Canada as well as the large Canadian banks',
+                             'Read OSFI\'s Liquidity Adequacy Requirements guideline (free)'],
+     'max_score_without_cert': 100},
 ]

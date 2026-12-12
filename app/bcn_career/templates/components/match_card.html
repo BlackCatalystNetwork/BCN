@@ -63,6 +63,15 @@
   </div>
   {% endif %}{% endwith %}
 
+  {% with stories=r.job_id|member_stories %}{% if stories %}
+  <div class="mb-3">
+    <p class="text-xs font-semibold text-bcn-navy mb-1">Member stories</p>
+    <ul>
+      {% for s in stories %}<li><a href="{{ s.url }}" class="inline-flex items-center min-h-11 text-xs text-bcn-green hover:text-bcn-green-dark">{{ s.title }}</a></li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}{% endwith %}
+
   <details class="group"{% if request.GET.card == r.job_id|stringformat:"s" and request.GET.note == 'none' %} open{% endif %}>
     <summary class="flex items-center gap-1 min-h-11 text-xs text-slate-600 hover:text-bcn-navy transition-colors cursor-pointer">
       <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>

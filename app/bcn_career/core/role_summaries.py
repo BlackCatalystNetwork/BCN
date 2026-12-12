@@ -7,6 +7,11 @@ no figures (Banks, 2026-10-22).
 
 ROLE_INFO = {
     # Risk & privacy
+    'market_liquidity_risk_analyst': (
+        'Measures how changes in markets and cash flows could hurt a bank, and reports the risk to senior '
+        'management.',
+        ['Produce daily, weekly and monthly risk reports', 'Check risk levels against limits',
+         'Present risk levels to senior management']),
     'enterprise_risk_analyst': (
         'Helps an organisation see its biggest risks across the whole business, and checks they are managed '
         'within the limits leaders have set.',
@@ -133,6 +138,11 @@ ROLE_INFO = {
         ['Review claim details and evidence', 'Talk to customers, witnesses and repair shops', 'Agree a settlement and close the file']),
 
     # Technology
+    'pricing_analyst': (
+        'Works out the right price for products, so the business stays competitive for customers and protects '
+        'its profit margins.',
+        ['Pull sales data and competitor prices', 'Track how price changes affect sales',
+         'Build reports and models for category managers']),
     'data_analyst': (
         'Turns raw data into answers: finds trends, builds reports and dashboards, and explains what the '
         'numbers mean.',
@@ -320,6 +330,11 @@ ROLE_INFO = {
     'project_coordinator': (
         'Keeps projects organised and on schedule by tracking tasks, meetings and documents for the project manager.',
         ['Update project plans and trackers', 'Book meetings and take notes', 'Follow up on tasks and risks']),
+    'technical_program_manager': (
+        'Leads a group of related technical projects toward one goal, and keeps leaders informed about '
+        'progress, risks and choices.',
+        ['Plan roadmaps with leaders and technical teams', 'Track several projects and their risks at once',
+         'Report progress and options to senior leaders']),
     'project_manager': (
         'Leads projects from start to finish, making sure they are delivered on time, on budget and to the right '
         'standard.',
@@ -514,6 +529,11 @@ ROLE_INFO = {
         'Makes sure food is produced, stored and served safely by setting checks and training staff in food '
         'handling rules.',
         ['Inspect processes and records for food safety', 'Train staff in safe handling', 'Investigate problems and agree fixes']),
+    'food_product_developer': (
+        'Creates and improves food products, from the first recipe to factory production, so they taste right, '
+        'last on the shelf and meet Canadian food rules.',
+        ['Develop and test new recipes and formulas', 'Run trials on the production line',
+         'Check labels, cost and shelf life with quality and regulatory teams']),
     'regulatory_affairs_associate': (
         'Makes sure products meet Health Canada and food safety rules before they reach customers, by checking '
         'labels, claims and records.',

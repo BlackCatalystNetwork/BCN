@@ -27,6 +27,13 @@ def bridges(job_id):
 
 
 @register.filter
+def member_stories(job_id):
+    """Member career stories on the website for this role: [{'title', 'url'}] (core/career_paths.py)."""
+    from core.career_paths import stories_for_role
+    return stories_for_role(job_id)
+
+
+@register.filter
 def us_titles(job_id):
     """What US job boards usually call this role."""
     from core.us_titles import us_titles_for
