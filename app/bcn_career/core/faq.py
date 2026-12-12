@@ -59,10 +59,11 @@ def faq_schema(faq=LANDING_FAQ):
     return safe_json(data)
 
 
-# The same Organization the website describes (AdebankeF/BCN-website: src/seo.ts), so search engines and AI tools
+# The same Organization the website describes (BlackCatalystNetwork/BCN-website: src/seo.ts), so search engines and AI tools
 # see one BCN everywhere (Banks, 2026-11-29). The app is BCN's WebSite here, published by that Organization.
-WEBSITE_ORG_DESCRIPTION = ('Black Catalyst Network connects employers with experienced Black professionals across Canada. '
-                           'BCN Talent recruits for hard-to-fill professional roles; candidates never pay.')
+# Job seekers first while the website's For employers page is hidden (Banks, 2026-12-05); same text as `site.description`.
+WEBSITE_ORG_DESCRIPTION = ('Black Catalyst Network helps Black professionals and skilled newcomers land meaningful work in Canada '
+                           'faster, with free career tools, guides and webinars. Job seekers never pay.')
 
 
 def organization_id():

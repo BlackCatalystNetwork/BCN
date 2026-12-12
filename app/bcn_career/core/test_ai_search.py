@@ -82,7 +82,8 @@ class OneBcnTests(TestCase):
         graph = ld_blocks(self.client.get('/').content.decode())[0]['@graph']
         org, site = graph
         self.assertEqual((org['@id'], org['url']), (website + '#organization', website))
-        self.assertIn('BCN Talent recruits for hard-to-fill professional roles; candidates never pay.', org['description'])
+        self.assertIn('Job seekers never pay.', org['description'])
+        self.assertNotIn('BCN Talent', org['description'])  # For employers is hidden on the website (Banks, 2026-12-05)
         self.assertEqual(site['name'], 'BCN career app')
         self.assertEqual(site['publisher']['@id'], org['@id'])
         [tool] = [b for b in ld_blocks(self.client.get('/careers/resume-check/').content.decode()) if b.get('@type') == 'WebApplication']
