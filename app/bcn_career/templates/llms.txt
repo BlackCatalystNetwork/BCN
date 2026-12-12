@@ -16,7 +16,7 @@
 - [Emerging careers]({{ base }}/careers/emerging/)
 
 ## About
-- [Black Catalyst Network](https://blackcatalystnetwork.ca/): the main website, with guides for job seekers and BCN Talent for employers
+- [Black Catalyst Network](https://blackcatalystnetwork.ca/): the main website, with free guides, webinars and member stories for job seekers
 - [Privacy policy]({{ base }}/privacy/) and [terms of use]({{ base }}/terms/)
 - Contact: info@blackcatalystnetwork.ca
 {% endautoescape %}
