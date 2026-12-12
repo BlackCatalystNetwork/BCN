@@ -319,9 +319,23 @@ TITLE_EQUIVALENTS = [
     (['farm manager', 'agricultural officer', 'agriculturist', 'agronomist', 'farmer', 'farm supervisor'],
      'Farm Supervisor or Farm Manager',
      ['farm_supervisor']),
-    (['food safety officer', 'food scientist', 'food technologist'],
+    (['food safety officer'],
      'Food Safety / Quality Specialist',
      ['food_safety_specialist', 'manufacturing_quality_inspector']),
+    # Career knowledge base (Banks, 2026-12-12): a member food scientist moved into product development.
+    (['food scientist', 'food technologist', 'product development scientist', 'food product developer'],
+     'Food Product Developer or Food Safety / Quality Specialist',
+     ['food_product_developer', 'food_safety_specialist', 'manufacturing_quality_inspector']),
+    (['pricing analyst', 'pricing officer', 'pricing manager'],
+     'Pricing Analyst',
+     ['pricing_analyst', 'data_analyst']),
+    (['technical program manager', 'technical programme manager', 'technical project manager'],
+     'Technical Program Manager or IT Project Manager',
+     ['technical_program_manager', 'project_manager']),
+    (['liquidity risk analyst', 'liquidity risk officer', 'market risk officer', 'treasury risk officer',
+      'market and liquidity risk'],
+     'Market / Liquidity Risk Analyst',
+     ['market_liquidity_risk_analyst', 'enterprise_risk_analyst']),
     # Regulatory work outside finance (Banks, 2026-12-09: a tester whose Health Canada NHP and food
     # protein-claim compliance work was wrongly mapped to the finance "Compliance Officer or AML Analyst"
     # entry). Financial compliance still maps to Compliance Officer, not here.

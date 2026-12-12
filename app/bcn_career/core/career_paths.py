@@ -35,7 +35,8 @@ Fields (the interview template asks one question for each):
   where_to_look        kinds of employers, sectors and job sites
   time_to_first_job    in their words
   advice               their advice to others making the move
-  source               {'kind', 'guide', 'published', 'interviewee'}
+  source               {'kind', 'guide', 'title', 'published', 'interviewee'} (title: short
+                       name of the story, shown on the match card)
   checked              [{'fact', 'source', 'date', 'result'}] facts BCN confirmed
 
 Template for new interviews: core/data/career_interview_template.md.
@@ -60,8 +61,8 @@ CAREER_PATHS = [
         'path_in_canada': ['Customer care (while applying)', 'Product development roles on contract',
                            'Manager of Product Development'],
         'canadian_titles': ['Product Developer', 'Product Development Scientist', 'Manager of Product Development'],
-        'app_role_ids': ['food_safety_specialist'],
-        'missing_from_app': ['Food product developer / product development scientist'],
+        'app_role_ids': ['food_product_developer', 'food_safety_specialist'],
+        'missing_from_app': [],
         'key_skills': ['Food product development', 'Production', 'Regulatory compliance',
                        'Showing results on the résumé, not duties'],
         'certificates': [
@@ -84,6 +85,7 @@ CAREER_PATHS = [
                    'Check what roles ask for before going back to school.', "Don't rule out contracts.",
                    "Apply for the jobs you're qualified for."],
         'source': {'kind': 'interview', 'guide': '/resources/food-scientist-to-product-development-manager-in-canada/',
+                   'title': 'Food scientist to product development manager',
                    'published': '2026-11-22', 'interviewee': MEMBER},
         'checked': [],
     },
@@ -95,8 +97,8 @@ CAREER_PATHS = [
         'path_in_canada': ['Live chat customer service', 'Census interviewer (door to door)', 'Seasonal data entry',
                            'Federal government role', 'Pricing Analyst'],
         'canadian_titles': ['Pricing Analyst'],
-        'app_role_ids': ['data_analyst', 'data_entry_clerk'],
-        'missing_from_app': ['Pricing analyst'],
+        'app_role_ids': ['pricing_analyst', 'data_analyst', 'data_entry_clerk'],
+        'missing_from_app': [],
         'key_skills': ['Excel', 'Power BI', 'Python', 'Critical thinking', 'Being analytical', 'Being teachable'],
         'certificates': [],
         'licence': None,
@@ -111,6 +113,7 @@ CAREER_PATHS = [
                    "Learn the industry's language.", "Study the company's numbers before the interview.",
                    'Be patient with government hiring, and keep working while you wait.'],
         'source': {'kind': 'interview', 'guide': '/resources/soil-technician-to-pricing-analyst-in-canada/',
+                   'title': 'Soil technician to pricing analyst',
                    'published': '2026-11-29', 'interviewee': MEMBER},
         'checked': [],
     },
@@ -147,6 +150,7 @@ CAREER_PATHS = [
                    'Audit a company you know against ISO 27001 and NIST.', 'Lead with risk in interviews.',
                    'Tell your past roles as one story.'],
         'source': {'kind': 'interview', 'guide': '/resources/ba-to-pm-to-grc-cybersecurity-governance/',
+                   'title': 'Business analyst to cybersecurity governance (GRC)',
                    'published': '2026-11-22', 'interviewee': MEMBER},
         'checked': [],
     },
@@ -157,8 +161,8 @@ CAREER_PATHS = [
         'to_role': 'Technical Program Manager (healthcare: cybersecurity, infrastructure and network)',
         'path_in_canada': ['Project Manager', 'Technical Program Manager'],
         'canadian_titles': ['Technical Program Manager', 'IT Project Manager'],
-        'app_role_ids': ['project_manager', 'devops_cloud'],
-        'missing_from_app': ['Technical program manager'],
+        'app_role_ids': ['technical_program_manager', 'project_manager', 'devops_cloud'],
+        'missing_from_app': [],
         'key_skills': ['Software development', 'Cloud', 'Networking', 'Project and program management',
                        'Estimating work and seeing technical dependencies', 'Business acumen', 'Giving leaders visibility'],
         'certificates': [
@@ -178,6 +182,7 @@ CAREER_PATHS = [
         'advice': ['Group projects into a program focused on outcomes.', 'Keep upskilling; side projects count.',
                    'Learn business acumen, not just technical depth.'],
         'source': {'kind': 'interview', 'guide': '/resources/project-manager-to-technical-program-manager-in-canada/',
+                   'title': 'Project manager to technical program manager',
                    'published': '2026-11-24', 'interviewee': MEMBER},
         'checked': [],
     },
@@ -206,6 +211,7 @@ CAREER_PATHS = [
         'advice': ['Learn A/B testing properly before causal forests.', 'Pick a lane: product or marketing.',
                    'Write projects up as a one-page memo to a vice-president.', 'Write experience from home like it counts.'],
         'source': {'kind': 'interview', 'guide': '/resources/causal-modelling-for-data-scientists-in-canada/',
+                   'title': 'Electrical engineer to senior data scientist',
                    'published': '2026-12-01', 'interviewee': MEMBER},
         'checked': [],
     },
@@ -234,6 +240,7 @@ CAREER_PATHS = [
         'advice': ['Choose one specialty: procurement or logistics, not both.',
                    'Tailor your resume to 20 postings for the role you want.', 'Find at least three mentors.'],
         'source': {'kind': 'interview', 'guide': '/resources/construction-management-to-procurement-in-canada/',
+                   'title': 'Construction management to procurement leader',
                    'published': '2026-12-06', 'interviewee': MEMBER},
         'checked': [
             {'fact': 'PMP needs 36 months leading projects in the past eight years (with a four-year degree) '
@@ -249,8 +256,8 @@ CAREER_PATHS = [
         'to_role': 'AVP, market and liquidity risk, at an international bank',
         'path_in_canada': ['Associate, risk management', 'AVP, market and liquidity risk'],
         'canadian_titles': ['Market Risk Analyst', 'Liquidity Risk Analyst', 'Associate, Risk Management'],
-        'app_role_ids': ['enterprise_risk_analyst'],
-        'missing_from_app': ['Market and liquidity risk analyst'],
+        'app_role_ids': ['market_liquidity_risk_analyst', 'enterprise_risk_analyst'],
+        'missing_from_app': [],
         'key_skills': ['Market and liquidity risk', 'Credit and operational risk', 'Daily, weekly and monthly risk reports',
                        'Presenting risk to senior management'],
         'certificates': [
@@ -268,6 +275,7 @@ CAREER_PATHS = [
         'advice': ['Build credentials that travel (CFA or FRM).', 'Look beyond the largest domestic banks.',
                    'Start interviewing before you land.', 'Make your work visible once you are hired.'],
         'source': {'kind': 'interview', 'guide': '/resources/from-risk-analyst-nigeria-to-avp-risk-management-canada/',
+                   'title': 'Risk analyst to AVP, market and liquidity risk',
                    'published': '2026-12-05', 'interviewee': MEMBER},
         'checked': [],
     },
@@ -302,6 +310,7 @@ CAREER_PATHS = [
         'advice': ['Start applying months before you land, with a Canadian phone number.',
                    'Lead with your experience from home.', 'Show you know Canadian standards.'],
         'source': {'kind': 'interview', 'guide': '/resources/electrical-engineer-nigeria-to-canada/',
+                   'title': 'Electrical engineer to P.Eng',
                    'published': '2026-10-25', 'interviewee': MEMBER},
         'checked': [
             {'fact': 'Work experience for P.Eng in Manitoba',
@@ -344,6 +353,7 @@ CAREER_PATHS = [
         'advice': ['Apply for roles that use your core strengths.', "Don't let a survival job become the plan.",
                    'Use "Architectural Designer", never "Architect", until you are registered.'],
         'source': {'kind': 'interview', 'guide': '/resources/nigerian-architect-to-working-in-canada/',
+                   'title': 'Architect to architectural designer',
                    'published': '2026-10-24', 'interviewee': MEMBER},
         'checked': [
             {'fact': 'BEFA needs seven years of post-licensure experience in the last 12 years and six months of '
@@ -361,6 +371,15 @@ def by_id(path_id):
 def paths_for_role(role_id):
     """Career paths whose member reached or passed through this app role."""
     return [p for p in CAREER_PATHS if role_id in p['app_role_ids']]
+
+
+def stories_for_role(role_id, limit=2):
+    """Member stories to link from a match card: [{'title', 'url'}], where the member reached this role
+    or passed through it. The role they reached comes first."""
+    from django.conf import settings
+    paths = sorted(paths_for_role(role_id), key=lambda p: p['app_role_ids'].index(role_id))
+    base = settings.WEBSITE_URL.rstrip('/')
+    return [{'title': p['source']['title'], 'url': base + p['source']['guide']} for p in paths[:limit]]
 
 
 def missing_roles():
