@@ -22,11 +22,11 @@
             <span class="inline-flex items-center gap-1 text-xs text-slate-600"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>{{ city }}</span>
             {% endif %}
             {% for s in sectors %}
-            <span class="text-[10px] bg-white border border-bcn-line text-slate-600 px-2 py-0.5 rounded-full">{{ s }}</span>
+            <span class="text-xs bg-white border border-bcn-line text-slate-600 px-2 py-0.5 rounded-full">{{ s }}</span>
             {% endfor %}
-            {% if journey_stage %}<span class="text-[10px] bg-white border border-bcn-line text-slate-600 px-2 py-0.5 rounded-full">{{ journey_stage }}</span>{% endif %}
+            {% if journey_stage %}<span class="text-xs bg-white border border-bcn-line text-slate-600 px-2 py-0.5 rounded-full">{{ journey_stage }}</span>{% endif %}
             {% if open_to_referrals %}
-            <span class="text-[10px] bg-bcn-leaf/10 border border-bcn-leaf/40 text-bcn-green px-2 py-0.5 rounded-full">Open to referrals</span>
+            <span class="text-xs bg-bcn-leaf/10 border border-bcn-leaf/40 text-bcn-green px-2 py-0.5 rounded-full">Open to referrals</span>
             {% endif %}
           </div>
         </div>
@@ -58,7 +58,7 @@
           {% csrf_token %}
           <input type="hidden" name="next" value="{% url 'member' member_user.id %}">
           <input type="text" name="message" placeholder="Message (optional)"
-            class="w-full sm:w-56 bg-white border border-bcn-line rounded-lg px-3 py-2.5 text-sm text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 mb-2 sm:mr-2 sm:mb-0">
+            class="w-full sm:w-56 bg-white border border-bcn-line rounded-lg px-3 py-2.5 text-sm text-bcn-navy placeholder-slate-500 focus:outline-none focus:border-bcn-green mb-2 sm:mr-2 sm:mb-0">
           <button type="submit" class="inline-flex items-center justify-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors w-full sm:w-auto">
             Send connect request
           </button>

@@ -57,3 +57,16 @@ document.getElementById('show-upload')?.addEventListener('click', showUpload);
 document.getElementById('no-experience').addEventListener('change', toggleNoExperience);
 toggleNoExperience();
 if (document.getElementById('manual-section').hasAttribute('data-start-open')) showManual();
+
+// While the file uploads, say what is happening instead of leaving a still button (design check, 2026-12-12)
+const uploadForm = document.getElementById('upload-form');
+const uploadSteps = document.getElementById('upload-steps');
+if (uploadForm && uploadSteps) {
+  const label = uploadBtn.textContent;
+  uploadForm.addEventListener('submit', () => {
+    uploadBtn.textContent = 'Reading your resume…';
+    uploadSteps.classList.remove('hidden');
+  });
+  // Back button: show the form as it was
+  window.addEventListener('pageshow', () => { uploadBtn.textContent = label; uploadSteps.classList.add('hidden'); });
+}

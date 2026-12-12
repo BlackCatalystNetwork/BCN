@@ -22,8 +22,8 @@
           <p class="text-sm text-slate-700 mb-3">{{ c.what }}</p>
           <p class="text-xs text-slate-600 mb-1"><span class="font-medium text-bcn-navy">Suits:</span> {{ c.suits }}</p>
           {% if c.us_titles %}<p class="text-xs text-slate-600 mb-1"><span class="font-medium text-bcn-navy">US job titles:</span> {{ c.us_titles|join:", " }}</p>{% endif %}
-          {% if c.note %}<p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 my-2">{{ c.note }}</p>{% endif %}
-          <p class="text-[11px] text-slate-500 mt-auto pt-2">Named in:
+          {% if c.note %}<p class="text-xs font-medium text-amber-800 my-2">{{ c.note }}</p>{% endif %}
+          <p class="text-xs text-slate-500 mt-auto pt-2">Named in:
             {% for name, url in c.sources %}<a href="{{ url }}" target="_blank" rel="noopener" class="underline hover:text-bcn-green">{{ name }}<span class="sr-only"> (opens in new tab)</span></a>{% if not forloop.last %} · {% endif %}{% endfor %}
           </p>
           {% if c.role %}<p class="text-xs text-bcn-green font-medium mt-2">{% if c.starting_point %}Starting point in the BCN app{% else %}In the BCN app{% endif %}: {{ c.role }}</p>{% endif %}
@@ -48,14 +48,14 @@
     <div class="mt-10 bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center">
       <p class="text-bcn-navy font-semibold mb-4">Which of these fit you?</p>
       <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">Find my matches →</a>
-      <p class="mt-3"><a href="{% url 'resume_template' %}" class="text-sm text-bcn-green font-medium hover:underline">Resume template</a></p>
+      <p class="mt-3"><a href="{% url 'resume_template' %}" class="text-sm text-bcn-green-dark font-medium hover:underline">Resume template</a></p>
     </div>
 
     <div class="mt-8 text-center">
       <div class="flex justify-center">{% include "components/share_page.html" %}</div>
     </div>
 
-    <p class="text-[11px] text-slate-500 mt-8">Sources:
+    <p class="text-xs text-slate-500 mt-8">Sources:
       {% for name, url in sources %}<a href="{{ url }}" target="_blank" rel="noopener" class="underline">{{ name }}<span class="sr-only"> (opens in new tab)</span></a>{% if not forloop.last %} · {% endif %}{% endfor %}.
       LinkedIn lists are linked through news coverage of LinkedIn's report.</p>
   </div>

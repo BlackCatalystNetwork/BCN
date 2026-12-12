@@ -1,6 +1,6 @@
 <form method="get" action="{% url 'job_titles' %}" class="flex gap-2 mb-8" role="search">
   <label for="title-q" class="sr-only">Your job title</label>
   <input type="search" name="q" id="title-q" value="{{ q }}" maxlength="80" placeholder="Your job title" required
-    class="flex-1 min-w-0 min-h-11 bg-white border border-bcn-line rounded-lg px-4 py-2.5 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+    class="flex-1 min-w-0 min-h-11 bg-white border border-bcn-line rounded-lg px-4 py-2.5 text-bcn-navy placeholder-slate-500 focus:outline-none focus:border-bcn-green focus:ring-1 focus:ring-bcn-green/25 transition-colors">
   <button type="submit" class="min-h-11 bg-bcn-green hover:bg-bcn-green-dark text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors">Look it up</button>
 </form>

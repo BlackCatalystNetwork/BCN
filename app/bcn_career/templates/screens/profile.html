@@ -19,22 +19,22 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="profile-first_name" class="block text-sm font-medium text-slate-700 mb-1.5">First name</label>
-            <input type="text" name="first_name" id="profile-first_name" maxlength="100" value="{{ user.first_name }}" class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+            <input type="text" name="first_name" id="profile-first_name" maxlength="100" value="{{ user.first_name }}" class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-500 focus:outline-none focus:border-bcn-green focus:ring-1 focus:ring-bcn-green/25 transition-colors">
             {% if account_errors.first_name %}<p class="text-red-700 text-xs mt-1">{{ account_errors.first_name }}</p>{% endif %}
           </div>
           <div>
             <label for="profile-last_name" class="block text-sm font-medium text-slate-700 mb-1.5">Last name</label>
-            <input type="text" name="last_name" id="profile-last_name" maxlength="100" value="{{ user.last_name }}" class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+            <input type="text" name="last_name" id="profile-last_name" maxlength="100" value="{{ user.last_name }}" class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-500 focus:outline-none focus:border-bcn-green focus:ring-1 focus:ring-bcn-green/25 transition-colors">
             {% if account_errors.last_name %}<p class="text-red-700 text-xs mt-1">{{ account_errors.last_name }}</p>{% endif %}
           </div>
           <div>
             <label for="profile-city" class="block text-sm font-medium text-slate-700 mb-1.5">City</label>
-            <input type="text" name="city" id="profile-city" maxlength="100" value="{{ profile.city }}" class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+            <input type="text" name="city" id="profile-city" maxlength="100" value="{{ profile.city }}" class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-500 focus:outline-none focus:border-bcn-green focus:ring-1 focus:ring-bcn-green/25 transition-colors">
             {% if account_errors.city %}<p class="text-red-700 text-xs mt-1">{{ account_errors.city }}</p>{% endif %}
           </div>
           <div>
             <label for="profile-country" class="block text-sm font-medium text-slate-700 mb-1.5">Country</label>
-            <input type="text" name="country" id="profile-country" maxlength="100" value="{{ profile.country }}" class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+            <input type="text" name="country" id="profile-country" maxlength="100" value="{{ profile.country }}" class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-500 focus:outline-none focus:border-bcn-green focus:ring-1 focus:ring-bcn-green/25 transition-colors">
             {% if account_errors.country %}<p class="text-red-700 text-xs mt-1">{{ account_errors.country }}</p>{% endif %}
           </div>
         </div>
@@ -85,19 +85,19 @@
       <div>
         <label for="profile-professional_headline" class="block text-sm font-medium text-slate-700 mb-1.5">Professional headline</label>
         <input type="text" name="professional_headline" id="profile-professional_headline" value="{{ profile.professional_headline }}"
-          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-500 focus:outline-none focus:border-bcn-green focus:ring-1 focus:ring-bcn-green/25 transition-colors">
       </div>
 
       <div>
         <label for="profile-bio" class="block text-sm font-medium text-slate-700 mb-1.5">About you</label>
         <textarea name="bio" id="profile-bio" rows="3"
-          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">{{ profile.bio }}</textarea>
+          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-500 focus:outline-none focus:border-bcn-green focus:ring-1 focus:ring-bcn-green/25 transition-colors">{{ profile.bio }}</textarea>
       </div>
 
       <div>
         <label for="profile-linkedin_url" class="block text-sm font-medium text-slate-700 mb-1.5">LinkedIn profile URL</label>
         <input type="url" name="linkedin_url" id="profile-linkedin_url" value="{{ profile.linkedin_url }}" placeholder="https://linkedin.com/in/yourname"
-          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-500 focus:outline-none focus:border-bcn-green focus:ring-1 focus:ring-bcn-green/25 transition-colors">
         {% if link_error %}<p class="text-red-700 text-xs mt-1">{{ link_error }}</p>{% endif %}
       </div>
 
@@ -182,7 +182,7 @@
         </label>
         <div class="flex flex-wrap items-center gap-3">
           <input type="password" name="password" required placeholder="Your password" autocomplete="current-password"
-            class="bg-white border border-bcn-line rounded-lg px-4 py-2.5 text-bcn-navy placeholder-slate-400 text-sm">
+            class="bg-white border border-bcn-line rounded-lg px-4 py-2.5 text-bcn-navy placeholder-slate-500 text-sm">
           <button type="submit" class="bg-red-700 hover:bg-red-800 border border-red-700 text-white text-sm font-medium px-5 py-2.5 rounded-xl">Delete my account</button>
         </div>
       </form>

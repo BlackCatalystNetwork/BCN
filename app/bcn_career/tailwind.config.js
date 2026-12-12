@@ -30,6 +30,9 @@ module.exports = {
           line: '#d9e2dd',
           muted: '#4a5d6c',
         },
+        // One step darker than Tailwind's slate-500 so small grey text passes WCAG AA (4.5:1) on the
+        // page background #f5f7f6 too, not only on white (design check, 2026-12-12)
+        slate: {500: '#5b6779'},
       },
       width: percentWidths,
       // Free stand-ins for the brand fonts (Grift, Aktiv Grotesk Extended); the font files are in static/fonts
