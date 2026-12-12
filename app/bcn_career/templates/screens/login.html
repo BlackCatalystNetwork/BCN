@@ -19,12 +19,12 @@
       <div>
         <label for="login-email" class="block text-sm font-medium text-slate-700 mb-1.5">Email address</label>
         <input type="email" name="email" id="login-email" value="{{ email|default:'' }}" required autocomplete="email" maxlength="254"
-          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-500 focus:outline-none focus:border-bcn-green focus:ring-1 focus:ring-bcn-green/25 transition-colors">
       </div>
       <div>
         <label for="login-password" class="block text-sm font-medium text-slate-700 mb-1.5">Password</label>
         <input type="password" name="password" id="login-password" required autocomplete="current-password"
-          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-500 focus:outline-none focus:border-bcn-green focus:ring-1 focus:ring-bcn-green/25 transition-colors">
       </div>
       <p class="text-right -mt-2"><a href="{% url 'password_reset' %}" class="text-xs text-bcn-green hover:underline">Forgot password?</a></p>
       <button type="submit" class="w-full bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold py-3 rounded-xl transition-colors">

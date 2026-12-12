@@ -1,8 +1,8 @@
 {% load bcn %}
 {# Reusable match card component. Plain words only: every term a newcomer may not know gets one line. #}
 {# White card; the band shows once, as the left edge and the bar (UI audit, 2026-10-24: no boxes inside boxes) #}
-<div {% if not public %}id="job-{{ r.job_id }}" {% endif %}class="rounded-xl border border-bcn-line border-l-4 bg-white p-5 scroll-mt-20
-  {% if r.band == 'strong' %}border-l-bcn-green{% elif r.band == 'close' %}border-l-bcn-gold{% else %}border-l-slate-400{% endif %}">
+<div {% if not public %}id="job-{{ r.job_id }}" {% endif %}class="rounded-xl border border-bcn-line bg-white p-5 scroll-mt-20
+  {% if r.band == 'strong' %}edge-strong{% elif r.band == 'close' %}edge-close{% else %}edge-low{% endif %}">
 
   <div class="flex items-start justify-between mb-3">
     <div>
@@ -14,7 +14,7 @@
         {{ r.score }}%
       </span>
       {% if not public and r.previous_score is not None and r.previous_score != r.score %}
-      <p class="text-[10px] text-slate-600 mt-0.5">was {{ r.previous_score }}%</p>
+      <p class="text-xs text-slate-600 mt-0.5">was {{ r.previous_score }}%</p>
       {% endif %}
     </div>
   </div>

@@ -1,0 +1,23 @@
+# Checks the career app's templates for generic "AI-made" design habits with Impeccable's detector
+# (github.com/pbakaus/impeccable, rule-based, no AI, no account). Design check, 2026-12-12; BCN's look is in DESIGN.md.
+# A red run names the template and the habit. core/test_design_rules.py stays the main check; this one adds
+# Impeccable's wider rule list. Version pinned: upgrade on purpose.
+name: Career app design check
+on:
+  push:
+    branches: [main]
+    paths: ['app/bcn_career/templates/**', 'app/bcn_career/*/templates/**', 'DESIGN.md']
+  pull_request:
+    paths: ['app/bcn_career/templates/**', 'app/bcn_career/*/templates/**', 'DESIGN.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  impeccable:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npx --yes impeccable@4.13.8 detect --no-advisory --github app/bcn_career/templates/ app/bcn_career/talent/templates/ app/bcn_career/directory/templates/
