@@ -4,8 +4,10 @@
 # the main pages. The server side is deploy/auto_deploy.sh (setup: deploy/setup_auto_deploy.sh), and
 # any failure there stops the deploy and emails info@. A red run here means: open the run, read which
 # step it stopped at. "Run workflow" on the Actions tab deploys main by hand.
-# Needs one repository secret, CAREER_DEPLOY_SSH_KEY (the deploy key's private half). Without it the
-# deploy job skips, and the manual routine still works as a fallback.
+# Needs one secret, CAREER_DEPLOY_SSH_KEY (the deploy key's private half), stored in the "production"
+# environment (Settings > Environments), never as a repository secret: that environment only lets
+# main deploy, so a workflow on any other branch can't read the key, which can change the server
+# as root. Without it the deploy job skips, and the manual routine still works as a fallback.
 name: Career app tests and deploy
 on:
   pull_request:
@@ -40,6 +42,8 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    # The key is a secret of this environment, whose deployment branch rule allows main only.
+    environment: production
     # One deploy at a time; a newer merge waits for the running one instead of cutting it off.
     concurrency:
       group: career-app-deploy
