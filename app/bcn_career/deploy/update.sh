@@ -5,6 +5,12 @@ cd /srv/bcn/app
 chmod +x deploy/*.sh
 # The code is root's and read-only to the app; only the database and resumes are the app's (lock_code.sh)
 bash deploy/lock_code.sh /srv/bcn/app
+# Automatic deploys (setup_auto_deploy.sh): keep the installed copy current. A rename, not an
+# overwrite, because a deploy may be running the old copy right now.
+if [ -f /usr/local/sbin/bcn-deploy ]; then
+  install -o root -g root -m 755 deploy/auto_deploy.sh /usr/local/sbin/bcn-deploy.new
+  mv -f /usr/local/sbin/bcn-deploy.new /usr/local/sbin/bcn-deploy
+fi
 # Build the site's CSS first, so a failed build stops the deploy before anything changes.
 # The Tailwind CLI is kept in /srv/bcn/cache, so it downloads only once. The app user builds it
 # into the cache, and root copies it in, because the app user can't write to the code.

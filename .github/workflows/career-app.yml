@@ -1,0 +1,105 @@
+# Career app: runs the tests on every pull request, and after a merge into main deploys to the live
+# server once the tests pass (Banks, 2026-12-13; replaces "download main.zip, write 'downloaded'").
+# The deploy: back up the database, copy the code, run deploy/update.sh, the launch check, then check
+# the main pages. The server side is deploy/auto_deploy.sh (setup: deploy/setup_auto_deploy.sh), and
+# any failure there stops the deploy and emails info@. A red run here means: open the run, read which
+# step it stopped at. "Run workflow" on the Actions tab deploys main by hand.
+# Needs one repository secret, CAREER_DEPLOY_SSH_KEY (the deploy key's private half). Without it the
+# deploy job skips, and the manual routine still works as a fallback.
+name: Career app tests and deploy
+on:
+  pull_request:
+    paths: ['app/bcn_career/**', '.github/workflows/career-app.yml']
+  push:
+    branches: [main]
+    paths: ['app/bcn_career/**', '.github/workflows/career-app.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app/bcn_career
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'  # the Droplet's Ubuntu 24.04 Python
+          cache: pip
+          cache-dependency-path: app/bcn_career/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python manage.py test
+        env:
+          DJANGO_DEBUG: 'True'
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    # One deploy at a time; a newer merge waits for the running one instead of cutting it off.
+    concurrency:
+      group: career-app-deploy
+      cancel-in-progress: false
+    env:
+      DEPLOY_HOST: 137.184.175.80
+      DEPLOY_USER: bcndeploy
+      # The server's own key, so the runner talks only to the real server (setup_auto_deploy.sh prints it)
+      DEPLOY_KNOWN_HOST: ''
+    steps:
+      - name: Check the deploy key is set
+        id: ready
+        env:
+          KEY: ${{ secrets.CAREER_DEPLOY_SSH_KEY }}
+        run: |
+          if [ -z "$KEY" ] || [ -z "$DEPLOY_KNOWN_HOST" ]; then
+            echo "::notice::Automatic deploy is not set up yet (no CAREER_DEPLOY_SSH_KEY secret or server key). Skipping."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.go == 'true'
+      - name: Set up the SSH key
+        if: steps.ready.outputs.go == 'true'
+        env:
+          KEY: ${{ secrets.CAREER_DEPLOY_SSH_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077; printf '%s\n' "$KEY" > ~/.ssh/deploy_key)
+          echo "$DEPLOY_HOST $DEPLOY_KNOWN_HOST" > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host bcn
+            HostName $DEPLOY_HOST
+            User $DEPLOY_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            BatchMode yes
+            ServerAliveInterval 30
+            ConnectTimeout 20
+          EOF
+      - name: Send the code and start the deploy
+        if: steps.ready.outputs.go == 'true'
+        run: |
+          git archive --format=tar.gz HEAD:app/bcn_career | ssh bcn "upload $GITHUB_SHA"
+      - name: Wait for the server (backup, copy, update.sh, launch check, pages)
+        if: steps.ready.outputs.go == 'true'
+        run: |
+          for i in $(seq 1 100); do
+            sleep 20
+            out=$(ssh bcn "status $GITHUB_SHA" || echo "running (no answer)")
+            state=$(printf '%s\n' "$out" | tail -n 1)
+            echo "$(date -u +%H:%M:%S) $state"
+            case "$state" in
+              ok) printf '%s\n' "$out"; exit 0 ;;
+              failed*) printf '%s\n' "$out"; echo "::error::Deploy stopped at: ${state#failed }. info@ has the details."; exit 1 ;;
+            esac
+          done
+          echo "::error::The deploy took longer than 33 minutes."; exit 1
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
