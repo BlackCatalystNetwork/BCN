@@ -48,7 +48,7 @@ jobs:
       DEPLOY_HOST: 137.184.175.80
       DEPLOY_USER: bcndeploy
       # The server's own key, so the runner talks only to the real server (setup_auto_deploy.sh prints it)
-      DEPLOY_KNOWN_HOST: ''
+      DEPLOY_KNOWN_HOST: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDuac7Bdr3YJC+JnIMY5l68HqbAbOvIE0u+RtYrBR5k3
     steps:
       - name: Check the deploy key is set
         id: ready
