@@ -59,7 +59,12 @@ How it runs:
    Until then, emails only print to the server log (`journalctl -u bcn-career`).
 
 ## Updating later
-Copy the new code with the same `rsync` command, then run:
+**Automatic (Banks, 2026-12-13):** every merge into `main` that changes `app/bcn_career/` runs `.github/workflows/career-app.yml`. It runs the tests, and only if they pass it sends the code to the server, where `auto_deploy.sh` (installed as `/usr/local/sbin/bcn-deploy`) backs up the database to `/srv/bcn/backups/db-predeploy-<time>.sqlite3`, copies the code (never `.env`, `db.sqlite3*`, `media`), runs `update.sh`, then the launch check, then checks `/`, `/login/`, `/signup/`, `/privacy/`, `/terms/` and `/healthz/` answer 200. A failure stops at that step and emails info@; the GitHub run shows which step. "Run workflow" on the Actions tab deploys `main` again by hand. Deploys never overlap.
+- **The login it uses:** a `bcndeploy` user whose only SSH key can run nothing but `bcn-deploy upload|status <commit>` (set up once with `setup_auto_deploy.sh`). The private key is the GitHub secret `CAREER_DEPLOY_SSH_KEY` and nowhere else. A deploy runs `update.sh` as root, so treat that key like a root key: if it ever leaks, delete `/home/bcndeploy/.ssh/authorized_keys` and make a new one.
+- **What GitHub logs show:** step names, the launch check count and page codes only, because the repo is public. The full log is on the server in `/srv/bcn/deploys/<commit>.log` (last 5 kept).
+- **Fallback:** the manual routine below still works.
+
+**By hand:** copy the new code with the same `rsync` command, then run:
 ```
 ssh root@IP bash /srv/bcn/app/deploy/update.sh
 ```
