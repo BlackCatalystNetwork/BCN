@@ -89,17 +89,21 @@ def emerging_view(request):
     """Emerging careers: newer and growing roles from published lists. Public, so it can be shared."""
     from .emerging import CAREER_US_TITLES, EMERGING, GROUPS, SHRINKING, SOURCES, STARTING_POINT
     from .role_summaries import info_for
+    from .skills_by_role import NOT_PUBLIC, role_slug
     from .us_titles import us_titles_for
     titles = dict(JobTitle.objects.values_list('id', 'title'))
     careers = [{
         'name': name, 'what': what, 'suits': suits, 'note': note,
         'sources': [SOURCES[s] for s in srcs],
         'role': titles.get(role_id), 'starting_point': name in STARTING_POINT,
+        'skills_slug': role_slug(role_id) if role_id in titles and role_id not in NOT_PUBLIC else '',
         'us_titles': CAREER_US_TITLES.get(name) or us_titles_for(role_id),
     } for name, what, srcs, suits, role_id, note in EMERGING]
     by_name = {c['name']: c for c in careers}
     groups = [{'name': g, 'careers': [by_name[n] for n in names]} for g, names in GROUPS]
-    shrinking = [{'name': name, 'moves': [titles[r] for r in moves if r in titles]} for name, moves in SHRINKING]
+    shrinking = [{'name': name, 'moves': [{'title': titles[r],
+                                            'slug': role_slug(r) if r not in NOT_PUBLIC else ''}
+                                           for r in moves if r in titles]} for name, moves in SHRINKING]
     from .faq import breadcrumb_schema
     return render(request, 'screens/emerging.html', {
         'groups': groups, 'shrinking': shrinking, 'sources': list(SOURCES.values()),

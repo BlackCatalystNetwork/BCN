@@ -26,13 +26,17 @@ class EmergingCardFixesTests(TestCase):
         self.assertIn('Data Center Technician', dc)
         card = self.card(self.client.get('/careers/emerging/').content.decode(), 'Data Center Technician')
         self.assertNotIn('Help Desk Technician', card)
-        self.assertIn('Starting point in the BCN app: IT Support / Desktop Analyst', card)
+        self.assertIn('Starting point in the BCN app:', card)
+        self.assertIn('href="/careers/skills/it-support/"', card)
+        self.assertIn('IT Support / Desktop Analyst skills', card)
 
     def test_psychiatric_np_is_not_listed_as_rn(self):
         card = self.card(self.client.get('/careers/emerging/').content.decode(), 'Psychiatric Nurse Practitioner')
         self.assertIn('Psychiatric-Mental Health Nurse Practitioner (PMHNP)', card)
         self.assertNotIn('US job titles:</span> Registered Nurse', card)
-        self.assertIn('Starting point in the BCN app: Registered Nurse (RN)', card)
+        self.assertIn('Starting point in the BCN app:', card)
+        self.assertIn('href="/careers/skills/registered-nurse/"', card)
+        self.assertIn('Registered Nurse (RN) skills', card)
 
     def test_founder_has_us_titles(self):
         card = self.card(self.client.get('/careers/emerging/').content.decode(), 'Founder')

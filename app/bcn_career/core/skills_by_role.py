@@ -121,6 +121,14 @@ def skills_index_view(request):
     })
 
 
+def title_equivalents_for(job_id):
+    """Job titles from other countries that map to this role (TITLE_EQUIVALENTS), for linking the
+    skills page back to the title lookup. Only relationships already in the data; none invented."""
+    from .titles import entries
+    by_index = {e['index']: e for e in entries()}
+    return [by_index[i] for i, entry in enumerate(TITLE_EQUIVALENTS) if job_id in entry[2] and i in by_index]
+
+
 def role_skills_view(request, slug):
     job_id = slug.replace('-', '_')
     if '_' in slug or job_id in NOT_PUBLIC:
@@ -133,6 +141,7 @@ def role_skills_view(request, slug):
     short = short_role_name(job.title)
     return render(request, 'screens/role_skills.html', {
         'job': job, 'name': name, 'notes': notes, 'short_name': short,
+        'title_equivalents': title_equivalents_for(job.id),
         'page_title': seo_title(f'Skills needed for {short} jobs in Canada', f'{short} skills in Canada', short),
         'breadcrumb_schema': breadcrumb_schema(settings.SITE_URL, [
             ('BCN career app', '/'), ('Skills by role', reverse('skills_by_role')), (name, request.path)]),

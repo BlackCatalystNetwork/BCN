@@ -82,8 +82,10 @@ def job_title_view(request, slug):
     info = describe_title(entry['index'], entry['name'])
     found = {j.id: j for j in JobTitle.objects.filter(id__in=info['job_ids'])}
     roles = [found[i] for i in info['job_ids'] if i in found]
-    for r in roles:  # each role links to its public skills page
+    from .work_while_you_qualify import has_page, page_url
+    for r in roles:  # each role links to its public skills page, and to its licence page if it has one
         r.skills_slug = '' if r.id in NOT_PUBLIC else role_slug(r.id)
+        r.qualify_url = page_url(r.id) if has_page(r.id) else ''
     return render(request, 'screens/job_title.html', {
         'entry': entry, 'info': info, 'roles': roles,
         'page_title': seo_title(f'What is "{entry["name"]}" called in Canada?',
