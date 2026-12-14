@@ -24,8 +24,14 @@ LANDING_FAQ = [
      'Often it means knowing how things are done here, not a separate skill: different resume formats, interview '
      'expectations, and different names for the same work. The app helps with that translation, showing you '
      'the Canadian title for your experience and what to add next.'),
+    ('Can I use it before I move to Canada?',
+     'Yes. The app works from anywhere, so you can see which Canadian roles match your experience and what to '
+     'work on before you arrive. Choose "Not in Canada yet" when you sign up.'),
     ('Does it cost anything?',
      'No. The BCN Career App is free, and candidates never pay.'),
+    ('Do I need an account to use the free tools?',
+     'No. The job title lookup, resume check, resume template, skills by role and work while you qualify pages '
+     'need no account. Your personal career report needs a free account, so your results can be saved.'),
     ('Which employers hire people based in Canada?',
      'Our international employers page lists companies headquartered outside Canada that hire people based in '
      'Canada: remotely from Canada, in their Canadian offices, or by sponsoring a move abroad. Each listing '
@@ -105,7 +111,7 @@ def organization_schema(site_url):
 FREE_TOOLS = {
     'app': ('BCN career app',
             'Upload your resume or list your skills to see the Canadian roles you fit, your skill gaps and next '
-            'steps. Free, for Black professionals and skilled newcomers in Canada.'),
+            'steps. Free, for Black professionals and skilled newcomers in Canada or planning to move here.'),
     'resume_check': ('Free Canadian resume check',
                      'Plain-language feedback on what Canadian employers leave out of resumes: date of birth, '
                      'photo, ID numbers, length and more. No account needed, and the file is never kept.'),
@@ -118,6 +124,9 @@ FREE_TOOLS = {
     'work_while_you_qualify': ('Work while you qualify',
                               'For doctors, nurses, pharmacists, engineers, teachers and other licensed professionals: '
                               'roles you can start in Canada without a licence while you work toward one.'),
+    'before_you_arrive': ('Moving to Canada? Prepare before you arrive',
+                          'One starting point for people planning to move to Canada: find your Canadian job title, '
+                          'check your resume, see your skill gaps and explore employers. Free.'),
     'resume_template': ('Free resume template',
                         'Word resume templates that hiring software can read (general, entry level and senior), plus a how-to guide.'),
 }
@@ -141,8 +150,36 @@ def free_tool_schema(site_url, path, name, description):
         'operatingSystem': 'Any (web browser)',
         'isAccessibleForFree': True,
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'CAD'},
-        'audience': {'@type': 'Audience', 'audienceType': 'Black professionals and skilled newcomers in Canada'},
+        'audience': {'@type': 'Audience',
+                     'audienceType': 'Black professionals and skilled newcomers in Canada or planning to move to Canada'},
         'publisher': {'@id': organization_id()},
+    }
+    return safe_json(data)
+
+
+SEO_TITLE_MAX = 65
+
+
+def seo_title(*options, suffix=' | BCN'):
+    """A <title> that fits in search results: the first wording that fits with the site name, else the first
+    that fits without it, else the last (shortest) one. Pass the wordings longest-wanted first."""
+    for text in options:
+        if len(text) + len(suffix) <= SEO_TITLE_MAX:
+            return text + suffix
+    for text in options:
+        if len(text) <= SEO_TITLE_MAX:
+            return text
+    return options[-1]
+
+
+def breadcrumb_schema(site_url, crumbs):
+    """BreadcrumbList JSON-LD from [(name, path)], home first, this page last."""
+    base = site_url.rstrip('/')
+    data = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': [{'@type': 'ListItem', 'position': n, 'name': name, 'item': base + path}
+                            for n, (name, path) in enumerate(crumbs, 1)],
     }
     return safe_json(data)
 

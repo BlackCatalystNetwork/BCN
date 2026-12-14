@@ -14,7 +14,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 
 from .models import JobTitle
-from .faq import job_title_faq
+from .faq import breadcrumb_schema, job_title_faq, seo_title
 from .normalize import TITLE_EQUIVALENTS, describe_title, find_title
 from .skills_by_role import NOT_PUBLIC, role_slug
 
@@ -84,6 +84,11 @@ def job_title_view(request, slug):
         r.skills_slug = '' if r.id in NOT_PUBLIC else role_slug(r.id)
     return render(request, 'screens/job_title.html', {
         'entry': entry, 'info': info, 'roles': roles,
+        'page_title': seo_title(f'What is "{entry["name"]}" called in Canada?',
+                                f'{entry["name"]}: what it\'s called in Canada', f'{entry["name"]} in Canada'),
+        'breadcrumb_schema': breadcrumb_schema(settings.SITE_URL, [
+            ('BCN career app', '/'), ("What's my job called in Canada?", reverse('job_titles')),
+            (entry['name'], request.path)]),
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': f"What {entry['name']} is called in Canada, from Black Catalyst Network:",
         'faq_schema': job_title_faq(entry['name'], info['canadian_title'], info['note']),

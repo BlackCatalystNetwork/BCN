@@ -1,10 +1,11 @@
 from django.urls import path
 from django.views.generic import RedirectView
 
-from . import ops, password_reset, skills_by_role, titles, views, work_while_you_qualify
+from . import before_you_arrive, ops, password_reset, skills_by_role, titles, views, work_while_you_qualify
 
 urlpatterns = [
     path('', views.landing, name='landing'),
+    path('careers/before-you-arrive/', before_you_arrive.before_you_arrive_view, name='before_you_arrive'),
     path('careers/emerging/', views.emerging_view, name='emerging'),
     path('careers/job-titles/', titles.job_titles_view, name='job_titles'),
     path('careers/job-titles/<slug:slug>/', titles.job_title_view, name='job_title'),

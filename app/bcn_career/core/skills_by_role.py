@@ -13,7 +13,7 @@ from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
 
-from .faq import FREE_TOOLS, faq_schema, free_tool_schema
+from .faq import FREE_TOOLS, breadcrumb_schema, faq_schema, free_tool_schema, seo_title
 from .models import JobTitle
 from .normalize import TITLE_EQUIVALENTS, find_title
 
@@ -55,6 +55,13 @@ def role_slug(job_id):
 def role_name(title):
     """'Physician (internationally trained)' -> 'Physician': the page is for anyone heading into the role."""
     return re.sub(r'\s*\(internationally trained\)', '', title).strip()
+
+
+def short_role_name(title):
+    """'Data Scientist / Machine Learning Developer' -> 'Data Scientist': for page titles and descriptions,
+    which search engines cut off when they run long."""
+    name = re.sub(r'\s*\([^)]*\)', '', role_name(title)).strip()
+    return name.split(' / ')[0].strip()
 
 
 def public_note(text):
@@ -121,8 +128,12 @@ def role_skills_view(request, slug):
         raise Http404
     name = role_name(job.title)
     notes = [n for n in (public_note(job.terminology_gap), public_note(job.special_warning)) if n]
+    short = short_role_name(job.title)
     return render(request, 'screens/role_skills.html', {
-        'job': job, 'name': name, 'notes': notes,
+        'job': job, 'name': name, 'notes': notes, 'short_name': short,
+        'page_title': seo_title(f'Skills needed for {short} jobs in Canada', f'{short} skills in Canada', short),
+        'breadcrumb_schema': breadcrumb_schema(settings.SITE_URL, [
+            ('BCN career app', '/'), ('Skills by role', reverse('skills_by_role')), (name, request.path)]),
         'work_while_you_qualify_url': qualify_page_url(job.id),
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': f'The skills Canadian employers ask for in {name} jobs, from Black Catalyst Network:',

@@ -10,7 +10,7 @@ from .csv_safe import safe_row
 from .models import (
     VERIFICATION_VALID_DAYS, Profile, JobTitle, SkillProfile, GapReport,
     ShareToken, KitFailure, OutcomeTracking, Transaction,
-    MemberConnection, VerifiedEmployer, NewsletterSubscriber, PageViewDaily,
+    MemberConnection, VerifiedEmployer, NewsletterSubscriber, PageViewDaily, VisitSourceDaily,
 )
 
 
@@ -187,6 +187,21 @@ class NewsletterSubscriberAdmin(admin.ModelAdmin):
         return False
 
 
+@admin.register(VisitSourceDaily)
+class VisitSourceDailyAdmin(admin.ModelAdmin):
+    """Read-only: how many visits came from search, BCN's website, social media or AI assistants, per page and day."""
+    list_display = ['path', 'date', 'source', 'count']
+    list_filter = ['source', 'date']
+    search_fields = ['path']
+    date_hierarchy = 'date'
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+
 @admin.register(PageViewDaily)
 class PageViewDailyAdmin(admin.ModelAdmin):
     """Read-only counts: what Banks needs is which pages members open, not who opened them.
@@ -205,6 +220,14 @@ class PageViewDailyAdmin(admin.ModelAdmin):
         extra_context = extra_context or {}
         extra_context['page_view_totals_30d'] = totals
         extra_context['page_view_totals_since'] = since
+        # Where visitors came from and sign-up to report counts (SEO sprint, Banks 2026-12-14): totals only
+        extra_context['source_totals_30d'] = (VisitSourceDaily.objects.filter(date__gte=since)
+                                              .values('source').annotate(total=Sum('count')).order_by('-total'))
+        extra_context['search_pages_30d'] = (VisitSourceDaily.objects.filter(date__gte=since, source='search')
+                                             .values('path').annotate(total=Sum('count')).order_by('-total')[:20])
+        extra_context['source_labels'] = dict(VisitSourceDaily.SOURCES)
+        from .funnel import funnel
+        extra_context['funnel'] = funnel(30)
         return super().changelist_view(request, extra_context=extra_context)
 
     def has_add_permission(self, request):
