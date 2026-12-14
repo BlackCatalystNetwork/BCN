@@ -230,8 +230,8 @@ HOW_IT_WORKS = [
 LANDING_TOOL_LINKS = [('before_you_arrive', 'Moving to Canada? Start here'),
                       ('job_titles', "What's my job called in Canada?"),
                       ('resume_check', 'Free Canadian resume check'),
-                      ('skills_by_role', 'Skills employers ask for, by role'),
-                      ('work_while_you_qualify', 'Work while you qualify'),
+                      ('skills_by_role', 'Skills needed for Canadian jobs'),
+                      ('work_while_you_qualify', 'Jobs while you get licensed'),
                       ('emerging', 'Emerging careers in Canada')]  # resume template stays off the homepage body (Banks)
 
 

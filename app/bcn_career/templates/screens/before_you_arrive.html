@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Moving to Canada? Prepare your career before you arrive | BCN{% endblock %}
-{% block og_title %}Moving to Canada? Prepare your career before you arrive | Black Catalyst Network{% endblock %}
-{% block meta_description %}Moving to Canada? Find your Canadian job title, check your resume, see your skill gaps and explore employers before you arrive. Free tools from BCN.{% endblock %}
-{% block og_description %}Free tools to prepare your Canadian career before you arrive.{% endblock %}
+{% block title %}Moving to Canada? Prepare for your career | BCN{% endblock %}
+{% block og_title %}Moving to Canada? Prepare for your career before you arrive{% endblock %}
+{% block meta_description %}Prepare for the Canadian job market before you arrive. Explore Canadian job titles, check your resume, identify skill gaps and research employers for free.{% endblock %}
+{% block og_description %}Find out what Canadian employers call your role, what skills they ask for, how to prepare your resume and what other options you have. Free.{% endblock %}
 
 {% block extra_head %}<script type="application/ld+json">{{ breadcrumb_schema }}</script>{% endblock %}
 
@@ -18,15 +18,23 @@
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
     </a>
 
-    <h2 class="mt-12 text-bcn-navy font-bold text-xl mb-3">What would you like to do?</h2>
-    <ul class="divide-y divide-bcn-line bg-white border border-bcn-line rounded-xl mb-10">
-      {% for name, label, line in tools %}
-      <li><a href="{% url name %}" class="block px-5 py-3 min-h-11 hover:bg-slate-50 transition-colors">
-        <span class="block text-bcn-navy font-semibold">{{ label }}</span>
-        <span class="block text-sm text-slate-600 mt-0.5">{{ line }}</span>
-      </a></li>
+    <h2 class="mt-12 text-bcn-navy font-bold text-2xl mb-6">What would you like to do?</h2>
+    {# Three stages (Banks, 2026-12-14): core/before_you_arrive.py STAGES #}
+    <ol class="space-y-8 mb-12">
+      {% for heading, stage_tools in stages %}
+      <li>
+        <h3 class="flex items-center gap-3 text-bcn-navy font-bold text-lg mb-3"><span class="w-7 h-7 rounded-full bg-bcn-green text-white text-sm font-bold flex items-center justify-center flex-shrink-0" aria-hidden="true">{{ forloop.counter }}</span>{{ heading }}</h3>
+        <ul class="space-y-2">
+          {% for name, label, line in stage_tools %}
+          <li><a href="{% if name == 'register' and user.is_authenticated %}{% url 'resume' %}{% else %}{% url name %}{% endif %}" class="block px-5 py-3 min-h-11 bg-white border border-bcn-line rounded-xl hover:border-bcn-green transition-colors">
+            <span class="block text-bcn-navy font-semibold">{{ label }}</span>
+            <span class="block text-sm text-slate-600 mt-0.5">{{ line }}</span>
+          </a></li>
+          {% endfor %}
+        </ul>
+      </li>
       {% endfor %}
-    </ul>
+    </ol>
 
     <section id="faq" aria-labelledby="faq-heading" class="scroll-mt-24 mb-8">
       <h2 id="faq-heading" class="text-bcn-navy font-bold text-xl mb-3">Common questions</h2>

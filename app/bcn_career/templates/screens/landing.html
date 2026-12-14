@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Free Canada career assessment for newcomers | BCN{% endblock %}
-{% block meta_description %}Moving to Canada or already here? See the Canadian jobs that match your experience, what they're called here and the skills or certificates you may need. Free.{% endblock %}
+{% block meta_description %}Find Canadian jobs that match your international experience. Explore job titles, skill gaps and career options before or after moving to Canada.{% endblock %}
 {% block extra_head %}<script type="application/ld+json">{{ app_schema }}</script>{% endblock %}
 {% block og_description %}See where your skills stand in Canada. Matched Canadian job titles, skill gaps and next steps — free.{% endblock %}
 
@@ -17,9 +17,10 @@
       {% endfor %}
     </ol>
     <a href="{% url 'register' %}" class="mt-8 inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-8 py-3.5 rounded-xl transition-colors">
-      Get my free report
+      Get my free career report
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
     </a>
+    <p class="mt-3 text-sm text-bcn-muted">Free to use. No Canadian work experience needed.</p>
   </div>
 
   {% with r=sample %}

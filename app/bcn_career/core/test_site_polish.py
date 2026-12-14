@@ -68,7 +68,7 @@ class SitePolishTests(TestCase):
         html = self.client.get('/', HTTP_HOST='localhost').content.decode()
         self.assertIn('<link rel="canonical" href="https://careers.example.ca/">', html)
         # The homepage has its own description since the AEO/SEO handover (2026-10-24)
-        self.assertIn('name="description" content="Moving to Canada or already here?', html)
+        self.assertIn('name="description" content="Find Canadian jobs that match your international experience.', html)
 
     def test_robots_txt(self):
         r = self.client.get('/robots.txt')
