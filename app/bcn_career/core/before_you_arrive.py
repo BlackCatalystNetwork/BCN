@@ -11,18 +11,26 @@ from django.shortcuts import render
 
 from .faq import breadcrumb_schema, faq_schema
 
-# (url name, link text, one line on what it does). Only tools that exist and work without an account,
-# except the career report, which is the main button above them.
-TOOLS = [
-    ('job_titles', 'Find my Canadian job title', 'What employers in Canada call the job you do now.'),
-    ('resume_check', 'Check my resume', 'What Canadian employers leave out of a resume. No account needed.'),
-    ('skills_by_role', 'Explore my skill gaps', 'The skills, tools and certificates employers ask for, role by role.'),
-    ('work_while_you_qualify', 'Work while I qualify',
-     'For licensed professions: roles you can start before you have a Canadian licence.'),
-    ('resume_template', 'Get a Canadian resume template', 'Word templates that hiring software can read.'),
-    ('employer_directory', 'Explore Canadian employers', 'Employers in every province and territory, by field.'),
-    ('emerging', 'Explore emerging careers', 'Newer and growing careers, and the skills that transfer into them.'),
+# Three stages (Banks, 2026-12-14): (heading, [(url name, link text, one line)]). Only tools that exist.
+STAGES = [
+    ('Understand your career options', [
+        ('job_titles', 'Find my Canadian job title', 'What employers in Canada call the job you do now.'),
+        ('skills_by_role', 'Explore my skill gaps', 'The skills, tools and certificates employers ask for, role by role.'),
+        ('emerging', 'Explore emerging careers', 'Newer and growing careers, and the skills that transfer into them.'),
+    ]),
+    ('Prepare before you arrive', [
+        ('resume_check', 'Check my resume', 'What Canadian employers leave out of a resume. No account needed.'),
+        ('resume_template', 'Get a Canadian resume template', 'Word templates that hiring software can read.'),
+        ('work_while_you_qualify', 'Jobs while you get licensed',
+         'For licensed professions: roles you can start before you have a Canadian licence.'),
+    ]),
+    ('Explore the Canadian job market', [
+        ('employer_directory', 'Explore Canadian employers', 'Employers in every province and territory, by field.'),
+        ('register', 'Get my personalized career report',
+         'The Canadian roles that match your experience, your skill gaps and next steps. Free account.'),
+    ]),
 ]
+TOOLS = [tool for _, tools in STAGES for tool in tools if tool[0] != 'register']
 
 # Official source for anything about visas, permits or permanent residence (checked 2026-12-14)
 IRCC_URL = 'https://www.canada.ca/en/services/immigration-citizenship.html'
@@ -56,7 +64,7 @@ PRE_ARRIVAL_FAQ = [
 def before_you_arrive_view(request):
     site = settings.SITE_URL
     return render(request, 'screens/before_you_arrive.html', {
-        'tools': TOOLS, 'faq': PRE_ARRIVAL_FAQ, 'faq_schema': faq_schema(PRE_ARRIVAL_FAQ), 'ircc_url': IRCC_URL,
+        'stages': STAGES, 'faq': PRE_ARRIVAL_FAQ, 'faq_schema': faq_schema(PRE_ARRIVAL_FAQ), 'ircc_url': IRCC_URL,
         'breadcrumb_schema': breadcrumb_schema(site, [('BCN career app', '/'),
                                                       ('Before you arrive', request.path)]),
         'share_url': site.rstrip('/') + request.path,

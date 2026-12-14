@@ -10,7 +10,7 @@ from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 
-from .before_you_arrive import IRCC_URL, PRE_ARRIVAL_FAQ, TOOLS
+from .before_you_arrive import IRCC_URL, PRE_ARRIVAL_FAQ, STAGES, TOOLS
 from .faq import LANDING_FAQ, SEO_TITLE_MAX
 from .funnel import funnel
 from .middleware import visit_source
@@ -46,6 +46,8 @@ class BeforeYouArriveTests(TestCase):
             self.assertIn(self.client.get(reverse(name)).status_code, (200,), name)
         self.assertIn(reverse('register'), html)
         self.assertIn(IRCC_URL, html)
+        for heading, _ in STAGES:
+            self.assertIn(heading, html)
 
     def test_faq_schema_matches_the_visible_questions(self):
         html = self.client.get(HUB).content.decode()

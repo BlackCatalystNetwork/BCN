@@ -48,7 +48,7 @@ class FaqAndSchemaTests(TestCase):
             self.assertEqual(org['email'], 'info@blackcatalystnetwork.ca')
 
     def test_homepage_has_its_own_description(self):
-        self.assertIn('<meta name="description" content="Moving to Canada or already here?', self.page)
+        self.assertIn('<meta name="description" content="Find Canadian jobs that match your international experience.', self.page)
 
     def test_organization_matches_the_website_and_has_no_street_address(self):
         # Same Organization as the website's src/seo.ts (Banks, 2026-12-05): city, province and country only
