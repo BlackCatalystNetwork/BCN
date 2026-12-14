@@ -68,6 +68,10 @@
       <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">Find my matches →</a>
     </div>
 
+    <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-6 text-sm">
+      <a href="{% url 'before_you_arrive' %}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Moving to Canada? Start here</a>
+      <a href="{% url 'employer_directory' %}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Employers hiring across Canada</a>
+    </div>
     <div class="mt-8 text-center">
       <div class="flex justify-center">{% include "components/share_page.html" %}</div>
     </div>

@@ -32,6 +32,31 @@ STAGES = [
 ]
 TOOLS = [tool for _, tools in STAGES for tool in tools if tool[0] != 'register']
 
+# Which cards need an account, so the page can say so plainly (SEO remediation, Banks 2026-12-14).
+# Everything else on the page works without one.
+NEEDS_ACCOUNT = {'register'}
+
+# Optional preparation checklist (SEO remediation, Banks 2026-12-14): the same existing tools, as tasks
+# a visitor can tick off and copy. Progress stays on their own device (static/js/checklist.js); nothing
+# is sent to BCN and no account is needed. (task, url name, needs an account)
+CHECKLIST = [
+    ('Understand your options', [
+        ('Find what your job is called in Canada', 'job_titles', False),
+        ('See the skills employers ask for in roles like yours', 'skills_by_role', False),
+        ('If your profession is licensed, see work you can start while you qualify',
+         'work_while_you_qualify', False),
+    ]),
+    ('Prepare your resume', [
+        ('Check your resume for what Canadian employers leave out', 'resume_check', False),
+        ('Rewrite it with the free Canadian resume template', 'resume_template', False),
+    ]),
+    ('Plan your next steps', [
+        ('Get your personalized career report and skill gaps', 'register', True),
+        ('Research Canadian employers in your field', 'employer_directory', False),
+        ('See which international employers hire people based in Canada', 'hiring_from_canada', False),
+    ]),
+]
+
 # Official source for anything about visas, permits or permanent residence (checked 2026-12-14)
 IRCC_URL = 'https://www.canada.ca/en/services/immigration-citizenship.html'
 
@@ -63,8 +88,18 @@ PRE_ARRIVAL_FAQ = [
 
 def before_you_arrive_view(request):
     site = settings.SITE_URL
+    from django.urls import reverse
+    checklist, n = [], 0
+    for heading, tasks in CHECKLIST:
+        items = []
+        for label, name, needs in tasks:
+            n += 1
+            items.append({'label': label, 'url': reverse(name), 'needs_account': needs, 'id': f'check-{n}'})
+        checklist.append((heading, items))
     return render(request, 'screens/before_you_arrive.html', {
-        'stages': STAGES, 'faq': PRE_ARRIVAL_FAQ, 'faq_schema': faq_schema(PRE_ARRIVAL_FAQ), 'ircc_url': IRCC_URL,
+        'stages': STAGES, 'needs_account': NEEDS_ACCOUNT, 'checklist': checklist,
+        'checklist_total': n,
+        'faq': PRE_ARRIVAL_FAQ, 'faq_schema': faq_schema(PRE_ARRIVAL_FAQ), 'ircc_url': IRCC_URL,
         'breadcrumb_schema': breadcrumb_schema(site, [('BCN career app', '/'),
                                                       ('Before you arrive', request.path)]),
         'share_url': site.rstrip('/') + request.path,

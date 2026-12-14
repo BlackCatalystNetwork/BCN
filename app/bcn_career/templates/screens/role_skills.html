@@ -65,6 +65,16 @@
     <p class="mb-6"><a href="{{ work_while_you_qualify_url }}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark underline">Work you can start while you qualify</a></p>
     {% endif %}
 
+    {% if title_equivalents %}
+    <h2 class="text-bcn-navy font-bold text-xl mb-3">Called something else where you worked?</h2>
+    <p class="text-slate-700 mb-3">These job titles from other countries match {{ name }} work in Canada:</p>
+    <ul class="flex flex-wrap gap-2 mb-8">
+      {% for t in title_equivalents %}
+      <li><a href="{% url 'job_title' t.slug %}" class="inline-flex items-center min-h-11 px-4 bg-white border border-bcn-line rounded-full text-bcn-navy font-medium hover:border-bcn-green">{{ t.name }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
     <div class="bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center mb-8">
       <p class="text-bcn-navy font-semibold mb-4">See how close you are</p>
       <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">Check my match →</a>
@@ -73,6 +83,11 @@
     <h2 class="text-bcn-navy font-bold text-xl mb-3">Look up another role</h2>
     {% include "components/skills_search.html" %}
 
+    <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 mb-6 text-sm">
+      <a href="{% url 'before_you_arrive' %}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Moving to Canada? Start here</a>
+      <a href="{% url 'employer_directory' %}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Explore Canadian employers</a>
+      <a href="{% url 'resume_check' %}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Free resume check</a>
+    </div>
     <div class="flex justify-center">{% include "components/share_page.html" %}</div>
   </div>
 </div>

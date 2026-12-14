@@ -29,6 +29,7 @@
       <li class="bg-white border border-bcn-line rounded-xl px-5 py-4">
         {% if r.skills_slug %}<a href="{% url 'role_skills' r.skills_slug %}" class="text-bcn-navy font-semibold underline decoration-bcn-green/40 hover:text-bcn-green-dark">{{ r.title }}</a>{% else %}<p class="text-bcn-navy font-semibold">{{ r.title }}</p>{% endif %}
         {% if r.summary %}<p class="text-sm text-slate-700 mt-1">{{ r.summary }}</p>{% endif %}
+        {% if r.qualify_url %}<p class="text-sm mt-2"><a href="{{ r.qualify_url }}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark underline">Work you can start while you qualify</a></p>{% endif %}
       </li>
       {% endfor %}
     </ul>
@@ -43,6 +44,7 @@
     {% include "components/title_search.html" %}
 
     <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 mb-6 text-sm">
+      <a href="{% url 'before_you_arrive' %}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Moving to Canada? Start here</a>
       <a href="{% url 'resume_check' %}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Free resume check</a>
       <a href="{{ website_url }}/resources/how-to-convert-your-nigerian-resume-to-canadian-format/" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Canadian resume guide</a>
     </div>

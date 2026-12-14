@@ -31,12 +31,49 @@
           <li><a href="{% if name == 'register' and user.is_authenticated %}{% url 'resume' %}{% else %}{% url name %}{% endif %}" class="block px-5 py-3 min-h-11 bg-white border border-bcn-line rounded-xl hover:border-bcn-green transition-colors">
             <span class="block text-bcn-navy font-semibold">{{ label }}</span>
             <span class="block text-sm text-slate-600 mt-0.5">{{ line }}</span>
+            <span class="block text-xs font-medium text-bcn-green mt-1">{% if name in needs_account %}Free account{% else %}No account needed{% endif %}</span>
           </a></li>
           {% endfor %}
         </ul>
       </li>
       {% endfor %}
     </ol>
+
+    {# Optional checklist (SEO remediation, Banks 2026-12-14): tick tasks off and copy the list.
+       Progress is kept on this device only (static/js/checklist.js); without JavaScript the list
+       still reads and ticks by hand, and the plain-text copy below can be copied as it is. #}
+    <section aria-labelledby="checklist-heading" class="mb-12" data-checklist>
+      <h2 id="checklist-heading" class="text-bcn-navy font-bold text-2xl mb-2">Your preparation checklist</h2>
+      <p class="text-slate-700 mb-1">Tick things off as you go. Your ticks stay on this device; BCN does not see them.</p>
+      <p class="text-sm font-medium text-bcn-green mb-4 hidden" data-checklist-progress aria-live="polite"></p>
+      {% for heading, tasks in checklist %}
+      <h3 class="text-bcn-navy font-bold text-lg mt-6 mb-2">{{ heading }}</h3>
+      <ul class="space-y-2">
+        {% for task in tasks %}
+        <li class="flex items-start gap-3 bg-white border border-bcn-line rounded-xl px-4 py-3">
+          <input type="checkbox" id="{{ task.id }}" data-checklist-item class="mt-1 w-5 h-5 shrink-0 accent-[#1f7b44]">
+          <label for="{{ task.id }}" class="flex-1 cursor-pointer">
+            <a href="{{ task.url }}" class="text-bcn-navy font-medium underline decoration-bcn-green/40 hover:text-bcn-green-dark">{{ task.label }}</a>
+            <span class="block text-xs font-medium text-bcn-green mt-0.5">{% if task.needs_account %}Free account{% else %}No account needed{% endif %}</span>
+          </label>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button type="button" data-checklist-copy class="hidden items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 min-h-11 rounded-xl transition-colors">Copy my checklist</button>
+        <span class="text-sm font-medium text-bcn-green" data-checklist-status aria-live="polite"></span>
+      </div>
+      <details class="mt-4">
+        <summary class="cursor-pointer min-h-11 inline-flex items-center text-sm text-bcn-green hover:text-bcn-green-dark font-medium">Checklist as plain text</summary>
+        <pre class="mt-2 whitespace-pre-wrap bg-white border border-bcn-line rounded-xl p-4 text-sm text-slate-700" data-checklist-text>Moving to Canada: my preparation checklist
+{% for heading, tasks in checklist %}
+{{ heading }}
+{% for task in tasks %}[ ] {{ task.label }}: {{ site_url }}{{ task.url }}
+{% endfor %}{% endfor %}
+Free tools from Black Catalyst Network: {{ site_url }}{% url 'before_you_arrive' %}</pre>
+      </details>
+    </section>
 
     <section id="faq" aria-labelledby="faq-heading" class="scroll-mt-24 mb-8">
       <h2 id="faq-heading" class="text-bcn-navy font-bold text-xl mb-3">Common questions</h2>
@@ -61,4 +98,4 @@
 </div>
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/share.js' %}" defer></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/share.js' %}" defer></script><script src="{% static 'js/checklist.js' %}" defer></script>{% endblock %}

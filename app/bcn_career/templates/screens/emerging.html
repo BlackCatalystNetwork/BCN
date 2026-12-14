@@ -27,7 +27,7 @@
           <p class="text-xs text-slate-500 mt-auto pt-2">Named in:
             {% for name, url in c.sources %}<a href="{{ url }}" target="_blank" rel="noopener" class="underline hover:text-bcn-green">{{ name }}<span class="sr-only"> (opens in new tab)</span></a>{% if not forloop.last %} · {% endif %}{% endfor %}
           </p>
-          {% if c.role %}<p class="text-xs text-bcn-green font-medium mt-2">{% if c.starting_point %}Starting point in the BCN app{% else %}In the BCN app{% endif %}: {{ c.role }}</p>{% endif %}
+          {% if c.role %}<p class="text-xs text-bcn-green font-medium mt-2">{% if c.starting_point %}Starting point in the BCN app{% else %}In the BCN app{% endif %}: {% if c.skills_slug %}<a href="{% url 'role_skills' c.skills_slug %}" class="underline hover:text-bcn-green-dark">{{ c.role }} skills</a>{% else %}{{ c.role }}{% endif %}</p>{% endif %}
         </div>
         {% endfor %}
       </div>
@@ -40,7 +40,7 @@
         {% for s in shrinking %}
         <div class="bg-white border border-bcn-line rounded-xl p-5">
           <h3 class="text-bcn-navy font-semibold mb-2">{{ s.name }}</h3>
-          <ul class="space-y-1">{% for m in s.moves %}<li class="text-sm text-bcn-green font-medium">{{ m }}</li>{% endfor %}</ul>
+          <ul class="space-y-1">{% for m in s.moves %}<li class="text-sm text-bcn-green font-medium">{% if m.slug %}<a href="{% url 'role_skills' m.slug %}" class="underline hover:text-bcn-green-dark">{{ m.title }}</a>{% else %}{{ m.title }}{% endif %}</li>{% endfor %}</ul>
         </div>
         {% endfor %}
       </div>
