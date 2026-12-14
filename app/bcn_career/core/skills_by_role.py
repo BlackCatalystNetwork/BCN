@@ -113,6 +113,8 @@ def skills_index_view(request):
             not_found = True
     return render(request, 'screens/skills_by_role.html', {
         'q': q, 'not_found': not_found, 'groups': _groups(jobs),
+        'breadcrumb_schema': breadcrumb_schema(settings.SITE_URL, [
+            ('BCN career app', '/'), ('Skills by role', request.path)]),
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': 'The skills Canadian employers ask for, role by role. Free from Black Catalyst Network:',
         'tool_schema': free_tool_schema(settings.SITE_URL, request.path, *FREE_TOOLS['skills_by_role']),

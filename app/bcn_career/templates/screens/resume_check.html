@@ -5,7 +5,7 @@
 {% block meta_description %}Check your resume for what Canadian employers leave out: date of birth, photo, ID numbers, state of origin, length and more. Free, no account, and your file is never kept.{% endblock %}
 {% block og_description %}Check your resume for what Canadian employers leave out. Free, no account, and your file is never kept.{% endblock %}
 
-{% block extra_head %}<script type="application/ld+json">{{ tool_schema }}</script>{% endblock %}
+{% block extra_head %}<script type="application/ld+json">{{ tool_schema }}</script><script type="application/ld+json">{{ breadcrumb_schema }}</script>{% endblock %}
 
 {% block content %}
 <div class="min-h-screen flex flex-col items-center justify-center px-6 py-12 animate-fade-in">

@@ -1,4 +1,3 @@
-import datetime
 import json
 import logging
 import os
@@ -73,11 +72,14 @@ EXPLORE_TABS = [('employer_directory', 'Hiring across Canada', 'Across Canada'),
 def hiring_from_canada_view(request):
     """International employers that hire people based in Canada, grouped by how they hire. Public, so it can be shared."""
     from .employers import BOARDS, CHECKED, EMPLOYERS, FIELDS, MODELS
+    from .faq import breadcrumb_schema
     models = [{'label': label, 'blurb': blurb, 'employers': [
         {'name': n, 'nonprofit': np, 'fields': f, 'url': u, 'catch': c}
         for n, m, np, f, u, c in EMPLOYERS if m == key]} for key, label, blurb in MODELS]
     return render(request, 'screens/hiring_from_canada.html', {
         'models': models, 'boards': BOARDS, 'fields': FIELDS, 'checked': CHECKED, 'explore_tabs': EXPLORE_TABS,
+        'breadcrumb_schema': breadcrumb_schema(settings.SITE_URL, [
+            ('BCN career app', '/'), ('International employers', request.path)]),
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': 'International employers that hire people based in Canada, from Black Catalyst Network:',
     })
@@ -98,8 +100,11 @@ def emerging_view(request):
     by_name = {c['name']: c for c in careers}
     groups = [{'name': g, 'careers': [by_name[n] for n in names]} for g, names in GROUPS]
     shrinking = [{'name': name, 'moves': [titles[r] for r in moves if r in titles]} for name, moves in SHRINKING]
+    from .faq import breadcrumb_schema
     return render(request, 'screens/emerging.html', {
         'groups': groups, 'shrinking': shrinking, 'sources': list(SOURCES.values()),
+        'breadcrumb_schema': breadcrumb_schema(settings.SITE_URL, [
+            ('BCN career app', '/'), ('Emerging careers', request.path)]),
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': 'Emerging careers worth exploring, from Black Catalyst Network:',
         'explore_tabs': EXPLORE_TABS,
@@ -124,8 +129,11 @@ RESUME_DOWNLOADS = [
 
 
 def resume_template_view(request):
+    from .faq import breadcrumb_schema
     return render(request, 'screens/resume_template.html', {
         'downloads': RESUME_DOWNLOADS,
+        'breadcrumb_schema': breadcrumb_schema(settings.SITE_URL, [
+            ('BCN career app', '/'), ('Free resume template', request.path)]),
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': 'A free resume template that hiring software can read, from Black Catalyst Network:',
         'explore_tabs': EXPLORE_TABS,
@@ -136,9 +144,11 @@ def resume_template_view(request):
 # Sign-up and sign-in pages stay out (AEO/SEO handover, 2026-10-24)
 SITEMAP_PAGES = ['landing', 'before_you_arrive', 'employer_directory', 'emerging', 'hiring_from_canada', 'resume_template', 'resume_check',
                  'job_titles', 'skills_by_role', 'work_while_you_qualify', 'privacy', 'terms']
+# /forgot-password/ and the suggest page are not disallowed here: they carry a noindex meta tag instead,
+# which crawlers can only honour if they may fetch the page (SEO audit, 2026-12-14). /reset/ stays
+# disallowed because its addresses carry a token.
 ROBOTS_DISALLOW = ['/admin/', '/talent/', '/api/', '/profile/', '/results/', '/network/', '/resume/',
-                   '/skills/', '/journey/', '/sector/', '/cta/', '/reset/', '/forgot-password/', '/newsletter/',
-                   '/careers/hiring-across-canada/suggest/']
+                   '/skills/', '/journey/', '/sector/', '/cta/', '/reset/', '/newsletter/']
 
 
 def robots_txt(request):
@@ -147,53 +157,37 @@ def robots_txt(request):
     return HttpResponse('\n'.join(lines), content_type='text/plain; charset=utf-8')
 
 
-# What each sitemap page is built from, for its lastmod date (the newest of these files)
-APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITEMAP_SOURCES = {
-    'landing': ['templates/screens/landing.html', 'core/faq.py', 'core/landing_samples.py'],
-    'before_you_arrive': ['templates/screens/before_you_arrive.html', 'core/before_you_arrive.py'],
-    'employer_directory': ['directory/templates/directory/directory.html', 'directory/data/employers.json.gz'],
-    'emerging': ['templates/screens/emerging.html', 'core/emerging.py'],
-    'hiring_from_canada': ['templates/screens/hiring_from_canada.html', 'core/employers.py'],
-    'resume_template': ['templates/screens/resume_template.html'],
-    'resume_check': ['templates/screens/resume_check.html', 'core/resume_check.py'],
-    'job_titles': ['templates/screens/job_titles.html', 'core/normalize.py'],
-    'skills_by_role': ['templates/screens/skills_by_role.html', 'core/skills_by_role.py', 'core/jobs_lanes.py'],
-    'work_while_you_qualify': ['templates/screens/work_while_you_qualify.html', 'core/work_while_you_qualify.py',
-                               'core/bridges.py'],
-    'privacy': ['templates/screens/privacy.html'],
-    'terms': ['templates/screens/terms.html'],
+# When each sitemap page's content last really changed, for its lastmod date (SEO audit, 2026-12-14).
+# These used to come from file modification times, but the deploy copies the code with git archive, which
+# stamps every file with the merge date: every deploy made all 373 pages look changed that day, and search
+# engines learn to ignore dates like that. So the dates live here instead. When you change a page's
+# content (its template or the data behind it), move its date to that day in the same change.
+SITEMAP_LASTMOD = {
+    'landing': '2026-12-14',
+    'before_you_arrive': '2026-12-14',
+    'employer_directory': '2026-12-14',
+    'emerging': '2026-12-14',
+    'hiring_from_canada': '2026-12-12',
+    'resume_template': '2026-12-14',
+    'resume_check': '2026-12-10',
+    'job_titles': '2026-12-14',
+    'skills_by_role': '2026-12-14',
+    'work_while_you_qualify': '2026-12-14',
+    'privacy': '2026-12-14',
+    'terms': '2026-12-14',
 }
-TITLE_PAGE_SOURCES = ['templates/screens/job_title.html', 'core/normalize.py']
-# Role files the skills pages read (seed_jobs loads them into JobTitle)
-ROLE_PAGE_SOURCES = ['templates/screens/role_skills.html', 'core/skills_by_role.py', 'core/jobs_lanes.py',
-                     'core/role_summaries.py', 'core/market_scan.py', 'core/jobs_audit_additions.py',
-                     'core/jobs_comms_engagement.py', 'core/jobs_risk_privacy.py',
-                     'core/management/commands/seed_jobs.py']
-
-
-def last_changed(paths):
-    """The newest modified date of the files behind a page (YYYY-MM-DD), or None if none can be read."""
-    times = []
-    for path in paths:
-        try:
-            times.append(os.path.getmtime(os.path.join(APP_DIR, path)))
-        except OSError:
-            pass
-    return datetime.date.fromtimestamp(max(times)).isoformat() if times else None
+# The generated page families share one date each: the newest change to their template or data files
+TITLE_PAGES_LASTMOD = '2026-12-14'
+ROLE_PAGES_LASTMOD = '2026-12-14'
+QUALIFY_PAGES_LASTMOD = '2026-12-14'
 
 
 def sitemap_xml(request):
     base = settings.SITE_URL.rstrip('/')
-    urls = [{'loc': base + reverse(name), 'lastmod': last_changed(SITEMAP_SOURCES.get(name, []))}
-            for name in SITEMAP_PAGES]
-    titles_changed = last_changed(TITLE_PAGE_SOURCES)
-    urls += [{'loc': base + path, 'lastmod': titles_changed} for path in title_urls()]
-    roles_changed = last_changed(ROLE_PAGE_SOURCES)
-    urls += [{'loc': base + path, 'lastmod': roles_changed} for path in role_urls()]
-    qualify_changed = last_changed(ROLE_PAGE_SOURCES + ['templates/screens/work_while_you_qualify_role.html',
-                                                         'core/work_while_you_qualify.py', 'core/bridges.py'])
-    urls += [{'loc': base + path, 'lastmod': qualify_changed} for path in qualify_urls()]
+    urls = [{'loc': base + reverse(name), 'lastmod': SITEMAP_LASTMOD[name]} for name in SITEMAP_PAGES]
+    urls += [{'loc': base + path, 'lastmod': TITLE_PAGES_LASTMOD} for path in title_urls()]
+    urls += [{'loc': base + path, 'lastmod': ROLE_PAGES_LASTMOD} for path in role_urls()]
+    urls += [{'loc': base + path, 'lastmod': QUALIFY_PAGES_LASTMOD} for path in qualify_urls()]
     return render(request, 'sitemap.xml', {'urls': urls}, content_type='application/xml; charset=utf-8')
 
 
@@ -688,6 +682,9 @@ def resume_check_view(request):
         'share_text': 'A free resume check for job seekers in Canada, from Black Catalyst Network:',
         'tool_schema': free_tool_schema(settings.SITE_URL, request.path, *FREE_TOOLS['resume_check']),
     }
+    from .faq import breadcrumb_schema
+    context['breadcrumb_schema'] = breadcrumb_schema(settings.SITE_URL, [
+        ('BCN career app', '/'), ('Free resume check', request.path)])
     status = 200
     if request.method == 'POST':
         file = request.FILES.get('resume')

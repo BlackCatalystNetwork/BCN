@@ -48,6 +48,8 @@ def index_view(request):
     groups = [{'heading': h, 'roles': by_sector[k]} for k, h in SECTOR_HEADINGS if k in by_sector]
     return render(request, 'screens/work_while_you_qualify.html', {
         'groups': groups,
+        'breadcrumb_schema': breadcrumb_schema(settings.SITE_URL, [
+            ('BCN career app', '/'), ('Work while you qualify', request.path)]),
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': 'Waiting on a licence in Canada? Work you can start now, from Black Catalyst Network:',
         'tool_schema': free_tool_schema(settings.SITE_URL, request.path, *FREE_TOOLS['work_while_you_qualify']),
