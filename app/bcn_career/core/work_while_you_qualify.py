@@ -11,9 +11,9 @@ from django.shortcuts import render
 from django.urls import reverse
 
 from .bridges import BRIDGES
-from .faq import FREE_TOOLS, faq_schema, free_tool_schema
+from .faq import FREE_TOOLS, breadcrumb_schema, faq_schema, free_tool_schema, seo_title
 from .models import JobTitle
-from .skills_by_role import NOT_PUBLIC, SECTOR_HEADINGS, public_note, role_name, role_slug
+from .skills_by_role import NOT_PUBLIC, SECTOR_HEADINGS, public_note, role_name, role_slug, short_role_name
 
 
 def licensed_ids():
@@ -65,7 +65,15 @@ def role_view(request, slug):
     options = [{'slug': '' if i in NOT_PUBLIC else role_slug(i), 'title': found[i].title, 'summary': found[i].summary}
                for i in BRIDGES[job_id] if i in found]
     name = role_name(job.title)
+    short = short_role_name(job.title)
     return render(request, 'screens/work_while_you_qualify_role.html', {
+        'page_title': seo_title(f'Jobs for internationally trained {short}s in Canada',
+                                f'Internationally trained {short}s in Canada',
+                                f'Internationally trained {short}s'),
+        'a_short': f'{article(short)} {short}',
+        'breadcrumb_schema': breadcrumb_schema(settings.SITE_URL, [
+            ('BCN career app', '/'), ('Work while you qualify', reverse('work_while_you_qualify')),
+            (name, request.path)]),
         'job': job, 'name': name, 'skills_slug': role_slug(job.id), 'a_name': f'{article(name)} {name}', 'options': options,
         'note': public_note(job.terminology_gap),
         'share_url': settings.SITE_URL.rstrip('/') + request.path,

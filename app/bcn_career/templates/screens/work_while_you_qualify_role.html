@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Work while you qualify as {{ a_name }} | BCN{% endblock %}
+{% block title %}{{ page_title }}{% endblock %}
 {% block og_title %}Work while you qualify as {{ a_name }} in Canada | Black Catalyst Network{% endblock %}
-{% block meta_description %}Roles you can start in Canada without a licence while you work toward {{ name }} registration, and what to do while you wait. Free, no account needed.{% endblock %}
+{% block meta_description %}Trained as {{ a_short }} outside Canada? Roles you can start without a licence while you work toward registration, and what to do meanwhile. Free.{% endblock %}
 {% block og_description %}Work you can start in Canada while you qualify as {{ a_name }}.{% endblock %}
 
-{% block extra_head %}<script type="application/ld+json">{{ faq_schema }}</script>{% endblock %}
+{% block extra_head %}<script type="application/ld+json">{{ faq_schema }}</script><script type="application/ld+json">{{ breadcrumb_schema }}</script>{% endblock %}
 
 {% block content %}
 <div class="px-6 py-10 animate-fade-in">

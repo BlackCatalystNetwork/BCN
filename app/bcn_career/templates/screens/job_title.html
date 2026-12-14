@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}{{ entry.name }} in Canada | BCN{% endblock %}
+{% block title %}{{ page_title }}{% endblock %}
 {% block og_title %}{{ entry.name }}: what it's called in Canada | Black Catalyst Network{% endblock %}
-{% block meta_description %}{{ info.note }} See the roles it matches and check your fit for free.{% endblock %}
+{% block meta_description %}{{ info.note }}{% if info.note|length < 100 %} See the roles it matches and check your fit for free.{% endif %}{% endblock %}
 {% block og_description %}{{ info.note }}{% endblock %}
 
-{% block extra_head %}<script type="application/ld+json">{{ faq_schema }}</script>{% endblock %}
+{% block extra_head %}<script type="application/ld+json">{{ faq_schema }}</script><script type="application/ld+json">{{ breadcrumb_schema }}</script>{% endblock %}
 
 {% block content %}
 <div class="px-6 py-10 animate-fade-in">

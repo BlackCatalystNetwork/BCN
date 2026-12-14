@@ -431,3 +431,34 @@ class PageViewDaily(models.Model):
 
     def __str__(self):
         return f"{self.path} — {self.date}: {self.count}"
+
+
+class VisitSourceDaily(models.Model):
+    """Where visitors arrive from, as counts only (SEO sprint, Banks 2026-12-14): one row per page, day and
+    kind of source (a search engine, BCN's website, social media, an AI assistant or another site).
+
+    Same privacy rule as PageViewDaily: only the page path, the date, the kind of source and a count are
+    stored. The referring address itself is never kept, and neither is anything about the visitor.
+    """
+    SOURCES = [
+        ('search', 'Search engine'),
+        ('bcn_website', 'BCN website'),
+        ('social', 'Social media'),
+        ('ai', 'AI assistant'),
+        ('other', 'Another site'),
+    ]
+    path = models.CharField(max_length=500, help_text="Page the visitor arrived on, without any query string")
+    date = models.DateField()
+    source = models.CharField(max_length=20, choices=SOURCES)
+    count = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['-date', '-count', 'path']
+        verbose_name = 'visit source (daily)'
+        verbose_name_plural = 'visit sources (daily)'
+        constraints = [
+            models.UniqueConstraint(fields=['path', 'date', 'source'], name='unique_visit_source_per_day'),
+        ]
+
+    def __str__(self):
+        return f"{self.path} — {self.date} — {self.source}: {self.count}"

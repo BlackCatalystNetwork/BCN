@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}{{ name }} skills in Canada | BCN{% endblock %}
+{% block title %}{{ page_title }}{% endblock %}
 {% block og_title %}{{ name }} skills Canadian employers ask for | Black Catalyst Network{% endblock %}
-{% block meta_description %}The skills, tools and certificates employers in Canada ask for in {{ name }} jobs, and free ways to build them. Check how your skills match for free.{% endblock %}
+{% block meta_description %}The skills, tools and certificates Canadian employers ask for in {{ short_name }} jobs, and free ways to build them. Check your match for free.{% endblock %}
 {% block og_description %}{{ job.summary }}{% endblock %}
 
-{% block extra_head %}<script type="application/ld+json">{{ faq_schema }}</script>{% endblock %}
+{% block extra_head %}<script type="application/ld+json">{{ faq_schema }}</script><script type="application/ld+json">{{ breadcrumb_schema }}</script>{% endblock %}
 
 {% block content %}
 <div class="px-6 py-10 animate-fade-in">

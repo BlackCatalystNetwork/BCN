@@ -1,5 +1,41 @@
 {% extends "admin/change_list.html" %}
 {% block content %}
+{% if funnel %}
+<div class="module">
+  <h2>Sign-ups to career reports, accounts created in the last 30 days (since {{ funnel.since }})</h2>
+  <table>
+    <thead><tr><th>Journey stage</th>{% for key, label in funnel.steps %}<th>{{ label }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for r in funnel.rows %}
+      <tr><td>{{ r.label }}</td><td>{{ r.signed_up }}</td><td>{{ r.chose_stage }}</td><td>{{ r.started }}</td><td>{{ r.completed }}</td></tr>
+      {% endfor %}
+      <tr><th>All</th><th>{{ funnel.total.signed_up }}</th><th>{{ funnel.total.chose_stage }}</th><th>{{ funnel.total.started }}</th><th>{{ funnel.total.completed }}</th></tr>
+    </tbody>
+  </table>
+  <p>Counts of accounts only. "Pre-arrival" is people who chose "Not in Canada yet". Deleted accounts are not counted.</p>
+</div>
+{% endif %}
+{% if source_totals_30d %}
+<div class="module">
+  <h2>Where visitors came from, last 30 days</h2>
+  <table>
+    <thead><tr><th>Source</th><th>Visits</th></tr></thead>
+    <tbody>
+      {% for row in source_totals_30d %}
+      <tr><td>{% for key, label in source_labels.items %}{% if key == row.source %}{{ label }}{% endif %}{% endfor %}</td><td>{{ row.total }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if search_pages_30d %}
+  <h2>Pages people reached from a search engine</h2>
+  <table>
+    <thead><tr><th>Page</th><th>Visits</th></tr></thead>
+    <tbody>{% for row in search_pages_30d %}<tr><td>{{ row.path }}</td><td>{{ row.total }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+  <p>Only the kind of site is kept, never the address someone came from. Visits with no source (typed in, bookmarks, apps) aren't in this table.</p>
+</div>
+{% endif %}
 {% if page_view_totals_30d %}
 <div class="module">
   <h2>Page totals, last 30 days (since {{ page_view_totals_since }})</h2>

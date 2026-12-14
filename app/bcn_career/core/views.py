@@ -56,7 +56,7 @@ SECTOR_MAP = dict(SECTOR_CHOICES)
 
 # Shown as "Last updated" on both legal pages. Change it whenever either page changes.
 LEGAL_UPDATED = 'October 22, 2026'  # terms of use
-PRIVACY_UPDATED = 'November 21, 2026'  # resume check open to visitors without an account
+PRIVACY_UPDATED = 'December 14, 2026'  # visit counts and where visits come from, as totals only
 # The journey screen's own wording, so the profile shows the answer as the member saw it
 JOURNEY_LABELS = {'pre_arrival': 'Not in Canada yet', 'just_arrived': 'In Canada under 6 months',
                   'been_here': 'In Canada 6 months or more'}
@@ -134,7 +134,7 @@ def resume_template_view(request):
 
 # Public pages search engines may list. Everything personal stays out of robots.txt's allow list.
 # Sign-up and sign-in pages stay out (AEO/SEO handover, 2026-10-24)
-SITEMAP_PAGES = ['landing', 'employer_directory', 'emerging', 'hiring_from_canada', 'resume_template', 'resume_check',
+SITEMAP_PAGES = ['landing', 'before_you_arrive', 'employer_directory', 'emerging', 'hiring_from_canada', 'resume_template', 'resume_check',
                  'job_titles', 'skills_by_role', 'work_while_you_qualify', 'privacy', 'terms']
 ROBOTS_DISALLOW = ['/admin/', '/talent/', '/api/', '/profile/', '/results/', '/network/', '/resume/',
                    '/skills/', '/journey/', '/sector/', '/cta/', '/reset/', '/forgot-password/', '/newsletter/',
@@ -151,7 +151,8 @@ def robots_txt(request):
 APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITEMAP_SOURCES = {
     'landing': ['templates/screens/landing.html', 'core/faq.py', 'core/landing_samples.py'],
-    'employer_directory': ['templates/directory/directory.html', 'directory/data/employers.json.gz'],
+    'before_you_arrive': ['templates/screens/before_you_arrive.html', 'core/before_you_arrive.py'],
+    'employer_directory': ['directory/templates/directory/directory.html', 'directory/data/employers.json.gz'],
     'emerging': ['templates/screens/emerging.html', 'core/emerging.py'],
     'hiring_from_canada': ['templates/screens/hiring_from_canada.html', 'core/employers.py'],
     'resume_template': ['templates/screens/resume_template.html'],
@@ -198,7 +199,9 @@ def sitemap_xml(request):
 
 def llms_txt(request):
     """A plain summary of the app's free public pages for AI tools (same idea as the website's llms.txt)."""
-    return render(request, 'llms.txt', {'base': settings.SITE_URL.rstrip('/'), 'tools': FREE_TOOLS},
+    from .before_you_arrive import PRE_ARRIVAL_FAQ
+    return render(request, 'llms.txt', {'base': settings.SITE_URL.rstrip('/'), 'tools': FREE_TOOLS,
+                                        'faq': PRE_ARRIVAL_FAQ},
                   content_type='text/plain; charset=utf-8')
 
 
@@ -223,12 +226,22 @@ HOW_IT_WORKS = [
 ]
 
 
+# Free tools linked on the homepage (SEO sprint, Banks 2026-12-14): the pre-arrival page first
+LANDING_TOOL_LINKS = [('before_you_arrive', 'Moving to Canada? Start here'),
+                      ('job_titles', "What's my job called in Canada?"),
+                      ('resume_check', 'Free Canadian resume check'),
+                      ('skills_by_role', 'Skills employers ask for, by role'),
+                      ('work_while_you_qualify', 'Work while you qualify'),
+                      ('emerging', 'Emerging careers in Canada')]  # resume template stays off the homepage body (Banks)
+
+
 def landing(request):
     """Screen 0: Value Preview — shows sample results before account."""
     from .landing_samples import SAMPLES
     from .faq import LANDING_FAQ, faq_schema
     return render(request, 'screens/landing.html', {'sample': random.choice(SAMPLES), 'how_it_works': HOW_IT_WORKS,
                                                     'faq': LANDING_FAQ, 'faq_schema': faq_schema(),
+                                                    'free_tool_links': LANDING_TOOL_LINKS,
                                                     'app_schema': free_tool_schema(settings.SITE_URL, '/', *FREE_TOOLS['app'])})
 
 

@@ -1,9 +1,11 @@
+from urllib.parse import urlsplit
+
 from django.db import IntegrityError
 from django.db.models import F
 from django.utils import timezone
 from django.utils.cache import patch_cache_control
 
-from .models import PageViewDaily
+from .models import PageViewDaily, VisitSourceDaily
 
 # The app never needs the camera, microphone, location, payments or USB,
 # so browsers are told to block them on every page.
@@ -71,6 +73,52 @@ def should_count_page_view(request):
     return not path.startswith(PAGE_VIEW_EXCLUDED_PREFIXES)
 
 
+# Kinds of source for VisitSourceDaily (SEO sprint, Banks 2026-12-14). Matched on the referring site's
+# host name only; the address itself is never stored.
+SEARCH_HOSTS = ('google.', 'bing.com', 'duckduckgo.com', 'search.yahoo.', 'yahoo.com', 'ecosia.org',
+                'search.brave.com', 'yandex.', 'baidu.com', 'qwant.com', 'startpage.com')
+SOCIAL_HOSTS = ('facebook.com', 'fb.com', 'instagram.com', 'linkedin.com', 'lnkd.in', 't.co', 'x.com',
+                'twitter.com', 'whatsapp.com', 'wa.me', 'youtube.com', 'tiktok.com', 'reddit.com', 'threads.net')
+AI_HOSTS = ('chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com',
+            'copilot.microsoft.com')
+BCN_WEBSITE_HOSTS = ('blackcatalystnetwork.ca', 'www.blackcatalystnetwork.ca')
+
+
+def _host_matches(host, patterns):
+    return any(host == p or host.endswith('.' + p) or (p.endswith('.') and (host.startswith(p) or f'.{p}' in host))
+               for p in patterns)
+
+
+def visit_source(referer, own_host):
+    """The kind of site a visitor came from, or None for no referrer or a page of this app."""
+    host = (urlsplit(referer or '').hostname or '').lower()
+    if not host or host == (own_host or '').lower().split(':')[0]:
+        return None
+    if host in BCN_WEBSITE_HOSTS:
+        return 'bcn_website'
+    if _host_matches(host, AI_HOSTS):  # before search: gemini.google.com is not Google search
+        return 'ai'
+    if _host_matches(host, SEARCH_HOSTS):
+        return 'search'
+    if _host_matches(host, SOCIAL_HOSTS):
+        return 'social'
+    return 'other'
+
+
+def record_visit_source(path, source):
+    """Same atomic daily increment as record_page_view; never breaks a page."""
+    today = timezone.localdate()
+    rows = VisitSourceDaily.objects.filter(path=path, date=today, source=source)
+    try:
+        if not rows.update(count=F('count') + 1):
+            try:
+                VisitSourceDaily.objects.create(path=path, date=today, source=source, count=1)
+            except IntegrityError:
+                rows.update(count=F('count') + 1)
+    except Exception:
+        pass
+
+
 def record_page_view(path):
     """Atomic daily increment. Counting must never break a page, so a database failure is
     swallowed: the worst case is a missing count, never a 500 for a member."""
@@ -98,4 +146,10 @@ class PageViewMiddleware:
         response = self.get_response(request)
         if response.status_code == 200 and should_count_page_view(request):
             record_page_view(request.path)
+            try:
+                source = visit_source(request.META.get('HTTP_REFERER'), request.get_host())
+            except Exception:  # a bad Host header must never break a page
+                source = None
+            if source:
+                record_visit_source(request.path, source)
         return response

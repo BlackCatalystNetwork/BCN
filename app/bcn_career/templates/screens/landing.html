@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}See where your skills stand in Canada | BCN{% endblock %}
-{% block meta_description %}See where your skills stand in Canada. Upload your resume or list your skills to get matched Canadian job titles, skill gaps and next steps — free, from Black Catalyst Network.{% endblock %}
+{% block title %}Free Canada career assessment for newcomers | BCN{% endblock %}
+{% block meta_description %}Moving to Canada or already here? See the Canadian jobs that match your experience, what they're called here and the skills or certificates you may need. Free.{% endblock %}
 {% block extra_head %}<script type="application/ld+json">{{ app_schema }}</script>{% endblock %}
 {% block og_description %}See where your skills stand in Canada. Matched Canadian job titles, skill gaps and next steps — free.{% endblock %}
 
@@ -10,6 +10,7 @@
 <div class="max-w-5xl mx-auto px-6 py-16 sm:py-24 grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
   <div>
     <h1 class="text-4xl sm:text-5xl font-bold text-bcn-navy leading-tight text-balance">See where your skills stand in&nbsp;Canada</h1>
+    <p class="mt-4 text-lg text-slate-700">Planning to move to Canada or already here? See which Canadian jobs match your experience, what employers call them and what to learn next.</p>
     <ol class="mt-6 space-y-2 text-bcn-navy font-medium">
       {% for step, text in how_it_works %}
       <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-bcn-green text-white text-xs font-bold flex items-center justify-center flex-shrink-0" aria-hidden="true">{{ forloop.counter }}</span>{{ step }}</li>
@@ -41,6 +42,16 @@
   </figure>
   {% endwith %}
 </div>
+
+{# Free tools, linked from the page itself and not only the footer (SEO sprint, Banks 2026-12-14) #}
+<section aria-labelledby="tools-heading" class="max-w-2xl mx-auto px-6 pb-12">
+  <h2 id="tools-heading" class="text-2xl font-bold text-bcn-navy mb-4">Free tools, no account needed</h2>
+  <ul class="grid gap-2 sm:grid-cols-2">
+    {% for name, label in free_tool_links %}
+    <li><a href="{% url name %}" class="flex items-center px-5 py-3 min-h-11 bg-white border border-bcn-line rounded-xl text-bcn-navy font-medium hover:border-bcn-green hover:text-bcn-green transition-colors">{{ label }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
 
 {# Questions and the FAQPage schema both come from core/faq.py, so they always match #}
 <section id="faq" aria-labelledby="faq-heading" class="scroll-mt-24 max-w-2xl mx-auto px-6 pb-16">

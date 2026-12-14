@@ -33,6 +33,6 @@ class ToolGuideLinksTests(TestCase):
 
     def test_page_titles_are_sentence_case(self):
         for name, title in (('landing', 'See where your skills stand in Canada'),
-                            ('employer_directory', 'Hiring across Canada: employer directory'),
+                            ('employer_directory', 'Canadian employers by field and province'),
                             ('login', 'Sign in |')):
             self.assertContains(self.client.get(reverse(name)), title)
