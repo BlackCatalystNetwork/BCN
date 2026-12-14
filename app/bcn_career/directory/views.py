@@ -100,9 +100,12 @@ def directory_view(request):
     page = Paginator(qs, PAGE_SIZE).get_page(request.GET.get('page'))
     sectors = (DirectoryEmployer.objects.filter(status='listed').exclude(sector='')
                .values_list('sector', flat=True).distinct().order_by('sector'))
+    from core.faq import breadcrumb_schema
     return render(request, 'directory/directory.html', {
         'f': f, 'page': page, 'views': views, 'provinces': PROVINCES, 'areas': AREAS, 'sectors': list(sectors),
         'sorts': SORTS, 'hiring_seen': HIRING_SEEN,
+        'breadcrumb_schema': breadcrumb_schema(settings.SITE_URL, [
+            ('BCN career app', '/'), ('Hiring across Canada', request.path)]),
         'page_query': _query(f), 'filtered': any(f[k] for k in ('q', 'province', 'sector', 'kind', 'area')),
         'explore_tabs': _explore_tabs(),
         'share_url': settings.SITE_URL.rstrip('/') + request.path,

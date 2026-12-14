@@ -105,7 +105,13 @@ class DirectoryPageTests(TestCase):
     def test_in_the_sitemap_and_the_suggest_form_is_not(self):
         sitemap = self.client.get(reverse('sitemap')).content.decode()
         self.assertIn(LIST, sitemap)
-        self.assertIn('Disallow: /careers/hiring-across-canada/suggest/', self.client.get('/robots.txt').content.decode())
+        self.assertNotIn('/careers/hiring-across-canada/suggest/', sitemap)
+        # The suggest form stays out of search with a noindex tag crawlers can see, rather than a
+        # robots.txt block that could still leave a bare address listed (SEO audit, 2026-12-14)
+        self.assertNotIn('Disallow: /careers/hiring-across-canada/suggest/',
+                         self.client.get('/robots.txt').content.decode())
+        self.assertContains(self.client.get('/careers/hiring-across-canada/suggest/'),
+                            '<meta name="robots" content="noindex, follow">')
 
     def test_filtered_and_paginated_views_are_noindex_follow(self):
         # Parameterised directory URLs (?view=, ?page=) must not be indexed;

@@ -68,6 +68,8 @@ def job_titles_view(request):
         not_found = True
     return render(request, 'screens/job_titles.html', {
         'q': q, 'not_found': not_found, 'entries': entries(),
+        'breadcrumb_schema': breadcrumb_schema(settings.SITE_URL, [
+            ('BCN career app', '/'), ("What's my job called in Canada?", request.path)]),
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': "What's your job called in Canada? A free lookup from Black Catalyst Network:",
     })
