@@ -2,7 +2,7 @@
 # To upgrade: change a version here, run the tests, merge. GitHub checks these weekly for
 # security fixes (.github/workflows/pip-audit.yml) and opens upgrade PRs (.github/dependabot.yml).
 Django==6.1.4  # 5.2 LTS, security fixes until April 2028
-django-otp==1.7.5  # the 6-digit admin code
+django-otp==1.8.1  # the 6-digit admin code
 qrcode==8.2  # prints the admin code's QR in the terminal (setup_admin_2fa)
 python-decouple==3.8
 requests==2.34.2
