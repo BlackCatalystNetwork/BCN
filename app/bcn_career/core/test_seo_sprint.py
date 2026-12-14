@@ -39,6 +39,16 @@ class BeforeYouArriveTests(TestCase):
         self.assertIn(HUB, self.client.get('/sitemap.xml').content.decode())
         self.assertIn(HUB, self.client.get('/llms.txt').content.decode())
 
+    def test_has_its_own_share_image_and_other_pages_keep_the_default(self):
+        from pathlib import Path
+        from PIL import Image
+        html = self.client.get(HUB).content.decode()
+        self.assertRegex(html, r'property="og:image" content="https?://[^"]+/static/images/og-before-you-arrive\.png"')
+        self.assertNotIn('content="Black Catalyst Network logo"', html)
+        self.assertIn('/static/images/og-image.png"', self.client.get('/').content.decode())
+        img = Image.open(Path(__file__).resolve().parent.parent / 'static/images/og-before-you-arrive.png')
+        self.assertEqual(img.size, (1200, 630))
+
     def test_links_every_existing_tool_and_each_link_works(self):
         html = self.client.get(HUB).content.decode()
         for name, label, _ in TOOLS:
