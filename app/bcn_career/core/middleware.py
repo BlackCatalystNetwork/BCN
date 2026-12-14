@@ -5,7 +5,7 @@ from django.db.models import F
 from django.utils import timezone
 from django.utils.cache import patch_cache_control
 
-from .models import PageViewDaily, VisitSourceDaily
+from .models import PageViewDaily, ToolUseDaily, VisitSourceDaily
 
 # The app never needs the camera, microphone, location, payments or USB,
 # so browsers are told to block them on every page.
@@ -131,6 +131,21 @@ def record_page_view(path):
             except IntegrityError:
                 # Another request created the row first; the increment above missed it.
                 PageViewDaily.objects.filter(path=path, date=today).update(count=F('count') + 1)
+    except Exception:
+        pass
+
+
+def record_tool_use(event, detail=''):
+    """Count one use of a free tool (a finished resume check, a template download), totals only.
+    Same atomic daily increment as record_page_view; never breaks the tool."""
+    today = timezone.localdate()
+    rows = ToolUseDaily.objects.filter(event=event, detail=detail, date=today)
+    try:
+        if not rows.update(count=F('count') + 1):
+            try:
+                ToolUseDaily.objects.create(event=event, detail=detail, date=today, count=1)
+            except IntegrityError:
+                rows.update(count=F('count') + 1)
     except Exception:
         pass
 

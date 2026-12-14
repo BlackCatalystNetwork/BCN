@@ -19,7 +19,7 @@ class ResumeTemplatePageTests(TestCase):
         self.assertIn('ATS resume template', html)
         self.assertIn('Never put your SIN', html)
         for d in RESUME_DOWNLOADS:
-            self.assertIn(d['file'], html)
+            self.assertIn(f"/careers/resume-template/download/{d['slug']}/", html)
             self.assertTrue((Path(settings.BASE_DIR) / 'static' / d['file']).is_file(), d['file'])
         self.assertNotIn('PureParse', html)
 

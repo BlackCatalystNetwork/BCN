@@ -118,18 +118,29 @@ def emerging_view(request):
 # Free resume template page (Banks, 2026-10-23). Public, no account. Replace files at the same names to update.
 RESUME_DOWNLOADS = [
     {'name': 'Resume template', 'note': 'For most people', 'kind': 'Word',
-     'file': 'downloads/BCN-Free-ATS-Resume-Template.docx'},
+     'slug': 'resume-template', 'file': 'downloads/BCN-Free-ATS-Resume-Template.docx'},
     {'name': 'Resume template: entry level or career changer', 'note': 'Education and projects first',
-     'kind': 'Word', 'file': 'downloads/BCN-Free-ATS-Resume-Template-Entry-Level.docx'},
+     'kind': 'Word', 'slug': 'resume-template-entry-level', 'file': 'downloads/BCN-Free-ATS-Resume-Template-Entry-Level.docx'},
     {'name': 'Resume template: senior or executive', 'note': 'For leadership roles', 'kind': 'Word',
-     'file': 'downloads/BCN-Free-ATS-Resume-Template-Senior.docx'},
+     'slug': 'resume-template-senior', 'file': 'downloads/BCN-Free-ATS-Resume-Template-Senior.docx'},
     {'name': 'How-to guide', 'note': 'Tailoring, keywords and the plain-text test', 'kind': 'PDF',
-     'file': 'downloads/BCN-Free-ATS-Resume-Guide.pdf'},
+     'slug': 'resume-guide', 'file': 'downloads/BCN-Free-ATS-Resume-Guide.pdf'},
     {'name': 'Plain-text version', 'note': 'For job portals that ask for plain text', 'kind': 'TXT',
-     'file': 'downloads/BCN-Free-ATS-Resume-Template-Plain-Text.txt'},
+     'slug': 'resume-template-plain-text', 'file': 'downloads/BCN-Free-ATS-Resume-Template-Plain-Text.txt'},
     {'name': 'Job tracker', 'note': 'Track applications, follow-ups and interviews', 'kind': 'Excel',
-     'file': 'downloads/BCN-job-tracker-template.xlsx'},
+     'slug': 'job-tracker', 'file': 'downloads/BCN-job-tracker-template.xlsx'},
 ]
+
+
+def resume_template_download_view(request, slug):
+    """Count the download (totals only, SEO remediation Banks 2026-12-14), then send the file.
+    The files themselves stay in static/downloads at the same names; replace them there to update."""
+    from .middleware import record_tool_use
+    download = next((d for d in RESUME_DOWNLOADS if d['slug'] == slug), None)
+    if download is None:
+        raise Http404
+    record_tool_use('template_download', slug)
+    return redirect(static(download['file']))
 
 
 def resume_template_view(request):
@@ -710,6 +721,8 @@ def resume_check_view(request):
                 read = read_resume(file, kind)
                 context['findings'] = check_resume(read.text, read.pages, read.has_picture, layout=read.layout)
                 context['checked'] = True
+                from .middleware import record_tool_use
+                record_tool_use('resume_check')  # totals only; nothing from the resume is kept
     return render(request, 'screens/resume_check.html', context, status=status)
 
 

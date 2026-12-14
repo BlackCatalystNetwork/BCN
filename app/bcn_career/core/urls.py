@@ -15,6 +15,8 @@ urlpatterns = [
     path('careers/work-while-you-qualify/<slug:slug>/', work_while_you_qualify.role_view,
          name='work_while_you_qualify_role'),
     path('careers/resume-template/', views.resume_template_view, name='resume_template'),
+    path('careers/resume-template/download/<slug:slug>/', views.resume_template_download_view,
+         name='resume_template_download'),
     path('careers/hiring-from-canada/', views.hiring_from_canada_view, name='hiring_from_canada'),
     path('healthz/', ops.healthz, name='healthz'),
     path('robots.txt', views.robots_txt, name='robots'),
