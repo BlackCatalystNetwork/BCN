@@ -73,7 +73,12 @@ jobs:
           KEY: ${{ secrets.CAREER_DEPLOY_SSH_KEY }}
         run: |
           install -d -m 700 ~/.ssh
-          (umask 077; printf '%s\n' "$KEY" > ~/.ssh/deploy_key)
+          (umask 077; printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/deploy_key)
+          # Say plainly when the secret isn't a usable private key (never prints it)
+          if ! ssh-keygen -y -f ~/.ssh/deploy_key >/dev/null 2>&1; then
+            echo "::error::CAREER_DEPLOY_SSH_KEY in the production environment is not a valid private key. Paste the whole key file, from the BEGIN line to the END line."
+            exit 1
+          fi
           echo "$DEPLOY_HOST $DEPLOY_KNOWN_HOST" > ~/.ssh/known_hosts
           cat > ~/.ssh/config <<EOF
           Host bcn
