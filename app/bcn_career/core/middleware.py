@@ -59,7 +59,9 @@ class NoStoreForMembersMiddleware:
 # page per day, so Banks can see which pages members open without any third-party tracker.
 # Nothing personal is ever recorded: request.path already drops the query string (which can
 # carry a token), and the counter never looks at the IP, the user or the user agent.
-PAGE_VIEW_EXCLUDED_PREFIXES = ('/static/', '/media/', '/admin/')
+PAGE_VIEW_EXCLUDED_PREFIXES = ('/static/', '/media/', '/admin/', '/confirm-email/', '/reset/', '/newsletter/', '/feedback/', '/talent/', '/network/', '/results/')
+# Only the exact overview routes below are safe to retain.
+PAGE_VIEW_SAFE_OVERVIEWS = {'/results/', '/network/'}
 PAGE_VIEW_EXCLUDED_PATHS = {'/healthz/', '/favicon.ico', '/robots.txt', '/sitemap.xml', '/llms.txt'}
 
 
@@ -70,7 +72,7 @@ def should_count_page_view(request):
     path = request.path
     if path in PAGE_VIEW_EXCLUDED_PATHS:
         return False
-    return not path.startswith(PAGE_VIEW_EXCLUDED_PREFIXES)
+    return path in PAGE_VIEW_SAFE_OVERVIEWS or not path.startswith(PAGE_VIEW_EXCLUDED_PREFIXES)
 
 
 # Kinds of source for VisitSourceDaily (SEO sprint, Banks 2026-12-14). Matched on the referring site's
@@ -144,7 +146,7 @@ class PageViewMiddleware:
 
     def __call__(self, request):
         response = self.get_response(request)
-        if response.status_code == 200 and should_count_page_view(request):
+        if response.status_code == 200 and should_count_page_view(request) and not any(k in getattr(getattr(request, 'resolver_match', None), 'kwargs', {}) for k in ('token', 'user_id', 'uidb64')):
             record_page_view(request.path)
             try:
                 source = visit_source(request.META.get('HTTP_REFERER'), request.get_host())

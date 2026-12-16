@@ -31,7 +31,7 @@
       <form method="post" enctype="multipart/form-data" id="upload-form" data-submit-once>
         {% csrf_token %}
         <input type="hidden" name="mode" value="upload">
-        <div id="drop-zone" class="w-full border-2 border-dashed border-slate-200 hover:border-slate-400 rounded-xl p-10 text-center cursor-pointer bg-white transition-colors">
+        <div id="drop-zone" role="button" tabindex="0" aria-label="Choose a resume file, PDF or DOCX, up to 5 MB" class="w-full border-2 border-dashed border-slate-200 hover:border-slate-400 rounded-xl p-10 text-center cursor-pointer bg-white transition-colors focus-visible:ring-2 focus-visible:ring-bcn-green">
           <svg class="w-10 h-10 text-slate-600 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
           <p class="text-bcn-navy font-medium">Upload your resume (PDF or .docx, up to 5 MB)</p>
           <p id="file-error" class="hidden text-red-700 text-sm mt-2" role="alert"></p>

@@ -25,6 +25,12 @@ class ShouldCountTests(TestCase):
         self.assertTrue(should_count_page_view(_request('/')))
         self.assertTrue(should_count_page_view(_request('/careers/hiring-from-canada/')))
 
+    def test_sensitive_paths_are_not_counted(self):
+        for path in ['/results/example-token/', '/network/42/', '/confirm-email/example-token/', '/reset/abc/token/', '/newsletter/unsubscribe/token/', '/feedback/stop/token/', '/talent/intro/token/']:
+            self.assertFalse(should_count_page_view(_request(path)), path)
+        self.assertTrue(should_count_page_view(_request('/results/')))
+        self.assertTrue(should_count_page_view(_request('/network/')))
+
     def test_post_does_not_count(self):
         self.assertFalse(should_count_page_view(_request('/', 'POST')))
 
