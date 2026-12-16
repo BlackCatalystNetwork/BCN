@@ -91,9 +91,15 @@
     {# One main next step, then plain links (UI audit, 2026-10-24: the ending had five competing boxes) #}
     <section class="mt-10 pt-8 border-t border-bcn-line">
       <h2 class="text-lg font-semibold text-bcn-navy mb-4">Next steps</h2>
+      <div class="mb-5">
+        {% if strong %}<a href="{% url 'employer_directory' %}" class="inline-flex min-h-11 items-center bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-5 py-3 rounded-lg">Explore employers for your next role</a>
+        {% elif close %}<a href="{% url 'skills_by_role' %}" class="inline-flex min-h-11 items-center bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-5 py-3 rounded-lg">Explore skills to build next</a>
+        {% else %}<a href="{% url 'work_while_you_qualify' %}" class="inline-flex min-h-11 items-center bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-5 py-3 rounded-lg">Explore alternative career options</a>{% endif %}
+        <div class="flex flex-wrap gap-x-4 mt-2"><a href="{% url 'before_you_arrive' %}" class="inline-flex items-center min-h-11 text-sm font-semibold text-bcn-green hover:underline">Preparing to move to Canada?</a><a href="{% url 'work_while_you_qualify' %}" class="inline-flex items-center min-h-11 text-sm font-semibold text-bcn-green hover:underline">Working towards a licence?</a></div>
+      </div>
 
       {% if not user.talent_profile.opted_in %}
-      <a href="{% url 'talent_opt_in' %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-5 py-3 rounded-lg transition-colors">
+      <a href="{% url 'talent_opt_in' %}" class="inline-flex items-center gap-2 min-h-11 text-bcn-green font-semibold hover:underline">
         Let BCN Talent suggest me to employers
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
       </a>
