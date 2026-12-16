@@ -10,6 +10,9 @@ const fileSize = document.getElementById('file-size');
 // No upload box once a member has used their uploads
 if (dropZone) {
   dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+  });
   dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('border-bcn-green', 'bg-bcn-leaf/10'); });
   dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('border-bcn-green', 'bg-bcn-leaf/10'); });
   dropZone.addEventListener('drop', e => {
@@ -36,6 +39,7 @@ function showFile(file) {
   uploadBtn.classList.remove('hidden');
   document.getElementById('upload-extras').classList.remove('hidden');
   dropZone.classList.add('hidden');
+  document.getElementById('choose-again')?.focus();
 }
 
 function showManual() {
