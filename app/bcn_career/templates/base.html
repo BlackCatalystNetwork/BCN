@@ -117,53 +117,52 @@
     </div>
   </details>
   {# One footer with the main website (AdebankeF/BCN-website: src/components/Footer.astro), plus the app's legal links and scam warning #}
-  <footer class="bg-bcn-navy text-[#d4e2ec] text-[15px] border-t-[5px] border-bcn-gold">
-    <div class="max-w-[1120px] mx-auto px-5 pt-12 pb-24 sm:pb-6">
-      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="flex flex-col gap-4">
+  <footer class="bg-bcn-navy text-[#d4e2ec] text-sm border-t-[5px] border-bcn-gold">
+    <div class="max-w-[1120px] mx-auto px-5 pt-8 pb-24 sm:pb-5">
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 items-start">
+        <div class="flex flex-col gap-3 min-w-0">
           <img src="{% static 'images/bcn-logo-white.webp' %}" alt="Black Catalyst Network" width="640" height="316" class="h-12 w-auto self-start">
           <div class="flex items-center gap-3 text-[13px] leading-snug">
-            <img src="{% static 'images/bebc-emblem.webp' %}" alt="BEBC certified Black-owned business emblem" width="76" height="76" class="w-[76px] h-[76px] rounded-full bg-white p-[3px]">
+            <img src="{% static 'images/bebc-emblem.webp' %}" alt="BEBC certified Black-owned business emblem" width="48" height="48" class="w-12 h-12 shrink-0 rounded-full bg-white p-[3px]">
             <span>Certified Black Business<br><b class="text-bcn-gold">#B8001</b></span>
           </div>
         </div>
-        <nav class="flex flex-col" aria-label="BCN">
-          <span class="text-xs font-semibold uppercase tracking-wider text-[#8fb0c4]">BCN</span>
-          {% for href, label in website_links %}<a href="{{ href }}" class="py-2.5 text-white hover:underline">{{ label }}</a>{% endfor %}
+        <nav class="flex flex-col min-w-0" aria-label="BCN">
+          <span class="text-xs font-semibold uppercase tracking-wider text-bcn-gold mb-2">Explore BCN</span>
+          {% for href, label in website_links %}<a href="{{ href }}" class="py-3 sm:py-1 text-white hover:underline break-words">{{ label }}</a>{% endfor %}
         </nav>
         {# Two columns on phones so the footer isn't a long single list (Banks, 2026-12-14) #}
-        <nav class="grid grid-cols-2 gap-x-4 sm:flex sm:flex-col" aria-label="Career app">
-          <span class="col-span-2 text-xs font-semibold uppercase tracking-wider text-[#8fb0c4]">Career app</span>
-          <a href="{% url 'employer_directory' %}" class="py-2.5 text-white hover:underline">Explore careers</a>
-          <a href="{% url 'before_you_arrive' %}" class="py-2.5 text-white hover:underline">Moving to Canada?</a>
-          <a href="{% url 'resume_template' %}" class="py-2.5 text-white hover:underline">Free resume template</a>
-          <a href="{% url 'resume_check' %}" class="py-2.5 text-white hover:underline">Free resume check</a>
-          <a href="{% url 'job_titles' %}" class="py-2.5 text-white hover:underline">Job titles in Canada</a>
-          <a href="{% url 'skills_by_role' %}" class="py-2.5 text-white hover:underline">Skills by role</a>
-          <a href="{% url 'work_while_you_qualify' %}" class="py-2.5 text-white hover:underline">Work while you qualify</a>
-          <a href="{% url 'landing' %}#faq" class="py-2.5 text-white hover:underline">FAQ</a>
-          <a href="{% url 'privacy' %}" class="py-2.5 text-white hover:underline">Privacy policy</a>
-          <a href="{% url 'terms' %}" class="py-2.5 text-white hover:underline">Terms of use</a>
+        <nav class="flex flex-col min-w-0" aria-label="Career app">
+          <span class="col-span-2 text-xs font-semibold uppercase tracking-wider text-bcn-gold mb-2">Free career tools</span>
+          <a href="{% url 'employer_directory' %}" class="py-3 sm:py-1 text-white hover:underline break-words">Explore careers</a>
+          <a href="{% url 'before_you_arrive' %}" class="py-3 sm:py-1 text-white hover:underline break-words">Moving to Canada?</a>
+          <a href="{% url 'resume_template' %}" class="py-3 sm:py-1 text-white hover:underline break-words">Free resume template</a>
+          <a href="{% url 'resume_check' %}" class="py-3 sm:py-1 text-white hover:underline break-words">Free resume check</a>
+          <a href="{% url 'job_titles' %}" class="py-3 sm:py-1 text-white hover:underline break-words">Job titles in Canada</a>
+          <a href="{% url 'skills_by_role' %}" class="py-3 sm:py-1 text-white hover:underline break-words">Skills by role</a>
+          <a href="{% url 'work_while_you_qualify' %}" class="py-3 sm:py-1 text-white hover:underline break-words">Work while you qualify</a>
+          <a href="{% url 'landing' %}#faq" class="py-3 sm:py-1 text-white hover:underline break-words">FAQ</a>
         </nav>
-        <div class="flex flex-col">
-          <span class="text-xs font-semibold uppercase tracking-wider text-[#8fb0c4]">Contact</span>
-          <a href="mailto:info@blackcatalystnetwork.ca" class="py-2.5 text-white hover:underline">info@blackcatalystnetwork.ca</a>
+        <div class="flex flex-col min-w-0">
+          <span class="text-xs font-semibold uppercase tracking-wider text-bcn-gold mb-2">Connect with us</span>
+          <a href="mailto:info@blackcatalystnetwork.ca" class="py-3 sm:py-1 text-white hover:underline break-words">info@blackcatalystnetwork.ca</a>
           {# Phone in every footer (Banks, 2026-11-11); same as site.phone on the website, change both together #}
-          <a href="tel:+1-403-889-4257" class="py-2.5 text-white hover:underline">403-889-4257</a>
+          <a href="tel:+1-403-889-4257" class="py-3 sm:py-1 text-white hover:underline break-words">403-889-4257</a>
           <span>Calgary, Alberta</span>
-          {% if story_form_url %}<a href="{{ story_form_url }}" class="py-2.5 text-white hover:underline">Share your story</a>{% endif %}
-          {% if google_review_url %}<a href="{{ google_review_url }}" class="py-2.5 text-white hover:underline">Review us on Google</a>{% endif %}
-          {% if support_url %}<a href="{{ support_url }}" class="py-2.5 text-white hover:underline">Support BCN</a>{% endif %}
+          {% if story_form_url %}<a href="{{ story_form_url }}" class="py-3 sm:py-1 text-white hover:underline break-words">Share your story</a>{% endif %}
+          {% if google_review_url %}<a href="{{ google_review_url }}" class="py-3 sm:py-1 text-white hover:underline break-words">Review us on Google</a>{% endif %}
+          {% if support_url %}<a href="{{ support_url }}" class="py-3 sm:py-1 text-white hover:underline break-words">Support BCN</a>{% endif %}
         </div>
       </div>
       {# Land acknowledgement: the City of Calgary's current wording, short version (Banks, 2026-10-26); same text as landAcknowledgement in the website's src/site.config.ts #}
-      <div class="border-t border-white/15 mt-10 pt-5 text-sm max-w-[62ch]">
+      <div class="border-t border-white/15 mt-6 pt-4 text-[13px]">
         <p>We appreciate and acknowledge that we are gathered on the ancestral and traditional territory of the Blackfoot Nations who include: the Siksika, Piikani and Kainai First Nations; the Îethka Nakoda Wîcastabi First Nations comprised of: the Chiniki, Bearspaw, and Goodstoney First Nations; and the Tsuut’ina First Nation. Calgary is also homeland to the Métis – the Otipemisiwak – and includes the Nose Hill Métis District and the Elbow Métis District, within the Battle River Territory.</p>
         <p class="mt-1.5">We acknowledge and give gratitude to the many First Nations, Métis, and Inuit who have lived in and cared for these lands for generations and call Calgary home.</p>
       </div>
-      <div class="border-t border-white/15 mt-5 pt-5 text-[13px]">
+      <div class="border-t border-white/15 mt-3 pt-3 text-[13px]">
         BCN will never charge you for a job. If anyone asks you for money using BCN's name, it's a scam. Report it to
         <a href="mailto:info@blackcatalystnetwork.ca" class="text-white underline">info@blackcatalystnetwork.ca</a>.
+        <nav aria-label="Legal" class="flex flex-wrap gap-x-4 gap-y-2 mt-3"><a href="https://blackcatalystnetwork.ca/privacy/" class="text-white underline py-2">Website privacy</a><a href="{% url 'privacy' %}" class="text-white underline py-2">Privacy policy</a><a href="{% url 'terms' %}" class="text-white underline py-2">Terms of use</a></nav>
         {# Founder credit link to Banks's portfolio (Banks, 2026-12-12: live at banksfalade.ca) #}
         <p class="mt-2 text-[#8fb0c4]">© {% now "Y" %} Black Catalyst Network Inc. · Built by <a href="https://banksfalade.ca" class="text-white underline">Adebanke "Banks" Falade</a></p>
       </div>
