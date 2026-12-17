@@ -76,7 +76,7 @@ class ExperienceEmailTests(TestCase):
         html = self.client.get('/').content.decode()
         self.assertIn(f'href="{FORM}"', html)
         self.assertIn(f'href="{REVIEW}"', html)
-        self.assertIn('href="https://buy.stripe.com/cNifZhaFIbgA6Oea7VfIs0d" class="py-2.5 text-white hover:underline">Support BCN<', html)
+        self.assertRegex(html, r'href="https://buy\.stripe\.com/cNifZhaFIbgA6Oea7VfIs0d"[^>]*>Support BCN<')
         with self.settings(STORY_FORM_URL='', GOOGLE_REVIEW_URL='', SUPPORT_URL=''):
             html = self.client.get('/').content.decode()
         self.assertNotIn('Share your story', html)

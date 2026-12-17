@@ -294,10 +294,11 @@ def register_view(request):
             errors['email'] = 'Too many new accounts from this network. Please try again in an hour.'
 
         if errors:
-            # A password that passed is kept, so a missing city doesn't mean typing it again
+            # Never send a submitted password back in the template context.
+            form = request.POST.copy()
+            form.pop('password', None)
             return render(request, 'screens/register.html', {
-                'errors': errors, 'form': request.POST, 'existing_email': email if email_exists else '',
-                'password': '' if 'password' in errors else password})
+                'errors': errors, 'form': form, 'existing_email': email if email_exists else ''})
 
         try:
             with transaction.atomic():

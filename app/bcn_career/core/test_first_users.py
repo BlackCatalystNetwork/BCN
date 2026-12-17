@@ -108,11 +108,12 @@ class SignupFormTests(TestCase):
         data.update(changes)
         return self.client.post('/signup/', {k: v for k, v in data.items() if v is not None})
 
-    def test_error_keeps_ticks_and_a_valid_password(self):
+    def test_error_keeps_ticks_but_never_echoes_password(self):
         r = self.post(city='')
         self.assertContains(r, 'Type your city.')
         html = r.content.decode()
-        self.assertIn(f'value="{PASSWORD}"', html)
+        self.assertNotIn(PASSWORD, html)
+        self.assertContains(r, 'Type your password again.')
         self.assertRegex(html, r'name="consent" value="1" required checked')
 
     def test_bad_password_is_cleared_and_says_what_is_missing(self):
