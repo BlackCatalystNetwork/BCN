@@ -120,3 +120,20 @@
 - **Commit author (Banks, 2026-12-04):** never author commits as Muse or any assistant name, and never add a `Co-authored-by` trailer naming an assistant. Use the Black Catalyst Network identity (`Black Catalyst Network <99202755+BlackCatalystNetwork@users.noreply.github.com>`), matching the repo's existing commits. The Dec 4 PR #247 commit stays as it is — history is not rewritten.
 - **Lead sources (2026-10-07):** job boards (AAA careers board; Job Bank only with verification, see below) plus local Chamber of Commerce member directories for speculative outreach. Chamber directories on the GrowthZone platform: business.fortmcmurraychamber.ca/list, business.reddeerchamber.com/list, business.lloydminsterchamber.com/list, business.airdriechamber.ab.ca/list (search URLs like /list/Search/bookkeeping-828160). Cochrane: business.cochranechamber.ca/list. Okotoks: okotokschamber.ca/VendorDirectory?Filter=Members. Strathmore has no online member directory. Members are real businesses; still check the website and use only an email published there. **Bulk harvest:** `outreach/tools/` (README there) covers 10 directories incl. Lethbridge, Grande Prairie and Southeast Alberta (Medicine Hat/Brooks) on business.<chamber>/member-directory.
 - **Canada Job Bank: verified jobs only** (Banks, 2026-10-10: about half its postings are fake). Lower priority than the AAA board and Chamber directories. A Job Bank lead or job counts only if (1) the company has its own real website and the company or role appears there or in a directory (Chamber, AAA, industry association), and (2) it has no red flags: no web presence beyond job postings, the same posting repeated for years, or only a free-mail (Gmail/Yahoo) contact. Log the check in the lead's notes. Anything that fails is "SUSPECT - do not contact". In the career app, show Job Bank postings only after they pass these checks, marked "Verified by BCN"; never show unverified ones.
+
+## Editorial and writing standards
+
+Applies to public website copy, career guides, newsletters, social posts, reports and user-facing app text.
+
+- Write for people, not search engines or AI detectors. Use plain, conversational Canadian English and sentence case.
+- Start with the actual information. Prefer specific examples, facts and firsthand experience over abstract claims.
+- Avoid corporate jargon, exaggerated adjectives, motivational filler, formulaic contrasts, repetitive sentence structures and unnecessary rhetorical questions.
+- Do not use em dashes. Vary sentence and paragraph lengths naturally.
+- Never invent statistics, testimonials, outcomes or user experiences. Distinguish verified facts from opinions and recommendations.
+- Preserve interviewees' voices, consent and anonymity. Do not manufacture emotional significance.
+- Avoid repeating the same point in the introduction, body and conclusion. Do not add a conclusion merely because an article is expected to have one.
+- Review every paragraph for usefulness. If removing it changes nothing, remove it.
+- Do not sacrifice accuracy or natural language to satisfy a prohibited-word list.
+- Before publishing, check that the content sounds like something a knowledgeable person would genuinely say to another person.
+
+Editorial reference: https://www.boki.io/blog/ai-phrases-to-avoid (guidance, not a rigid banned-word list).
