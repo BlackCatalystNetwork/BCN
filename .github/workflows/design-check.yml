@@ -6,9 +6,9 @@ name: Career app design check
 on:
   push:
     branches: [main]
-    paths: ['app/bcn_career/templates/**', 'app/bcn_career/*/templates/**', 'DESIGN.md']
+    paths: ['app/bcn_career/templates/**', 'app/bcn_career/*/templates/**', 'app/bcn_career/static/js/theme.js', 'app/bcn_career/tests/display-preferences.test.mjs', 'DESIGN.md']
   pull_request:
-    paths: ['app/bcn_career/templates/**', 'app/bcn_career/*/templates/**', 'DESIGN.md']
+    paths: ['app/bcn_career/templates/**', 'app/bcn_career/*/templates/**', 'app/bcn_career/static/js/theme.js', 'app/bcn_career/tests/display-preferences.test.mjs', 'DESIGN.md']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,4 +20,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --test app/bcn_career/tests/display-preferences.test.mjs
       - run: npx --yes impeccable@4.13.8 detect --no-advisory --github app/bcn_career/templates/ app/bcn_career/talent/templates/ app/bcn_career/directory/templates/
