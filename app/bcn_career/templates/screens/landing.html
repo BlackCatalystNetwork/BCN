@@ -8,7 +8,7 @@
 {% block content %}
 {# Built around one sample match card (Banks, 2026-10-26): always a sample role from core/landing_samples.py, never a member's results #}
 {% load bcn %}
-<div class="max-w-5xl mx-auto px-6 py-16 sm:py-24 grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+<div class="career-landing max-w-5xl mx-auto px-6 py-16 sm:py-24 grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
   <div>
     <h1 class="text-4xl sm:text-5xl font-bold text-bcn-navy leading-tight text-balance">See where your skills stand in&nbsp;Canada</h1>
     <p class="mt-4 text-lg text-slate-700">Planning to move to Canada or already here? See which Canadian jobs match your experience, what employers call them and what to learn next.</p>
@@ -25,7 +25,7 @@
   </div>
 
   {% with r=sample %}
-  <figure>
+  <figure class="landing-preview">
     <figcaption class="text-sm font-semibold text-bcn-muted mb-2">Sample result</figcaption>
     <div data-sample-card class="rounded-xl border border-bcn-line bg-white p-6 {% if r.score >= 80 %}edge-strong{% else %}edge-close{% endif %}">
       <div class="flex items-start justify-between gap-4 mb-4">

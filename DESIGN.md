@@ -195,3 +195,11 @@ Mostly flat. Cards on the website carry a soft navy-tinted shadow (`0 10px 30px 
 - **Don't** use another brand's palette, fonts or theme, or an AI tool's default theme. BCN's look comes from this file.
 - **Don't** invent figures, names, partners or results. Only facts Banks has cleared go on a page.
 - **Don't** load scripts, fonts or embeds from another site without adding them to the Content-Security-Policy first.
+
+## Homepage and career results layout
+
+The job-seeker homepage is the editorial entry point to BCN. Its navy hero uses an edge-to-edge, unfiltered existing photo, a large single-colour headline (up to 4.25rem), the existing gold primary action, and a quieter underlined secondary action. The career journey and four free tools use flat bordered cards on warm white (#faf9f6), rather than deep shadows or a second image beside the tools. Their headings do not need the decorative gold underline. All other page templates retain the general design rules above.
+
+The career app landing page gives the existing sample result a pale green backdrop (navy-tinted in dark mode). The results screen has a wider, maximum 1200px layout: actual role matches on the left, existing contextual next steps and report/share controls on the right at 960px and above, in that same reading order as a single column below 960px. A navy next-step panel uses gold for its single contextual action. The existing header supplies navigation; do not duplicate it in a sidebar. Match percentages, warnings, licensing caveats, skills controls, and consent/opt-in behaviour are unchanged. No fictional results or placeholder marks go into production.
+
+Both products retain their official existing logo assets and locally hosted Outfit and Archivo until the licensed brand fonts are available. The visual changes do not introduce third-party assets or tracking.
