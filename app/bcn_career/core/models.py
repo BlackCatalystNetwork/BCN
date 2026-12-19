@@ -462,3 +462,32 @@ class VisitSourceDaily(models.Model):
 
     def __str__(self):
         return f"{self.path} — {self.date} — {self.source}: {self.count}"
+
+
+class ToolUseDaily(models.Model):
+    """How often the free tools are actually used, as counts only (SEO remediation, Banks 2026-12-14):
+    resume checks completed and resume template downloads, one row per event, file and day.
+
+    Same privacy rule as PageViewDaily: only the event, which template file, the date and a count are
+    stored. Nothing about the visitor, and never anything from their resume.
+    """
+    EVENTS = [
+        ('resume_check', 'Resume checks completed'),
+        ('template_download', 'Resume template downloads'),
+    ]
+    event = models.CharField(max_length=30, choices=EVENTS)
+    detail = models.CharField(max_length=80, blank=True,
+                              help_text="Which template file, for downloads; blank for resume checks")
+    date = models.DateField()
+    count = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['-date', 'event', 'detail']
+        verbose_name = 'tool use (daily)'
+        verbose_name_plural = 'tool use (daily)'
+        constraints = [
+            models.UniqueConstraint(fields=['event', 'detail', 'date'], name='unique_tool_use_per_day'),
+        ]
+
+    def __str__(self):
+        return f"{self.event} {self.detail} — {self.date}: {self.count}"

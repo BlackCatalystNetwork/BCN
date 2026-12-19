@@ -18,7 +18,7 @@
     <ul class="space-y-3 mb-8">
       {% for d in downloads %}
       <li>
-        <a href="{% static d.file %}" download class="flex items-center justify-between gap-4 bg-white border border-bcn-line hover:border-bcn-green/50 rounded-xl px-5 py-4 transition-colors group">
+        <a href="{% url 'resume_template_download' d.slug %}" download class="flex items-center justify-between gap-4 bg-white border border-bcn-line hover:border-bcn-green/50 rounded-xl px-5 py-4 transition-colors group">
           <span>
             <span class="block text-bcn-navy font-semibold group-hover:text-bcn-green">{{ d.name }}</span>
             <span class="block text-sm text-slate-600">{{ d.note }}</span>

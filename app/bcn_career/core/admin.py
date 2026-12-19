@@ -11,6 +11,7 @@ from .models import (
     VERIFICATION_VALID_DAYS, Profile, JobTitle, SkillProfile, GapReport,
     ShareToken, KitFailure, OutcomeTracking, Transaction,
     MemberConnection, VerifiedEmployer, NewsletterSubscriber, PageViewDaily, VisitSourceDaily,
+    ToolUseDaily,
 )
 
 
@@ -228,7 +229,26 @@ class PageViewDailyAdmin(admin.ModelAdmin):
         extra_context['source_labels'] = dict(VisitSourceDaily.SOURCES)
         from .funnel import funnel
         extra_context['funnel'] = funnel(30)
+        # Free tool use (SEO remediation, Banks 2026-12-14): resume checks and template downloads, totals only
+        extra_context['tool_use_totals_30d'] = (ToolUseDaily.objects.filter(date__gte=since)
+                                                .values('event', 'detail').annotate(total=Sum('count'))
+                                                .order_by('event', '-total'))
+        extra_context['tool_use_labels'] = dict(ToolUseDaily.EVENTS)
         return super().changelist_view(request, extra_context=extra_context)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(ToolUseDaily)
+class ToolUseDailyAdmin(admin.ModelAdmin):
+    """Read-only: how often the free resume check and template downloads are used, per day."""
+    list_display = ['event', 'detail', 'date', 'count']
+    list_filter = ['event', 'date']
+    date_hierarchy = 'date'
 
     def has_add_permission(self, request):
         return False

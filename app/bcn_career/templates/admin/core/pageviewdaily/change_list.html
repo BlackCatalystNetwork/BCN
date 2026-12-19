@@ -36,6 +36,20 @@
   <p>Only the kind of site is kept, never the address someone came from. Visits with no source (typed in, bookmarks, apps) aren't in this table.</p>
 </div>
 {% endif %}
+{% if tool_use_totals_30d %}
+<div class="module">
+  <h2>Free tool use, last 30 days</h2>
+  <table>
+    <thead><tr><th>Tool</th><th>File</th><th>Uses</th></tr></thead>
+    <tbody>
+      {% for row in tool_use_totals_30d %}
+      <tr><td>{% for key, label in tool_use_labels.items %}{% if key == row.event %}{{ label }}{% endif %}{% endfor %}</td><td>{{ row.detail }}</td><td>{{ row.total }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p>Totals only: how many resume checks finished and how many templates were downloaded. Nothing about the visitor, and nothing from any resume.</p>
+</div>
+{% endif %}
 {% if page_view_totals_30d %}
 <div class="module">
   <h2>Page totals, last 30 days (since {{ page_view_totals_since }})</h2>
