@@ -1,0 +1,29 @@
+<details id="display-preferences" class="display-preferences">
+  <summary>Display preferences</summary>
+  <div class="display-panel">
+    <fieldset data-display-fields disabled>
+      <legend>Personalize your display</legend>
+      <div class="display-options">
+        <label>Appearance
+          <select data-display-field="theme">
+            <option value="system">Match device settings</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <label>Text size
+          <select data-display-field="text">
+            <option value="standard">Standard</option>
+            <option value="large">Large</option>
+            <option value="extra">Extra large</option>
+          </select>
+        </label>
+      </div>
+      <label class="display-check"><input type="checkbox" data-display-field="contrast"> High contrast</label>
+      <label class="display-check"><input type="checkbox" data-display-field="motion"> Reduce motion</label>
+      <button type="button" data-display-reset>Reset preferences</button>
+    </fieldset>
+    <p>Your choices are saved in this browser for this site. Device reduced-motion settings are always respected.</p>
+    <noscript><p>Enable JavaScript to change display preferences. You can still use your browser and device accessibility settings.</p></noscript>
+  </div>
+</details>

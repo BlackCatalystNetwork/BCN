@@ -90,3 +90,20 @@ class DesignRulesTests(SimpleTestCase):
                 if TEXT_FIELD.search(line) and re.search(r'rounded-(xl|2xl|3xl|full)\b', line):
                     problems.append(f'{path.relative_to(TEMPLATES)}:{n}')
         self.assertEqual(problems, [])
+
+    def test_display_preferences_have_native_controls_and_local_script(self):
+        base = (TEMPLATES / 'templates' / 'base.html').read_text()
+        panel = (TEMPLATES / 'templates' / 'components' / 'display_preferences.html').read_text()
+        script = (TEMPLATES / 'static' / 'js' / 'theme.js').read_text()
+        css = (TEMPLATES / 'static' / 'css' / 'input.css').read_text()
+        self.assertIn('components/display_preferences.html', base)
+        self.assertIn('blackcatalystnetwork.ca/accessibility/', base)
+        for field in ('theme', 'text', 'contrast', 'motion'):
+            self.assertIn(f'data-display-field="{field}"', panel)
+        self.assertIn('data-display-reset', panel)
+        self.assertIn('bcn-display-v1', script)
+        self.assertIn('bcn-theme', script)
+        self.assertIn('prefers-color-scheme', script)
+        for attr in ('data-text-size', 'data-high-contrast', 'data-reduce-motion'):
+            self.assertIn(attr, css)
+        self.assertNotIn('fetch(', script)

@@ -41,7 +41,7 @@
         <img src="{% static 'images/bcn-logo-white.webp' %}" alt="" aria-hidden="true" width="640" height="316" class="logo-dark h-10 sm:h-11 w-auto">
       </a>
       {% if user.is_authenticated %}
-      <nav class="hidden md:flex items-center gap-6 text-[15px] font-medium" aria-label="Main">
+      <nav data-auth-desktop class="hidden md:flex items-center gap-6 text-[15px] font-medium" aria-label="Main">
 {% if member_ready %}
         <a href="{% url 'results' %}" class="text-bcn-navy hover:text-bcn-green {% if here == 'results' %}text-bcn-green shadow-[inset_0_-2px_0_#1f7b44]{% endif %}"{% if here == 'results' %} aria-current="page"{% endif %}>My results</a>
         <a href="{% url 'employer_directory' %}" class="text-bcn-navy hover:text-bcn-green {% if here in explore_pages %}text-bcn-green shadow-[inset_0_-2px_0_#1f7b44]{% endif %}"{% if here in explore_pages %} aria-current="page"{% endif %}>Explore careers</a>
@@ -55,11 +55,12 @@
           </summary>
           <div class="absolute right-0 mt-3 w-44 bg-white border border-bcn-line rounded-xl shadow-lg py-2">
             <a href="{% url 'profile' %}" class="block px-4 py-2 text-bcn-navy hover:bg-bcn-bg">My profile</a>
+            <a href="#display-preferences" data-open-display class="block px-4 py-2 text-bcn-navy hover:bg-bcn-bg">Display preferences</a>
             <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="block w-full text-left px-4 py-2 text-bcn-navy hover:bg-bcn-bg">Sign out</button></form>
           </div>
         </details>
       </nav>
-      <div class="md:hidden flex items-center gap-1">
+      <div data-auth-mobile class="md:hidden flex items-center gap-1">
       {% include "components/theme_toggle.html" %}
       <details class="group" data-menu>
         <summary class="list-none cursor-pointer p-2.5 min-h-11 min-w-11 flex items-center justify-center [&::-webkit-details-marker]:hidden" aria-label="Menu">
@@ -73,12 +74,13 @@
           <a href="{% url 'network' %}" class="py-2.5 {% if here == 'network' %}text-bcn-green{% else %}text-bcn-navy{% endif %}">Community</a>
           {% endif %}
           <a href="{% url 'profile' %}" class="py-2.5 {% if here == 'profile' %}text-bcn-green{% else %}text-bcn-navy{% endif %}">My profile</a>
+          <a href="#display-preferences" data-open-display class="py-2.5 text-bcn-navy">Display preferences</a>
           <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="py-2.5 text-left text-bcn-navy">Sign out</button></form>
         </nav>
       </details>
       </div>
       {% else %}
-      <nav class="flex items-center gap-2 sm:gap-6 text-[15px] font-medium" aria-label="Main">
+      <nav data-guest-nav class="flex items-center gap-2 sm:gap-6 text-[15px] font-medium" aria-label="Main">
         {# Second header link for visitors, from tablet width up; phones keep one link (Banks, 2026-12-14) #}
         <a href="{% url 'before_you_arrive' %}" class="hidden md:inline-flex items-center min-h-11 whitespace-nowrap hover:text-bcn-green {% if here == 'before_you_arrive' %}text-bcn-green{% else %}text-bcn-navy{% endif %}"{% if here == 'before_you_arrive' %} aria-current="page"{% endif %}>Moving to Canada?</a>
         <a href="{% url 'employer_directory' %}" class="inline-flex items-center min-h-11 whitespace-nowrap hover:text-bcn-green {% if here in explore_pages %}text-bcn-green{% else %}text-bcn-navy{% endif %}"{% if here in explore_pages %} aria-current="page"{% endif %}>Explore careers</a>
@@ -154,6 +156,7 @@
           {% if support_url %}<a href="{{ support_url }}" class="py-3 sm:py-1 text-white hover:underline break-words">Support BCN</a>{% endif %}
         </div>
       </div>
+      {% include "components/display_preferences.html" %}
       {# Land acknowledgement: the City of Calgary's current wording, short version (Banks, 2026-10-26); same text as landAcknowledgement in the website's src/site.config.ts #}
       <div class="border-t border-white/15 mt-6 pt-4 text-[13px]">
         <p>We appreciate and acknowledge that we are gathered on the ancestral and traditional territory of the Blackfoot Nations who include: the Siksika, Piikani and Kainai First Nations; the Îethka Nakoda Wîcastabi First Nations comprised of: the Chiniki, Bearspaw, and Goodstoney First Nations; and the Tsuut’ina First Nation. Calgary is also homeland to the Métis – the Otipemisiwak – and includes the Nose Hill Métis District and the Elbow Métis District, within the Battle River Territory.</p>
@@ -162,7 +165,7 @@
       <div class="border-t border-white/15 mt-3 pt-3 text-[13px]">
         BCN will never charge you for a job. If anyone asks you for money using BCN's name, it's a scam. Report it to
         <a href="mailto:info@blackcatalystnetwork.ca" class="text-white underline">info@blackcatalystnetwork.ca</a>.
-        <nav aria-label="Legal" class="flex flex-wrap gap-x-4 gap-y-2 mt-3"><a href="https://blackcatalystnetwork.ca/privacy/" class="text-white underline py-2">Website privacy</a><a href="{% url 'privacy' %}" class="text-white underline py-2">Privacy policy</a><a href="{% url 'terms' %}" class="text-white underline py-2">Terms of use</a></nav>
+        <nav aria-label="Legal" class="flex flex-wrap gap-x-4 gap-y-2 mt-3"><a href="https://blackcatalystnetwork.ca/accessibility/" class="text-white underline py-2">Accessibility</a><a href="https://blackcatalystnetwork.ca/privacy/" class="text-white underline py-2">Website privacy</a><a href="{% url 'privacy' %}" class="text-white underline py-2">Privacy policy</a><a href="{% url 'terms' %}" class="text-white underline py-2">Terms of use</a></nav>
         {# Founder credit link to Banks's portfolio (Banks, 2026-12-12: live at banksfalade.ca) #}
         <p class="mt-2 text-[#8fb0c4]">© {% now "Y" %} Black Catalyst Network Inc. · Built by <a href="https://banksfalade.ca" class="text-white underline">Adebanke "Banks" Falade</a></p>
       </div>

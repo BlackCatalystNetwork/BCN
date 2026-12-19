@@ -123,8 +123,8 @@ The palette comes from BCN's brand guide (green-led on white). Six brand colours
 - **Field edge** (#7d8c98): text field borders, at least 3:1 against the page.
 - **Muted** (#4a5d6c) and **small grey** (#5b6779): secondary text. Small grey text never goes lighter than #5b6779.
 
-### Dark mode (career app only, Banks 2026-12-11)
-Navy surfaces (#081f36 page, #0b2c4a cards), light text (#eaf2f8), green text lightened to #5cc98a. The rules live in `static/css/input.css`; every text pair is WCAG AA.
+### Dark mode (website and career app)
+Navy surfaces (#081f36 page, #0b2c4a cards), light text (#eaf2f8), green text lightened to #5cc98a. The rules live in the app’s `static/css/input.css` and the website’s `src/styles/global.css`; verify contrast on each actual surface.
 
 ### Named rules
 **The small-gold rule.** Gold and light green are accents, never text on white.
@@ -203,3 +203,9 @@ The job-seeker homepage is the editorial entry point to BCN. Its navy hero uses 
 The career app landing page gives the existing sample result a pale green backdrop (navy-tinted in dark mode). The results screen has a wider, maximum 1200px layout: actual role matches on the left, existing contextual next steps and report/share controls on the right at 960px and above, in that same reading order as a single column below 960px. A navy next-step panel uses gold for its single contextual action. The existing header supplies navigation; do not duplicate it in a sidebar. Match percentages, warnings, licensing caveats, skills controls, and consent/opt-in behaviour are unchanged. No fictional results or placeholder marks go into production.
 
 Both products retain their official existing logo assets and locally hosted Outfit and Archivo until the licensed brand fonts are available. The visual changes do not introduce third-party assets or tracking.
+
+## Display and accessibility preferences
+
+Both the public website and career app offer the same native, keyboard-operable display controls in the footer, linked from the website menu and the signed-in app menu. The app also retains its existing quick light/dark toggle. Theme defaults to the device setting; explicit choices, text size (100%, 112.5%, 125%), increased contrast and reduced motion are stored in browser localStorage under bcn-display-v1. Previous app bcn-theme choices migrate on the first change. Reset returns to system theme and default text/contrast/motion; operating-system reduced motion is always respected. No preferences are sent to BCN or shared across origins. No account or tracking changes.
+
+The website uses dark palette variables and the existing white logo asset; fixed navy bands and gold actions remain brand-consistent. High contrast is an additional display aid, not a claim of full accessibility. The accessibility statement and feedback route are at /accessibility/ on the website and linked from both products. Verify real pages with keyboard, browser zoom, screen reader and light/dark/high-contrast states, including 320px mobile; WCAG 2.2 AA remains a goal until a full audit establishes conformance.
