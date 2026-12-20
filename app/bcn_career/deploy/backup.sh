@@ -30,6 +30,9 @@ export RCLONE_CONFIG=${RCLONE_CONFIG:-/srv/bcn/rclone/rclone.conf}
 if [ -n "$REMOTE" ]; then
   rclone copy --no-check-dest "$DB" "$REMOTE/$STAMP/"
   rclone copy --no-check-dest "$MEDIA" "$REMOTE/$STAMP/"
+  # The settings too (lockout plan, 2026-12-20): a rebuilt server that keeps the same secret key
+  # keeps every unsubscribe and confirm link already emailed working. Encrypted like the rest.
+  [ -f "$APP/.env" ] && rclone copyto --no-check-dest "$APP/.env" "$REMOTE/$STAMP/env-$STAMP"
   echo "$(date -u +%FT%TZ) copied to $REMOTE/$STAMP/" | tee -a "$DEST/restore-tests.log"
 fi
 
