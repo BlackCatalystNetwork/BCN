@@ -86,3 +86,15 @@ The nightly backups sit on the same Droplet as the data, so someone who got onto
 4. Add `BACKUP_REMOTE=bcnsafe:` to `/srv/bcn/app/.env`. Check it straight away with
    `sudo -u bcn /srv/bcn/app/deploy/run_job.sh backup /srv/bcn/app/deploy/backup.sh && tail -n 2 /srv/bcn/backups/restore-tests.log`:
    the last line should say "copied to bcnsafe:". After that the nightly backup does it on its own.
+
+## Rebuilding on a new server (lockout plan, 2026-12-20)
+If the Droplet is lost or DigitalOcean locks the account, the app comes back from GitHub (code) and Backblaze (data). The whole plan, with who holds what, is the Claude Doc "If DigitalOcean or Cloudflare locks us out" (link in project memory). Claude runs these steps through a Remote Control session; Banks only creates accounts and keys in the web dashboards and keeps the passwords.
+1. **New server in Canada.** A DigitalOcean Droplet in TOR1 (same account if only the Droplet died), or AWS Lightsail in Montréal (ca-central-1) if DigitalOcean is the problem. Ubuntu 24.04, SSH key login. The privacy policy says member data stays in Canada, so never pick a region outside it.
+2. **Point `careers.` at it.** Change the A record wherever the domain's DNS runs (Cloudflare now; Namecheap if Cloudflare is the problem).
+3. **First setup steps 2 and 3** above (copy the app from GitHub, `setup.sh`). Skip steps 4 and 5: the admin login and its 6-digit code come back with the database.
+4. **Restore the data.** In Backblaze make a key with **Read Only** access to the backup bucket (the server's own key can't read). Then run `bash /srv/bcn/app/deploy/restore.sh` as root. It asks for the bucket name, that key and the two crypt passwords, picks the newest night, puts the database, resumes and settings (`.env`, backed up since 2026-12-20) in place, runs migrations and the launch check. Anything already on the server is kept in `/srv/bcn/backups/replaced-<time>/`. Delete the read key afterwards.
+5. **Off-server backups again.** Redo "Backups off the server" step 3 with a new Write Only key and the same two crypt passwords, so the new server's copies stay readable with what's in the password manager.
+6. **Automatic deploys.** Run `setup_auto_deploy.sh`, then change `DEPLOY_HOST` and `DEPLOY_KNOWN_HOST` in `.github/workflows/career-app.yml` to the new server in a PR.
+7. **Check** the pages and `/healthz/`, and move the uptime monitor if the address changed.
+
+Tested 2026-12-20 on a fresh Ubuntu 24.04 machine (not a Droplet): `setup.sh`, a backup through an encrypted rclone remote, the old server wiped, a new `setup.sh`, then `restore.sh`. Accounts, resumes, the admin's 6-digit code, old passwords and already-emailed unsubscribe links all worked, and the launch check passed 20/20. Systemd, Caddy's HTTPS and the firewall were not part of that test.

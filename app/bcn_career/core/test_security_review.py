@@ -340,10 +340,11 @@ class BackupRestoreTestTests(TestCase):
         result = self.run_backup(tmp / 'app', tmp / 'backups')
         self.assertEqual(result.returncode, 0, result.stderr)
         calls = (tmp / 'calls').read_text().splitlines()
-        self.assertEqual(len(calls), 2)
+        self.assertEqual(len(calls), 3)  # database, resumes, settings
         for call in calls:
-            self.assertTrue(call.startswith('/srv/bcn/rclone/rclone.conf copy --no-check-dest '), call)
+            self.assertRegex(call, r'^/srv/bcn/rclone/rclone.conf copy(to)? --no-check-dest ')
             self.assertIn(' bcnsafe:/', call)
+        self.assertIn('/env-', calls[2])
         self.assertIn('copied to bcnsafe:', (tmp / 'backups' / 'restore-tests.log').read_text())
 
         os.environ['FAKE_RCLONE_EXIT'] = '1'
