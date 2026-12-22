@@ -227,7 +227,8 @@ AUDIT_2026_10 = {
         'note': 'Few analyst-level structuring jobs exist; most "derivatives analyst" jobs are operations '
                 '(confirmations and settlements).'},
     'ai_governance_analyst': {
-        'supporting': ['OSFI guidelines (E-23, Basel III)', 'Responsible AI', 'Data governance', 'Report writing'],
+        'supporting': ['OSFI guidelines (E-23, Basel III)', 'Responsible AI', 'Data governance', 'AI inventory',
+                       'AI auditing', 'AI vendor risk', 'AI agent oversight', 'Report writing'],
         'note': 'Most postings are Manager or Senior Advisor level, combining AI, data governance and model risk.'},
     'personal_banking_advisor': {
         'title': 'Personal Banker / Banking Advisor',
@@ -241,9 +242,10 @@ AUDIT_2026_10 = {
     'credit_analyst': {
         'supporting': ['Report writing', 'Covenant monitoring', 'Bloomberg or Capital IQ', 'Stakeholder communication']},
     'fraud_analyst': {
-        'supporting': ['Excel', 'SQL', 'Report writing', 'Client communication'],
+        'supporting': ['Excel', 'SQL', 'Report writing', 'Client communication', 'AI and model risk basics'],
         'note': 'Two kinds of job: fraud operations (reviewing alerts and calling clients, no degree needed) and '
-                'fraud analytics (SQL and statistics).'},
+                'fraud analytics (SQL and statistics). Fraud tools now rely on AI models, so some employers post '
+                '"Fraud and AI Risk Analyst" roles, and AI risk is a next step for fraud and AML staff.'},
     'internal_auditor': {
         'supporting': ['Excel', 'Data analytics (Tableau or Alteryx)', 'IFRS standards', 'COSO framework']},
     'accounts_payable': {

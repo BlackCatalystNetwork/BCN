@@ -40,12 +40,13 @@ RISK_PRIVACY_JOBS = [
      'tier': 2,
      'core_skills': ['Third-party risk', 'Risk assessment', 'Due diligence', 'Contract review',
                      'Risk reporting'],
-     'supporting_skills': ['Vendor management', 'Regulatory compliance', 'Excel'],
+     'supporting_skills': ['Vendor management', 'Regulatory compliance', 'Excel', 'AI vendor risk'],
      'missing_certifications': [],
      'terminology_gap': 'Procurement, KYC and compliance staff who checked suppliers or partners move into this. '
                         'Canadian banks follow OSFI Guideline B-10 (third-party risk).',
      'recommended_actions': ['Read OSFI Guideline B-10 (third-party risk management, free)',
-                             'Show supplier reviews or due diligence you have done',
+                             'Show supplier reviews or due diligence you have done, including AI tools: how they '
+                             'use your data, how they were tested and what the contract says',
                              'Optional: Shared Assessments CTPRP'],
      'max_score_without_cert': 100},
 
@@ -83,7 +84,8 @@ RISK_PRIVACY_JOBS = [
      'terminology_gap': 'A "Data Protection Officer" (DPO) in Nigeria is usually a "Privacy Officer" or '
                         '"Privacy Analyst" in Canada. Work under the NDPA, NDPR or GDPR carries over to '
                         'Canada\'s PIPEDA and Alberta\'s privacy laws. Lawyers often move into privacy without '
-                        'a Canadian licence or exam.',
+                        'a Canadian licence or exam. Bill C-36, a federal privacy bill before Parliament (not law '
+                        'yet), would add rules on automated decisions, so AI now comes up in privacy work.',
      'recommended_actions': ['Show the privacy impact assessments, data maps or breach responses you have done',
                              'Learn PIPEDA and the privacy law in your province (Alberta has its own)',
                              'Optional: IAPP CIPP/C, the Canadian privacy certificate'],
