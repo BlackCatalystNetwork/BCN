@@ -11,7 +11,7 @@ pdfplumber==0.11.11  # reads uploaded resumes, so keep it current
 gunicorn==27.0.1
 
 # Pulled in by the ones above
-asgiref==3.13.0
+asgiref==3.14.0
 certifi==2026.11.20
 cffi==2.1.1
 charset-normalizer==3.5.3
