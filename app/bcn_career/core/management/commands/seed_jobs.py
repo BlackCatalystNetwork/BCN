@@ -534,11 +534,17 @@ class Command(BaseCommand):
                              'Policy development', 'Audit support'],
              'supporting_skills': ['OSFI guidelines (E-23, Basel III)', 'Responsible AI', 'Report writing'],
              'missing_certifications': ['IAPP AIGP (preferred)'],
-             'terminology_gap': 'Banks, insurers and governments hire this inside risk, compliance or model risk '
-                                'teams. Canadian banks follow OSFI Guideline E-23, which covers AI models; postings '
-                                'also cite the NIST AI RMF and the EU AI Act.',
-             'recommended_actions': ['IAPP AIGP', 'Read OSFI Guideline E-23 and the NIST AI RMF (both free)',
-                                     'Write an AI risk assessment for a public AI tool'],
+             'terminology_gap': 'Any employer that uses AI hires for this: banks and insurers, tech companies, '
+                                'health care and government. It often sits inside risk, compliance, privacy or model '
+                                'risk teams. Canadian banks follow OSFI Guideline E-23, which covers AI models; '
+                                'postings also cite the NIST AI RMF, ISO/IEC 42001 and the EU AI Act (its high-risk '
+                                'rules apply from December 2027). Bill C-36, a federal privacy bill that would add '
+                                'rules on automated decisions, is before Parliament and not law yet.',
+             'recommended_actions': ['IAPP AIGP',
+                                     'Read OSFI Guideline E-23 and the NIST AI RMF (both free), and learn what '
+                                     'ISO/IEC 42001 asks for',
+                                     'Pick a system from the federal AI register (open.canada.ca) and write an '
+                                     'impact assessment of it with the free Algorithmic Impact Assessment questions'],
              'max_score_without_cert': 85},
 
             # Banking

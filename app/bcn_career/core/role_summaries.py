@@ -91,8 +91,8 @@ ROLE_INFO = {
         'and the bank\'s own trading.',
         ['Price and model derivative products', 'Prepare term sheets and client proposals', 'Work with sales, trading and legal teams']),
     'ai_governance_analyst': (
-        'Makes sure a bank, insurer or government uses AI safely and legally, by assessing AI risks and '
-        'setting the rules for how models are built and used.',
+        'Makes sure an organisation, such as a bank, tech company, hospital or government, uses AI safely and '
+        'legally, by assessing AI risks and setting the rules for how AI is built, bought and used.',
         ['Review new AI use cases for risk', 'Check models against rules such as OSFI E-23', 'Write policies and report to risk committees']),
     'personal_banking_advisor': (
         'Helps everyday customers at a bank branch with accounts, savings, credit and simple investments.',
