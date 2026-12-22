@@ -47,6 +47,8 @@ From the user's message, get the person's full name. If anything below is missin
 
 Then fix the names: `key` (short lowercase, letters only, unique in the roster, usually the surname: `naval`, `drucker`; the first name when another seat already has the surname: `leila`), `slug` (`first-last`), `short` (how the room names them: "Naval", "Leila"), and the scorecard `dimension` (a few words for what this seat scores, like "Leverage and long-term wealth").
 
+Before you start building, tell the user a rough time estimate for the chosen depth (a `--deep` build runs for hours), in one line.
+
 Check the roster first: if the person already has a seat, stop and offer to refresh it instead (step 3 onward on the same slug; fetch skips sources already in `sources.json`).
 
 ## Step 2: Find sources

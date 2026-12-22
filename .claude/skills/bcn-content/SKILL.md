@@ -9,7 +9,7 @@ The small content team the Roast Room approved on 2026-11-08: one source a week,
 
 ## Steps
 
-1. **Start from main:** if the repo isn't in your container, attach `AdebankeF/BCN` with the `add_repo` tool (push access) and clone it. `git fetch origin main` and branch from `origin/main`.
+1. **Start from main:** if the repo isn't in your container, attach `BlackCatalystNetwork/BCN` with the `add_repo` tool (push access) and clone it. `git fetch origin main` and branch from `origin/main`.
 2. **Pick the source:** if Banks named one in her message, use it. Otherwise the `NEXT:` line in `marketing/content/sources.md`, else the first source there not marked `(used ...)`. A member story only if `stories_consented.md` has an unused one with a yes.
 3. **Write:** spawn the `content-writer` agent with the source and today's date. It writes `marketing/content/batches/<YYYY-MM-DD>.md`.
 4. **Check:** spawn the `content-checker` agent on that file. In the first two weekly runs, and after any rule change, also ask it to run the planted test and report the score.

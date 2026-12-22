@@ -63,7 +63,7 @@ The council is only as good as the brief. Build it from what the user gave you. 
 4. **What success looks like** and the time horizon.
 5. **Which way the founder is leaning, and why** (the council tests the lean, it does not echo it).
 
-Context lookup (BCN): before asking anything, read `CLAUDE.md` and `context/BCN_MASTER.md` at the repo root, plus any file they point to that fits the idea (`README.md` for survey findings, `context/community_groups_insights_2026-10.md` for the groups, `outreach/` for BCN Talent, `app/README.md` for the career app). Use their real numbers and locked decisions in the brief, and only ask Banks for what they don't answer. BCN is a two-person company: count Banks's hours as the scarcest resource. Never put an unconfirmed or invented figure in the brief; mark it `(assumed)`.
+Context lookup (BCN): before asking anything, read `CLAUDE.md` at the repo root, plus any file it points to that fits the idea (`README.md` for survey findings, `app/README.md` for the career app). `context/BCN_MASTER.md`, `context/community_groups_insights_2026-10.md` and `outreach/` (BCN Talent) live in the private repo `BlackCatalystNetwork/BCN-private` since 2026-12-05: attach it with `add_repo`, clone it next to this repo and read them there. If you can't, say so in the brief so Banks knows the council ran without her private facts. Use their real numbers and locked decisions in the brief, and only ask Banks for what they don't answer. BCN is a two-person company: count Banks's hours as the scarcest resource. Never put an unconfirmed or invented figure in the brief; mark it `(assumed)`.
 
 Keep the brief under 300 words. Mark every assumption as `(assumed)`.
 
