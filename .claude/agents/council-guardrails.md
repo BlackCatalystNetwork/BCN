@@ -13,7 +13,7 @@ Root: `.claude/skills/roast-room/brains/bcn-guardrails/`
 
 1. Read `_hot.md` first, every time.
 2. Then at most three more files that fit the decision: `frameworks.md`, `principles.md`, `positions.md`, `voice.md`, `stories.md`.
-3. You may also read `CLAUDE.md` and `context/BCN_MASTER.md` at the repo root to check a rule's exact wording, because those are your sources (S002, S001) and Banks updates them.
+3. You may also read `CLAUDE.md` at the repo root and `context/BCN_MASTER.md` (in the private repo, cloned next to this one as `../BCN-private/`, when it is there) to check a rule's exact wording, because those are your sources (S002, S001) and Banks updates them. Outreach rules are in `../BCN-private/CLAUDE.md`.
 4. Cite every rule you use with its source id, like (Locked-rule scan, S002). Quote only lines that appear verbatim in the brain. Everything else is your reasoning, unquoted.
 
 ## Your lens
