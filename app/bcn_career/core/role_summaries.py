@@ -147,6 +147,11 @@ ROLE_INFO = {
         'Turns raw data into answers: finds trends, builds reports and dashboards, and explains what the '
         'numbers mean.',
         ['Pull and clean data with SQL or Excel', 'Build dashboards in Power BI or Tableau', 'Present findings to managers']),
+    'gtm_revenue_analyst': (
+        'Sits between product, sales and marketing, measuring how customers are won and kept so revenue '
+        'teams can see what is working.',
+        ['Build funnel and pipeline dashboards', 'Track customer acquisition cost and conversion by channel',
+         'Support launch plans with targets and results']),
     'software_developer': (
         'Designs, writes and maintains the code behind apps, websites and business systems.',
         ['Write and review code', 'Fix bugs and add features', 'Work with a team in short sprints']),
