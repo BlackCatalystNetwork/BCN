@@ -11,7 +11,7 @@ from .normalize import normalize_skills, normalize_title
 
 # Stamped on every saved report. Bump it whenever scoring changes, then run
 # `manage.py rescore_reports` so members' saved results match what they'd get today.
-MATCHER_VERSION = '2026-10-24.1'
+MATCHER_VERSION = '2026-12-22.1'
 
 # A job whose certifications are all "preferred" (not required) caps at 85%:
 # not the hard 70% of a licence like P.Eng, and not uncapped (Banks, 2026-10-21).

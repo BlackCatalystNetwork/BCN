@@ -12,6 +12,8 @@ US_TITLES = {
     'data_engineer': ['Data Engineer', 'Analytics Engineer'],
     'data_scientist': ['Machine Learning Engineer', 'Data Scientist'],
     'data_analyst': ['Data Analyst', 'Business Intelligence (BI) Analyst'],
+    'revenue_operations_analyst': ['Revenue Operations (RevOps) Analyst', 'Sales Operations Analyst',
+                                   'Go-to-Market (GTM) Analyst'],
     'technical_program_manager': ['Technical Program Manager (TPM)'],
     'market_liquidity_risk_analyst': ['Market Risk Analyst', 'Liquidity Risk Analyst', 'Treasury Risk Analyst'],
     'food_product_developer': ['Food Scientist', 'Product Development Scientist', 'R&D Food Technologist'],

@@ -177,8 +177,8 @@ SITEMAP_LASTMOD = {
     'terms': '2026-12-14',
 }
 # The generated page families share one date each: the newest change to their template or data files
-TITLE_PAGES_LASTMOD = '2026-12-14'
-ROLE_PAGES_LASTMOD = '2026-12-14'
+TITLE_PAGES_LASTMOD = '2026-12-22'
+ROLE_PAGES_LASTMOD = '2026-12-22'
 QUALIFY_PAGES_LASTMOD = '2026-12-14'
 
 
