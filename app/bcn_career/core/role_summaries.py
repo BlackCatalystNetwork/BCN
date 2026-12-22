@@ -143,6 +143,11 @@ ROLE_INFO = {
         'its profit margins.',
         ['Pull sales data and competitor prices', 'Track how price changes affect sales',
          'Build reports and models for category managers']),
+    'revenue_operations_analyst': (
+        'Gives sales, marketing and product teams one view of the numbers, so leaders can see where revenue '
+        'comes from and where customers drop off.',
+        ['Build dashboards for the sales funnel and pipeline', 'Track conversion and the cost to win a customer '
+         'by channel', 'Keep CRM data clean and help plan launches with sales, marketing and product']),
     'data_analyst': (
         'Turns raw data into answers: finds trends, builds reports and dashboards, and explains what the '
         'numbers mean.',

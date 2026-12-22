@@ -6,6 +6,10 @@ Skills and advice come from those interviews plus the usual wording of Canadian 
 entry yet (the October 2026 scan covered the roles seeded then).
 
 The fourth, Market / Liquidity Risk Analyst, lives with the other risk roles in core/jobs_risk_privacy.py.
+
+Revenue Operations / GTM Analyst (Banks, 2026-12-22): data analysts in the community are moving into revenue
+and go-to-market work (dashboards and funnels for sales, marketing and product, CAC and conversion), so data
+analysts should see it as a path. Not from an interview yet, so no career_paths entry.
 seed_jobs adds MEMBER_PATH_JOBS to its JOBS list. Summaries live in role_summaries.ROLE_INFO.
 """
 
@@ -48,5 +52,22 @@ MEMBER_PATH_JOBS = [
      'recommended_actions': ['Rewrite your resume around results: cost, shelf life, compliance and speed to market',
                              'Learn Canadian Food Inspection Agency (CFIA) labelling rules',
                              'Apply to flavour houses, ingredient suppliers and co-manufacturers, not only big brands'],
+     'max_score_without_cert': 100},
+
+    # Data analysts moving closer to revenue (Banks, 2026-12-22)
+    {'id': 'revenue_operations_analyst', 'sector': 'technology', 'title': 'Revenue Operations / GTM Analyst',
+     'tier': 3,
+     'core_skills': ['SQL (advanced)', 'Power BI or Tableau', 'CRM (Salesforce or HubSpot)',
+                     'Funnel and conversion analysis', 'Sales forecasting'],
+     'supporting_skills': ['Excel', 'Customer acquisition cost (CAC)', 'Launch planning', 'Data storytelling',
+                           'Python'],
+     'missing_certifications': [],
+     'terminology_gap': 'This work is posted as "Revenue Operations Analyst", "Sales Operations Analyst", '
+                        '"Marketing Operations Analyst" or "GTM Analyst" in Canada, often at software companies.',
+     'recommended_actions': ['Free Salesforce Trailhead or HubSpot Academy courses',
+                             'Build a funnel dashboard on sample sales data: leads to customers, conversion at '
+                             'each step and the cost to win a customer',
+                             'On your resume, show the reports you built for sales or marketing teams and '
+                             'what they changed'],
      'max_score_without_cert': 100},
 ]
