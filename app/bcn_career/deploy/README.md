@@ -13,6 +13,7 @@ How it runs:
   - `purge_old_resumes`: the 6-month resume retention rule.
   - `talent_reconfirm`: the 90-day check-ins.
   - `send_experience_emails`: the one-time "share your experience" email.
+  - `send_member_count` (Mondays, 8 AM Alberta): emails `MEMBER_COUNT_EMAIL` (default info@) the number of members, new sign-ups and active members. Totals only.
   - Each runs through `run_job.sh`, which emails `ERROR_ALERT_EMAIL` (default: `SECURITY_ALERT_EMAIL`, info@) when a job fails. A job's output is in `journalctl -t bcn-<job name>`.
 - **Logs:** access logs and errors go to the system journal. Read them with `journalctl -u bcn-career`.
 - **Error emails:** a server error emails `ERROR_ALERT_EMAIL` through ZeptoMail, at most once per page and kind of error every 15 minutes and 20 an hour in all. The email names the form fields that were sent but never what was typed in them, and private links (password resets, share links) show as `[hidden]`.

@@ -4,3 +4,5 @@
 0 9 * * * bcn /srv/bcn/app/deploy/run_job.sh purge_old_resumes /srv/bcn/venv/bin/python manage.py purge_old_resumes
 0 15 * * * bcn /srv/bcn/app/deploy/run_job.sh talent_reconfirm /srv/bcn/venv/bin/python manage.py talent_reconfirm
 0 16 * * * bcn /srv/bcn/app/deploy/run_job.sh send_experience_emails /srv/bcn/venv/bin/python manage.py send_experience_emails
+# Mondays 14:00 UTC = 8 AM Alberta: member count email to info@ (totals only)
+0 14 * * 1 bcn /srv/bcn/app/deploy/run_job.sh send_member_count /srv/bcn/venv/bin/python manage.py send_member_count
