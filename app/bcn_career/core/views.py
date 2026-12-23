@@ -55,7 +55,7 @@ SECTOR_MAP = dict(SECTOR_CHOICES)
 
 # Shown as "Last updated" on both legal pages. Change it whenever either page changes.
 LEGAL_UPDATED = 'October 22, 2026'  # terms of use
-PRIVACY_UPDATED = 'December 14, 2026'  # visit counts and where visits come from, as totals only
+PRIVACY_UPDATED = 'December 23, 2026'  # Backblaze named as the backup provider
 # The journey screen's own wording, so the profile shows the answer as the member saw it
 JOURNEY_LABELS = {'pre_arrival': 'Not in Canada yet', 'just_arrived': 'In Canada under 6 months',
                   'been_here': 'In Canada 6 months or more'}
@@ -173,7 +173,7 @@ SITEMAP_LASTMOD = {
     'job_titles': '2026-12-14',
     'skills_by_role': '2026-12-14',
     'work_while_you_qualify': '2026-12-14',
-    'privacy': '2026-12-14',
+    'privacy': '2026-12-23',
     'terms': '2026-12-14',
 }
 # The generated page families share one date each: the newest change to their template or data files
