@@ -192,6 +192,8 @@ SECURITY_ALERT_EMAIL = config('SECURITY_ALERT_EMAIL', default='info@blackcatalys
 
 # Server errors and failed nightly jobs are emailed here (core/ops.py). Empty = off.
 ERROR_ALERT_EMAIL = config('ERROR_ALERT_EMAIL', default=SECURITY_ALERT_EMAIL)
+# The weekly member count (core/member_count.py, Mondays). Empty = off.
+MEMBER_COUNT_EMAIL = config('MEMBER_COUNT_EMAIL', default='info@blackcatalystnetwork.ca')
 ADMINS = [('BCN', ERROR_ALERT_EMAIL)] if ERROR_ALERT_EMAIL else []
 SERVER_EMAIL = DEFAULT_FROM_EMAIL  # ZeptoMail only sends from the verified domain
 EMAIL_SUBJECT_PREFIX = 'BCN careers: '
