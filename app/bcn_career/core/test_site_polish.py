@@ -59,7 +59,7 @@ class SitePolishTests(TestCase):
         self.assertIn('rel="apple-touch-icon"', html)
         self.assertIn('<link rel="canonical" href="https://careers.example.ca/careers/emerging/">', html)
         self.assertIn('property="og:url" content="https://careers.example.ca/careers/emerging/"', html)
-        self.assertIn('property="og:image" content="https://careers.example.ca/static/images/og-image.png"', html)
+        self.assertIn('property="og:image" content="https://careers.example.ca/static/images/og-career-app.png"', html)
         self.assertIn('property="og:title" content="Emerging careers | Black Catalyst Network"', html)
         self.assertIn('name="description" content="Newer and fast-growing careers', html)
         self.assertNotIn('AI-powered career readiness tool', html)

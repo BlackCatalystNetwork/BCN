@@ -45,7 +45,7 @@ class BeforeYouArriveTests(TestCase):
         html = self.client.get(HUB).content.decode()
         self.assertRegex(html, r'property="og:image" content="https?://[^"]+/static/images/og-before-you-arrive\.png"')
         self.assertNotIn('content="Black Catalyst Network logo"', html)
-        self.assertIn('/static/images/og-image.png"', self.client.get('/').content.decode())
+        self.assertIn('/static/images/og-career-app.png"', self.client.get('/').content.decode())
         img = Image.open(Path(__file__).resolve().parent.parent / 'static/images/og-before-you-arrive.png')
         self.assertEqual(img.size, (1200, 630))
 
