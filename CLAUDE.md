@@ -14,6 +14,10 @@
 - **Business contact** (public, used in email signatures): 403-889-4257 · info@blackcatalystnetwork.ca · https://blackcatalystnetwork.ca · 600 1st Ave, Ste 330 PMB 92768, Seattle, WA 98104-2246.
 - **BEBC Black Business Certification:** #B8001 (Black Entrepreneurs and Businesses of Canada Society).
 
+## Security and product guides (2026-12-23)
+- **`SECURITY.md`:** what BCN protects, from whom, how the app and website do it, and what agents may do alone, must ask about, or must never do. Open weaknesses stay in `BCN-private` (`context/security_open_items.md`), never in this public repo.
+- **`PRODUCT.md`:** who the app and website are for and the product principles. Read it before building a feature or writing a screen. Both sum up this file; when they disagree, this file wins, so fix them in the same change.
+
 ## Private files (Banks, 2026-12-05)
 - **This repo is public** (Claude open source program). Private files live in the private repo **`BlackCatalystNetwork/BCN-private`**, at the same paths as before: `outreach/` (leads, send and reply logs, do-not-contact, templates, tools), `context/` (master file, community insights, tools and sites), `data/member_survey.tsv`, `analysis/output/members_classified.csv` and `north_candidates.csv`, `research/`, `handover/`, `marketing/content/review_log.csv` and the `/bcn-outreach` skill. Attach it with `add_repo` and clone it next to this one when a task needs those files. `.gitignore` keeps them out of here.
 - **Never commit to this repo:** street or home addresses, member or employer contact details, survey rows, send or reply logs, deal values, funding plans, personal details about Banks, secrets or `.env` values. Those go in `BCN-private` (its `CLAUDE.md` holds the private facts).
