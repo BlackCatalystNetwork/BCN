@@ -235,3 +235,40 @@ class PageViewDailyAdmin(admin.ModelAdmin):
 
     def has_change_permission(self, request, obj=None):
         return False
+
+
+# Members list for Banks (2026-12-23: "can I get the list today to see" older members).
+# Admin only (password + 6-digit code); the download stays on her computer, never in a repo.
+from django.contrib.auth.admin import UserAdmin as _BaseUserAdmin  # noqa: E402
+from django.contrib.auth.models import User  # noqa: E402
+
+from .accounts import last_activity  # noqa: E402
+
+
+@admin.action(description='Download selected members as a spreadsheet (CSV)')
+def export_members_csv(modeladmin, request, queryset):
+    resp = HttpResponse(content_type='text/csv')
+    resp['Content-Disposition'] = 'attachment; filename=bcn_members.csv'
+    w = csv.writer(resp)
+    w.writerow(['email', 'first_name', 'last_name', 'signed_up', 'last_signed_in', 'last_active',
+                'email_confirmed', 'journey_stage', 'city'])
+    for u in queryset.select_related('profile').order_by('date_joined'):
+        p = getattr(u, 'profile', None)
+        w.writerow(safe_row([u.email, u.first_name, u.last_name, u.date_joined.date().isoformat(),
+                             u.last_login.date().isoformat() if u.last_login else '',
+                             last_activity(u).date().isoformat(),
+                             'yes' if p and p.email_confirmed_at else 'no',
+                             p.get_journey_stage_display() if p else '', p.city if p else '']))
+    return resp
+
+
+admin.site.unregister(User)
+
+
+@admin.register(User)
+class MemberAdmin(_BaseUserAdmin):
+    list_display = ['email', 'first_name', 'last_name', 'date_joined', 'last_login', 'is_staff']
+    list_filter = ['is_staff', 'is_active', 'date_joined', 'last_login']
+    ordering = ['date_joined']
+    date_hierarchy = 'date_joined'
+    actions = [export_members_csv]

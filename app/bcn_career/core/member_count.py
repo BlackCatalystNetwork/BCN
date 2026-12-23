@@ -34,6 +34,9 @@ def counts(now=None):
         'active_7d': _active_since(members, week),
         'active_30d': _active_since(members, month),
         'signed_in_7d': members.filter(last_login__gte=week).count(),
+        # Members who joined over 30 days ago: how many came back this week, how many have gone quiet
+        'returning_7d': _active_since(members.filter(date_joined__lt=month), week),
+        'dormant_30d': members.count() - _active_since(members, month),
     }
 
 
@@ -47,6 +50,10 @@ def body(c):
         f"Active this week: {c['active_7d']} (signed in, added a resume or skills, or got a report)",
         f"Active in the last 30 days: {c['active_30d']}",
         f"Signed in this week: {c['signed_in_7d']}",
+        '',
+        'Older members (joined over 30 days ago)',
+        f"Came back this week: {c['returning_7d']}",
+        f"Not active in the last 30 days: {c['dormant_30d']}",
         '',
         'Staff and admin accounts are not counted. Deleted accounts drop out of every number.',
         'More detail (sign-up to report steps, visits): the Page views page in the app admin.',
