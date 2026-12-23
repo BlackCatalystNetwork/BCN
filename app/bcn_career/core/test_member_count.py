@@ -38,7 +38,8 @@ class MemberCountTests(TestCase):
         self.assertEqual(msg.to, ['info@blackcatalystnetwork.ca'])
         for line in ['Members in total: 4 (3 confirmed their email)', 'New this week: 1',
                      'New in the last 30 days: 2', 'Active this week: 2 (',
-                     'Active in the last 30 days: 3', 'Signed in this week: 1']:
+                     'Active in the last 30 days: 3', 'Signed in this week: 1',
+                     'Came back this week: 1', 'Not active in the last 30 days: 1']:
             self.assertIn(line, msg.body)
         for email in ['new@x.ca', 'month@x.ca', 'old@x.ca', 'idle@x.ca', 'admin@x.ca']:
             self.assertNotIn(email, msg.body)  # totals only
@@ -47,3 +48,18 @@ class MemberCountTests(TestCase):
     def test_off_when_no_address(self):
         call_command('send_member_count', stdout=StringIO())
         self.assertEqual(len(mail.outbox), 0)
+
+
+class MembersAdminExportTests(TestCase):
+    def test_csv_lists_members_oldest_first(self):
+        from django.contrib.admin.sites import site
+        from .admin import export_members_csv
+        old = User.objects.create_user('old@x.ca', 'old@x.ca', 'Longpass123!', first_name='Ola')
+        User.objects.filter(pk=old.pk).update(date_joined=timezone.now() - timedelta(days=200))
+        Profile.objects.create(user=old)
+        User.objects.create_user('new@x.ca', 'new@x.ca', 'Longpass123!', first_name='=cmd')
+        resp = export_members_csv(site._registry[User], None, User.objects.all())
+        rows = resp.content.decode().splitlines()
+        self.assertTrue(rows[0].startswith('email,first_name,last_name,signed_up'))
+        self.assertTrue(rows[1].startswith('old@x.ca,Ola'))
+        self.assertIn("'=cmd", rows[2])  # spreadsheet formulas stay text
