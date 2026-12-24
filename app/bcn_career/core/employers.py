@@ -10,7 +10,7 @@ postings, province lists and labels change. `python3 manage.py check_links` list
 have died or moved (careers pages move often; Grafana, Dropbox and The Humane League did in October 2026).
 """
 
-CHECKED = 'October 2026'
+CHECKED = 'December 2026'
 
 MODELS = [
     ('remote', 'Remote from Canada', 'Work from home in Canada for an employer based abroad.'),
@@ -271,7 +271,7 @@ EMPLOYERS = [
      "Canada's back-office roles sit mainly in Winnipeg (business services, merchant assistant; a Canada Customs Analyst listed Winnipeg/Calgary/Toronto), plus desk-based customer service at prairie sites."),
     ('JBS Canada', 'canada', False,
      ['Admin', 'HR', 'Community'],
-     'https://jobs.jbsfoodsgroup.com/us/en/canada',
+     'https://jobs.jbsfoodsgroup.com/',
      "The strongest Alberta back-office file in the food pass: JBS's own posting text confirms roughly 3,300 Canadian employees, the main plant in Brooks, AB, and a Head Office plus case-ready plant in Calgary."),
     ('Bimbo Canada (Canada Bread)', 'canada', False,
      ['Admin', 'Finance', 'Operations'],
@@ -279,7 +279,7 @@ EMPLOYERS = [
      "Canadian head office in Etobicoke (Toronto), with roughly 16-17 bakeries and 11 distribution centres."),
     ('Swissport Canada', 'canada', False,
      ['Operations'],
-     'https://careers.swissport.com',
+     'https://www.swissport.com/en/careers',
      "Calgary hiring is live (lounge and passenger services roles at YYC), and it operates at 20+ Canadian airports — but be honest: the bulk of hiring is frontline passenger/ramp work on flight-driven shifts, with office roles mainly at station-supervisor level rather than a large admin stream."),
     ('Menzies Aviation (Canada)', 'canada', False,
      ['Admin', 'HR', 'Operations'],
@@ -287,7 +287,7 @@ EMPLOYERS = [
      "The strongest non-frontline evidence among the ground handlers: HR Specialist, Attendance Management and Cargo Office Agent roles in current Canada listings, plus fuel roles at Calgary (YYC) and a GSE Mechanic posting at Edmonton (YEG) needing a 310S/310T licence or 3rd-year apprentice."),
     ('Gate Gourmet', 'canada', False,
      ['Operations', 'Health & care'],
-     'https://www.indeed.com/cmp/Gategroup-6bc18d71',
+     'https://jobs.gategroup.com/',
      "gategroup's airline catering arm, with Canadian flight kitchens in Vancouver, Toronto, Winnipeg and Calgary — including a Transportation Supervisor and a Manager, Quality and Food Safety posting in Calgary, and an Operations Manager in Toronto."),
     ('Newrest Canada', 'canada', False,
      ['Operations'],
