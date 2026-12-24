@@ -8,7 +8,7 @@ from django.utils.http import urlencode
 from core import throttle
 
 from .forms import SuggestCompanyForm
-from .models import AREAS, NORTH, PROVINCES, DirectoryEmployer, _wrap, norm_name
+from .models import AREAS, NORTH, PROVINCES, UNCHECKED_INDUSTRY, DirectoryEmployer, _wrap, norm_name
 
 PAGE_SIZE = 30
 # When "Hiring now" was last counted (from the job alerts behind the list file)
@@ -98,11 +98,15 @@ def directory_view(request):
         order = [SIZE_ORDER] if f['view'] == 'start' else []
         qs = qs.order_by(*order, HIRING_FIRST, KIND_ORDER, LINK_FIRST, 'name')
     page = Paginator(qs, PAGE_SIZE).get_page(request.GET.get('page'))
-    sectors = (DirectoryEmployer.objects.filter(status='listed').exclude(sector='')
-               .values_list('sector', flat=True).distinct().order_by('sector'))
+    sectors = list(DirectoryEmployer.objects.filter(status='listed').exclude(sector='')
+                   .values_list('sector', flat=True).distinct().order_by('sector'))
+    if UNCHECKED_INDUSTRY in sectors:  # honest bucket, but not an industry: keep it last
+        sectors.remove(UNCHECKED_INDUSTRY)
+        sectors.append(UNCHECKED_INDUSTRY)
     from core.faq import breadcrumb_schema
     return render(request, 'directory/directory.html', {
-        'f': f, 'page': page, 'views': views, 'provinces': PROVINCES, 'areas': AREAS, 'sectors': list(sectors),
+        'f': f, 'page': page, 'views': views, 'provinces': PROVINCES, 'areas': AREAS, 'sectors': sectors,
+        'unchecked_industry': UNCHECKED_INDUSTRY,
         'sorts': SORTS, 'hiring_seen': HIRING_SEEN,
         'breadcrumb_schema': breadcrumb_schema(settings.SITE_URL, [
             ('BCN career app', '/'), ('Hiring across Canada', request.path)]),

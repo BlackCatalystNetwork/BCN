@@ -33,6 +33,11 @@ AREAS = [
 ]
 AREA_LABELS = dict(AREAS)
 
+# Honest label for list entries whose industry BCN has not checked yet (Dec 23, 2026 audit:
+# 17,166 public-record entries were filed as "Miscellaneous merchant wholesalers" only because
+# their industry was unknown). Shown as its own industry filter, sorted last.
+UNCHECKED_INDUSTRY = 'Industry not yet checked'
+
 # Never listed, whatever the list file or a visitor says (CLAUDE.md: never contact or mention it)
 BLOCKED_NAMES = re.compile(r'western\s*financial|westernfg|western\s*fg\b', re.I)
 
