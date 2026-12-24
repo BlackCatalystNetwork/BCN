@@ -10,7 +10,7 @@ from pathlib import Path
 
 from django.db import transaction
 
-from .models import AREA_LABELS, BLOCKED_NAMES, PROVINCES, DirectoryEmployer, _wrap, norm_name
+from .models import AREA_LABELS, BLOCKED_NAMES, PROVINCES, UNCHECKED_INDUSTRY, DirectoryEmployer, _wrap, norm_name
 
 DATA_FILE = Path(__file__).resolve().parent / 'data' / 'employers.json.gz'
 FIELDS = ['name', 'norm_name', 'kind', 'sector', 'industry', 'location', 'provinces', 'description',
@@ -22,17 +22,30 @@ _CODES = dict(PROVINCES)
 def _row(e):
     """One entry of the list file (short keys from the preview page) as model fields."""
     url = (e.get('u') or '').strip()
+    sector, industry = e.get('sec') or '', e.get('i') or ''
+    description, tags = e.get('d') or '', list(e.get('t') or [])
+    # Guard against the old placeholder returning in a future list file: entries filed as
+    # miscellaneous wholesalers only because their industry was unknown/guessed/not checked
+    # are labelled honestly and lose the sales/logistics tags that followed the placeholder.
+    # (City-licence wholesalers keep their real wholesale label.)
+    if industry == 'Miscellaneous merchant wholesalers' and 'City business licence' not in description:
+        sector = industry = UNCHECKED_INDUSTRY
+        tags = [t for t in tags if t not in ('sales', 'logi')]
+        description = description.replace(
+            ' Industry not known; listed under wholesale for now.', ' Industry not yet checked.')
+        description = description.replace(
+            'Industry guessed from the company name.', 'Industry not yet checked.')
     return {
         'name': e['n'].strip()[:200],
         'norm_name': norm_name(e['n']),
         'kind': e.get('g') if e.get('g') in ('P', 'A', 'G') else 'P',
-        'sector': (e.get('sec') or '')[:120],
-        'industry': (e.get('i') or '')[:120],
+        'sector': sector[:120],
+        'industry': industry[:120],
         'location': (e.get('l') or '')[:120],
         'provinces': _wrap(p for p in e.get('p') or [] if p in _CODES),
-        'description': (e.get('d') or '')[:300],
+        'description': description[:300],
         'work_sites': (e.get('w') or '')[:200],
-        'areas': _wrap(t for t in e.get('t') or [] if t in AREA_LABELS),
+        'areas': _wrap(t for t in tags if t in AREA_LABELS),
         'careers_url': url[:500] if url.startswith(('https://', 'http://')) else '',
         'openings': max(int(e.get('o') or 0), 0),
         'remote_openings': max(int(e.get('r') or 0), 0),

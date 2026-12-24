@@ -7,7 +7,7 @@ from django.urls import reverse
 
 from .admin import DirectoryEmployerAdmin, list_on_page
 from .importer import DATA_FILE, import_list, load
-from .models import DirectoryEmployer, norm_name
+from .models import UNCHECKED_INDUSTRY, DirectoryEmployer, norm_name
 
 LIST = reverse('employer_directory')
 SUGGEST = reverse('directory_suggest')
@@ -54,6 +54,36 @@ class ImportTests(TestCase):
         self.assertEqual(DirectoryEmployer.objects.get(name='Alpha Credit Union').status, 'rejected')
         self.assertEqual(DirectoryEmployer.objects.get(name='Gamma Inc').status, 'pending')
 
+    def test_unknown_industry_placeholder_is_labelled_not_wholesale(self):
+        # Dec 23, 2026 audit: 17,166 public-record entries sat under wholesale only because
+        # their industry was unknown. They must import as "Industry not yet checked" with
+        # no sales/logistics tags, while a licence-verified wholesaler keeps its label.
+        import_list([
+            entry('Mystery Tech Inc', sec='Wholesale trade', i='Miscellaneous merchant wholesalers',
+                  t=['sales', 'logi'],
+                  d='Major importer in 2024 (Canadian Importers Database). '
+                    'Industry not known; listed under wholesale for now.'),
+            entry('Real Wholesaler Inc', sec='Wholesale trade', i='Miscellaneous merchant wholesalers',
+                  t=['sales', 'logi'], d='City business licence: wholesaler'),
+        ])
+        mystery = DirectoryEmployer.objects.get(name='Mystery Tech Inc')
+        self.assertEqual((mystery.sector, mystery.industry), (UNCHECKED_INDUSTRY, UNCHECKED_INDUSTRY))
+        self.assertEqual(mystery.areas, '')
+        self.assertNotIn('wholesale', mystery.description)
+        real = DirectoryEmployer.objects.get(name='Real Wholesaler Inc')
+        self.assertEqual((real.sector, real.industry),
+                         ('Wholesale trade', 'Miscellaneous merchant wholesalers'))
+
+    def test_list_file_has_no_wholesale_placeholder_left(self):
+        entries = load(DATA_FILE)
+        placeholder = [e for e in entries if e.get('i') == 'Miscellaneous merchant wholesalers'
+                       and 'City business licence' not in (e.get('d') or '')]
+        self.assertEqual(placeholder, [])
+        unchecked = [e for e in entries if e.get('sec') == UNCHECKED_INDUSTRY]
+        self.assertGreater(len(unchecked), 15000)
+        self.assertTrue(all('sales' not in (e.get('t') or []) and 'logi' not in (e.get('t') or [])
+                            for e in unchecked))
+
     def test_only_web_links_are_kept(self):
         import_list([entry('Alpha', u='javascript:alert(1)'), entry('Beta', u='https://beta.ca/careers')])
         self.assertEqual(DirectoryEmployer.objects.get(name='Alpha').careers_url, '')
@@ -90,6 +120,20 @@ class DirectoryPageTests(TestCase):
         self.assertContains(self.client.get(LIST, {'q': 'yellowknife'}), 'Beta Mining')
         self.assertNotContains(self.client.get(LIST, {'area': 'tech'}), 'Beta Mining')
         self.assertContains(self.client.get(LIST, {'kind': 'A'}), 'Beta Mining')
+
+    def test_unchecked_industry_filter_search_and_note(self):
+        import_list([entry('Alpha Credit Union'),
+                     entry('Mystery Tech Inc', sec=UNCHECKED_INDUSTRY, i=UNCHECKED_INDUSTRY, t=[],
+                           d='Federally incorporated. Industry not yet checked.')])
+        # Search by name still finds it; the industry filter groups it honestly, last.
+        self.assertContains(self.client.get(LIST, {'q': 'mystery'}), 'Mystery Tech Inc')
+        r = self.client.get(LIST, {'sector': UNCHECKED_INDUSTRY})
+        self.assertContains(r, 'Mystery Tech Inc')
+        self.assertContains(r, 'we have not checked their industry yet')
+        self.assertNotContains(self.client.get(LIST, {'sector': 'Wholesale trade'}), 'Mystery Tech Inc')
+        self.assertNotContains(self.client.get(LIST, {'area': 'sales'}), 'Mystery Tech Inc')
+        html = self.client.get(LIST).content.decode()
+        self.assertLess(html.index('Finance and insurance'), html.index(UNCHECKED_INDUSTRY))
 
     def test_junk_filters_are_ignored(self):
         r = self.client.get(LIST, {'province': "x' OR 1=1", 'view': 'nope', 'sort': 'nope', 'page': 'abc'})
