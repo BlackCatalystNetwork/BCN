@@ -84,6 +84,19 @@ class ImportTests(TestCase):
         self.assertTrue(all('sales' not in (e.get('t') or []) and 'logi' not in (e.get('t') or [])
                             for e in unchecked))
 
+    def test_job_boards_and_aggregators_are_never_listed(self):
+        # Dec 23, 2026: Talent.com (a job-search aggregator, like Indeed) sat in the list as
+        # an unchecked wholesaler, and Matcha.fm is a job-matching service. The directory
+        # lists employers, so boards stay out even if a future list file re-adds them.
+        # Unrelated names and staffing agencies are not caught.
+        entries = load(DATA_FILE)
+        self.assertFalse([e for e in entries
+                          if e['n'].strip().lower() in ('talent.com inc.', 'matcha.fm')])
+        import_list([entry('TALENT.COM INC.'), entry('Matcha.fm'), entry('Indeed Canada'),
+                     entry('INDEED ALBERTA CORP.'), entry('Randstad Canada')])
+        listed = set(DirectoryEmployer.objects.values_list('name', flat=True))
+        self.assertEqual(listed, {'INDEED ALBERTA CORP.', 'Randstad Canada'})
+
     def test_only_web_links_are_kept(self):
         import_list([entry('Alpha', u='javascript:alert(1)'), entry('Beta', u='https://beta.ca/careers')])
         self.assertEqual(DirectoryEmployer.objects.get(name='Alpha').careers_url, '')
