@@ -94,7 +94,7 @@ Logo and mark files are in `brand/`. On navy or other dark backgrounds, use
 - A recurring cast and simple flat illustration over stock footage.
 - Structure that works for BCN stories: beauty first, then the cost of
   being unseen, then the turn toward community.
-- Source line under every data scene. On screen, say "1,200+" for the
+- Source line under every data scene. On screen, say "1,300+" for the
   employer directory count, not the exact count: since 2026-12-24 it
   shows only companies with a checked careers page.
 

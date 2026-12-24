@@ -81,6 +81,7 @@
     </nav>
 
     <p class="text-sm text-slate-600 mb-4">Showing {{ page.start_index }}–{{ page.end_index }} of {{ page.paginator.count|floatformat:"0g" }} employers</p>
+    {% if f.sector == unchecked_industry %}<p class="text-sm text-slate-600 mb-4">These employers are in BCN's list from public records, but we have not checked their industry yet, so they are not grouped under one. Search still finds them by name and city.</p>{% endif %}
 
     {% if page.object_list %}
     <div class="grid gap-3 sm:grid-cols-2">
