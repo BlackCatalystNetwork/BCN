@@ -64,8 +64,9 @@ class DirectoryPageTests(TestCase):
     def setUp(self):
         import_list([
             entry('Alpha Credit Union', o=4, u='https://alpha.ca/careers', z='S'),
-            entry('Beta Mining', l='Yellowknife, NT', p=['NT'], t=['mine'], g='A'),
-            entry('Gamma Remote', rem=True, p=['ON'], l='Toronto, ON', t=['tech']),
+            entry('Beta Mining', l='Yellowknife, NT', p=['NT'], t=['mine'], g='A', u='https://beta.ca/jobs'),
+            entry('Gamma Remote', rem=True, p=['ON'], l='Toronto, ON', t=['tech'], u='https://gamma.io/careers'),
+            entry('Delta Farms', l='Steinbach, MB', p=['MB'], t=['farm']),
         ])
         DirectoryEmployer.objects.create(name='Pending Co', origin='suggested', status='pending', provinces=',AB,')
 
@@ -77,6 +78,13 @@ class DirectoryPageTests(TestCase):
         self.assertNotContains(r, 'Pending Co')
         self.assertContains(r, 'https://alpha.ca/careers')
         self.assertContains(r, 'Open Government Licence')
+
+    def test_employers_without_a_careers_page_stay_hidden(self):
+        # Banks, 2026-12-24: only companies with a careers page show; the rest stay in the data
+        self.assertTrue(DirectoryEmployer.objects.filter(name='Delta Farms', status='listed').exists())
+        self.assertNotContains(self.client.get(LIST), 'Delta Farms')
+        self.assertNotContains(self.client.get(LIST, {'q': 'steinbach'}), 'Delta Farms')
+        self.assertContains(self.client.get(LIST), 'of 3 employers')
 
     def test_filters(self):
         self.assertNotContains(self.client.get(LIST, {'province': 'ON'}), 'Alpha Credit Union')
@@ -155,10 +163,16 @@ class SuggestTests(TestCase):
         self.assertEqual(DirectoryEmployer.objects.get().times_suggested, 2)
 
     def test_already_listed_company_is_not_queued(self):
-        import_list([entry('Prairie Books Co')])
+        import_list([entry('Prairie Books Co', u='https://prairiebooks.ca/careers')])
         r = self.client.post(SUGGEST, suggestion(name='Prairie Books Company'))
         self.assertRedirects(r, SUGGEST + '?sent=listed')
         self.assertEqual(DirectoryEmployer.objects.filter(origin='suggested').count(), 0)
+
+    def test_hidden_company_without_a_careers_page_can_still_be_suggested(self):
+        import_list([entry('Prairie Books Co')])
+        r = self.client.post(SUGGEST, suggestion())
+        self.assertRedirects(r, SUGGEST + '?sent=1')
+        self.assertEqual(DirectoryEmployer.objects.filter(origin='suggested').count(), 1)
 
     def test_links_and_markup_are_refused_in_text_fields(self):
         for field, value in [('name', 'Visit www.spam.biz now'), ('name', '<b>Acme</b>'),
@@ -211,6 +225,11 @@ class ReviewTests(TestCase):
         s.refresh_from_db()
         self.assertEqual(s.status, 'pending')
         s.review_notes = 'Own site prairiebooks.ca with info@ address; Lethbridge Chamber member.'
+        s.save()
+        list_on_page(self.ma, self._request(), DirectoryEmployer.objects.filter(pk=s.pk))
+        s.refresh_from_db()
+        self.assertEqual(s.status, 'pending')  # no careers page yet
+        s.careers_url = 'https://prairiebooks.ca/careers'
         s.save()
         list_on_page(self.ma, self._request(), DirectoryEmployer.objects.filter(pk=s.pk))
         s.refresh_from_db()

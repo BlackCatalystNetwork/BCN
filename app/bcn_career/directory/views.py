@@ -29,7 +29,6 @@ KIND_ORDER = Case(When(kind='P', then=Value(0)), When(kind='A', then=Value(1)), 
 SIZE_ORDER = Case(When(size='S', then=Value(0)), When(size='M', then=Value(1)), When(size='U', then=Value(2)),
                   default=Value(3), output_field=IntegerField())
 HIRING_FIRST = Case(When(openings__gt=0, then=Value(0)), default=Value(1), output_field=IntegerField())
-LINK_FIRST = Case(When(careers_url='', then=Value(1)), default=Value(0), output_field=IntegerField())
 
 
 def _filters(request):
@@ -56,8 +55,13 @@ def _filters(request):
     return f
 
 
+def _shown():
+    """Listed employers with a careers page. The rest stay in the data, hidden (Banks, 2026-12-24)."""
+    return DirectoryEmployer.objects.filter(status='listed').exclude(careers_url='')
+
+
 def _base(f):
-    qs = DirectoryEmployer.objects.filter(status='listed')
+    qs = _shown()
     if f['q']:
         for word in f['q'].split()[:5]:
             qs = qs.filter(Q(name__icontains=word) | Q(industry__icontains=word) | Q(location__icontains=word)
@@ -96,9 +100,9 @@ def directory_view(request):
         qs = qs.order_by('-openings', 'name')
     else:
         order = [SIZE_ORDER] if f['view'] == 'start' else []
-        qs = qs.order_by(*order, HIRING_FIRST, KIND_ORDER, LINK_FIRST, 'name')
+        qs = qs.order_by(*order, HIRING_FIRST, KIND_ORDER, 'name')
     page = Paginator(qs, PAGE_SIZE).get_page(request.GET.get('page'))
-    sectors = (DirectoryEmployer.objects.filter(status='listed').exclude(sector='')
+    sectors = (_shown().exclude(sector='')
                .values_list('sector', flat=True).distinct().order_by('sector'))
     from core.faq import breadcrumb_schema
     return render(request, 'directory/directory.html', {
@@ -122,7 +126,7 @@ def _record(data):
     """Adds the suggestion to the review queue, or counts it again if it's already there."""
     name_key = norm_name(data['name'])
     provinces = _wrap([data['province']])
-    if DirectoryEmployer.objects.filter(norm_name=name_key, status='listed').exists():
+    if _shown().filter(norm_name=name_key).exists():
         return 'listed'
     existing = DirectoryEmployer.objects.filter(norm_name=name_key, origin='suggested', provinces=provinces).first()
     if existing:

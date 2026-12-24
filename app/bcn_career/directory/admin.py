@@ -14,10 +14,13 @@ FIELDSETS = [
 
 @admin.action(description='List on the page (needs your check in the notes)')
 def list_on_page(modeladmin, request, queryset):
-    listed, skipped = 0, []
+    listed, skipped, no_link = 0, [], []
     for obj in queryset:
         if BLOCKED_NAMES.search(obj.name) or (obj.origin == 'suggested' and not obj.review_notes.strip()):
             skipped.append(obj.name)
+            continue
+        if not obj.careers_url:
+            no_link.append(obj.name)
             continue
         obj.status = 'listed'
         obj.save()
@@ -26,6 +29,9 @@ def list_on_page(modeladmin, request, queryset):
         modeladmin.message_user(request, f'Listed {listed}.')
     if skipped:
         modeladmin.message_user(request, 'Not listed until you log your check in Review notes: ' + ', '.join(skipped[:10]),
+                                level=messages.WARNING)
+    if no_link:
+        modeladmin.message_user(request, 'Not listed until you add their careers page: ' + ', '.join(no_link[:10]),
                                 level=messages.WARNING)
 
 
