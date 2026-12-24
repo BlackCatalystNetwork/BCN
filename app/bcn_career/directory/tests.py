@@ -143,9 +143,10 @@ class DirectoryPageTests(TestCase):
         self.assertContains(self.client.get(LIST, {'kind': 'A'}), 'Beta Mining')
 
     def test_unchecked_industry_filter_search_and_note(self):
-        import_list([entry('Alpha Credit Union'),
+        import_list([entry('Alpha Credit Union', u='https://alpha.ca/careers'),
                      entry('Mystery Tech Inc', sec=UNCHECKED_INDUSTRY, i=UNCHECKED_INDUSTRY, t=[],
-                           d='Federally incorporated. Industry not yet checked.')])
+                           d='Federally incorporated. Industry not yet checked.',
+                           u='https://mystery.ca/careers')])
         # Search by name still finds it; the industry filter groups it honestly, last.
         self.assertContains(self.client.get(LIST, {'q': 'mystery'}), 'Mystery Tech Inc')
         r = self.client.get(LIST, {'sector': UNCHECKED_INDUSTRY})
