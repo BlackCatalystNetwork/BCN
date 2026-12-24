@@ -38,8 +38,21 @@ AREA_LABELS = dict(AREAS)
 # their industry was unknown). Shown as its own industry filter, sorted last.
 UNCHECKED_INDUSTRY = 'Industry not yet checked'
 
-# Never listed, whatever the list file or a visitor says (CLAUDE.md: never contact or mention it)
-BLOCKED_NAMES = re.compile(r'western\s*financial|westernfg|western\s*fg\b', re.I)
+# Never listed, whatever the list file or a visitor says (CLAUDE.md: never contact or mention it).
+# Job boards and aggregators are also kept out: this directory lists employers, and a board's
+# listings are other employers' jobs (Banks, 2026-12-23, on Talent.com). Patterns are anchored
+# to the exact brands so unrelated names (e.g. "Indeed Alberta Corp.") and staffing agencies,
+# which do place workers with employers, are not caught.
+BLOCKED_NAMES = re.compile(
+    r'western\s*financial|westernfg|western\s*fg\b'
+    r'|^(?:talent\.com|matcha\.fm|glassdoor|ziprecruiter|workopolis|careerbuilder|'
+    r'simply\s*hired|jooble|adzuna|jora|neuvoo|careerjet|jobrapido|jobboom|eluta|wowjobs|'
+    r'careerowl|workbc|saskjobs|jobs\.ca)\b'
+    r'|^indeed(?:\s+(?:canada|inc|corp|corporation))*\s*\.?$'
+    r'|^linkedin(?:\s+(?:canada|inc|corp|corporation))*\s*\.?$'
+    r'|^monster\s+(?:canada|worldwide)\b'
+    r'|^job\s*bank(?:\s+canada)?\s*\.?$',
+    re.I)
 
 _SUFFIXES = re.compile(r'\b(inc|incorporated|ltd|limited|ltee|corp|corporation|co|company|llc|lp|ulc)\b')
 
