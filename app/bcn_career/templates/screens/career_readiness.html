@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Career readiness: prepare for Canadian jobs | BCN{% endblock %}
+{% block meta_description %}Prepare for Canadian job applications, interviews, referrals and wage discussions with free checklists and a downloadable job tracker.{% endblock %}
+{% block extra_head %}<script type="application/ld+json">{{ tool_schema }}</script>{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-10 sm:py-16">
+  <a href="{% url 'landing' %}" class="text-sm font-semibold text-bcn-green underline">Career app home</a>
+  <h1 class="mt-4 text-3xl sm:text-4xl font-bold text-bcn-navy">Prepare for your job search in Canada</h1>
+  <p class="mt-4 text-lg text-slate-700">Know which roles you want? Use this checklist to prepare for applications, interviews and conversations with people in your field. No account needed.</p>
+  <p class="mt-3 text-sm text-bcn-muted">These are preparation steps, not a hiring assessment or a promise of an interview or referral.</p>
+  <div class="mt-8 space-y-5">
+    <section class="bg-white border border-bcn-line rounded-xl p-5 sm:p-6" aria-labelledby="target-heading">
+      <h2 id="target-heading" class="text-xl font-bold text-bcn-navy">Choose your target role</h2>
+      <ul class="mt-3 list-disc pl-5 space-y-2 text-slate-700">
+        <li>Compare actual job descriptions and note the skills, seniority and qualifications they ask for.</li>
+        <li>Separate skills you can demonstrate now from those you still need to learn.</li>
+        <li>Check whether a professional licence is required before applying. Explore related roles while you qualify.</li>
+      </ul>
+      <div class="mt-3 flex flex-wrap gap-4">
+        <a href="{% url 'job_titles' %}" class="text-bcn-green font-semibold underline">Find my Canadian job title</a>
+        <a href="{% url 'skills_by_role' %}" class="text-bcn-green font-semibold underline">Skills by role</a>
+        <a href="{% url 'work_while_you_qualify' %}" class="text-bcn-green font-semibold underline">Jobs while you qualify</a>
+      </div>
+    </section>
+    <section class="bg-white border border-bcn-line rounded-xl p-5 sm:p-6" aria-labelledby="apply-heading">
+      <h2 id="apply-heading" class="text-xl font-bold text-bcn-navy">Prepare your application</h2>
+      <ul class="mt-3 list-disc pl-5 space-y-2 text-slate-700">
+        <li>Use a separate targeted resume for each role family.</li>
+        <li>Match the posting with examples you can explain; do not add skills you have not used.</li>
+        <li>Keep the original job posting and a copy of the resume you submitted.</li>
+      </ul>
+      <div class="mt-3 flex flex-wrap gap-4">
+        <a href="{% url 'resume_check' %}" class="text-bcn-green font-semibold underline">Check my resume</a>
+        <a href="{% static 'downloads/BCN-job-tracker-template.xlsx' %}" download class="text-bcn-green font-semibold underline">Download free job tracker (Excel)</a>
+      </div>
+      <p class="mt-3 text-sm text-bcn-muted">The tracker is a file you keep yourself; there is no new account data or application history stored by this page.</p>
+    </section>
+    <section class="bg-white border border-bcn-line rounded-xl p-5 sm:p-6" aria-labelledby="interview-heading">
+      <h2 id="interview-heading" class="text-xl font-bold text-bcn-navy">Practise role-specific interview answers</h2>
+      <p class="mt-3 text-slate-700">Pick a question below. Describe the situation, your responsibility, what you did and the result. Use only examples you can substantiate.</p>
+      <div class="mt-5 rounded-xl border border-bcn-line bg-white p-4">
+        <h3 class="text-lg font-bold text-bcn-navy">Practise with an AI assistant</h3>
+        <p class="mt-2 text-slate-700">Don't wait until an interview is booked. Use an AI assistant to simulate an interview, practise answering questions and identify where your examples need more detail. Choose whichever tool you already have access to.</p>
+        <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-2" aria-label="AI assistants">
+          <li><a href="https://claude.ai/" class="font-semibold text-bcn-green underline">Claude</a></li>
+          <li><a href="https://gemini.google.com/" class="font-semibold text-bcn-green underline">Gemini</a></li>
+          <li><a href="https://chatgpt.com/" class="font-semibold text-bcn-green underline">ChatGPT</a></li>
+        </ul>
+        <h4 class="mt-4 font-semibold text-bcn-navy">Copy this prompt</h4>
+        <blockquote class="mt-2 border-l-4 border-bcn-green pl-4 text-slate-700">Act as my interview practice partner for [target role]. I will provide the public job description and an anonymized summary of my experience. Ask one relevant question at a time and wait for my answer. Ask realistic follow-up questions. After each answer, tell me what was clear, what evidence is missing and how I could improve. At the end, suggest three skills or examples to practise. Do not invent experience, qualifications or results for me.</blockquote>
+        <p class="mt-3 text-sm text-slate-700">Practise aloud if you can, then ask the assistant to challenge unclear answers. Check its advice against the actual job description. Do not share your SIN, personal contact details, confidential work materials, client information or unredacted resumes. AI feedback is not a hiring decision. Use AI to prepare, not to answer secretly during a live assessment.</p>
+        <p class="mt-2 text-xs text-bcn-muted">External AI assistants have their own account, privacy and pricing terms. BCN does not send your career report to them.</p>
+      </div>
+      <h3 class="mt-5 text-lg font-bold text-bcn-navy">Sample questions by role family</h3>
+      <div class="mt-4 space-y-2">
+        <details class="border border-bcn-line rounded-lg p-3"><summary class="cursor-pointer font-semibold text-bcn-navy">Business analysis and project delivery</summary><ul class="mt-2 list-disc pl-5 text-slate-700 space-y-1"><li>How did you clarify conflicting stakeholder requirements?</li><li>Describe a process gap you found and how you measured the change.</li><li>How did you confirm that a solution met its requirements?</li></ul></details>
+        <details class="border border-bcn-line rounded-lg p-3"><summary class="cursor-pointer font-semibold text-bcn-navy">Finance, risk and operations</summary><ul class="mt-2 list-disc pl-5 text-slate-700 space-y-1"><li>How did you investigate an inconsistency in a report?</li><li>Describe a time you identified a process or control weakness.</li><li>How did you explain your recommendation to a decision-maker?</li></ul></details>
+        <details class="border border-bcn-line rounded-lg p-3"><summary class="cursor-pointer font-semibold text-bcn-navy">Healthcare and regulated professions</summary><ul class="mt-2 list-disc pl-5 text-slate-700 space-y-1"><li>How have you worked within your professional scope and escalated uncertainty?</li><li>Describe a time you protected sensitive information.</li><li>How would you explain your qualifications and current Canadian licensing status accurately?</li></ul></details>
+        <details class="border border-bcn-line rounded-lg p-3"><summary class="cursor-pointer font-semibold text-bcn-navy">Communications, customer service and other roles</summary><ul class="mt-2 list-disc pl-5 text-slate-700 space-y-1"><li>How did you understand what a customer or stakeholder needed?</li><li>Describe a difficult conversation and how you resolved it.</li><li>How did you evaluate whether your work helped?</li></ul></details>
+      </div>
+      <a href="{{ website }}/resources/prepare-for-canadian-job-interviews/" class="mt-4 inline-block text-bcn-green font-semibold underline">Read the interview preparation guide</a>
+    </section>
+    <section class="bg-white border border-bcn-line rounded-xl p-5 sm:p-6" aria-labelledby="wage-heading">
+      <h2 id="wage-heading" class="text-xl font-bold text-bcn-navy">Research salary expectations</h2>
+      <p class="mt-3 text-slate-700">Compare wages for the occupation and location. Consider seniority, hours, benefits and whether the role is permanent or a contract. Use a range that reflects the role and your experience rather than one fixed number.</p>
+      <div class="mt-3 flex flex-wrap gap-4">
+        <a href="https://www.jobbank.gc.ca/trend-analysis/search-wages" class="text-bcn-green font-semibold underline">Compare wages on Government of Canada Job Bank</a>
+        <a href="{{ website }}/resources/salary-expectations-in-canada/" class="text-bcn-green font-semibold underline">Prepare for salary conversations</a>
+      </div>
+    </section>
+    <section class="bg-white border border-bcn-line rounded-xl p-5 sm:p-6" aria-labelledby="referral-heading">
+      <h2 id="referral-heading" class="text-xl font-bold text-bcn-navy">Get referral-ready</h2>
+      <ul class="mt-3 list-disc pl-5 space-y-2 text-slate-700">
+        <li>Identify a specific opening and check that you meet its essential requirements.</li>
+        <li>Have a relevant resume and two or three examples of your work ready.</li>
+        <li>Ask for advice or a referral respectfully. Let the other person decline; never expect a referral or share someone else's contact without permission.</li>
+      </ul>
+      <div class="mt-3 flex flex-wrap gap-4">
+        <a href="{% if user.is_authenticated %}{% url 'network' %}{% else %}{% url 'login' %}{% endif %}" class="text-bcn-green font-semibold underline"> {% if user.is_authenticated %}Explore member directory{% else %}Sign in to explore the member directory{% endif %}</a>
+        <a href="{{ website }}/resources/how-to-ask-for-a-job-referral-in-canada/" class="text-bcn-green font-semibold underline">Read the referral guide</a>
+      </div>
+      <p class="mt-3 text-sm text-bcn-muted">The directory is opt-in. People decide whether they are able to help; BCN does not guarantee introductions.</p>
+    </section>
+    <section class="bg-white border border-bcn-line rounded-xl p-5 sm:p-6" aria-labelledby="safe-heading">
+      <h2 id="safe-heading" class="text-xl font-bold text-bcn-navy">Check unfamiliar job offers</h2>
+      <p class="mt-3 text-slate-700">Verify the posting through the employer's official careers site or published contact details. Do not send money, move funds for a recruiter, install unfamiliar software, or send identity documents to an unverified contact.</p>
+      <div class="mt-3 flex flex-wrap gap-4">
+        <a href="https://antifraudcentre.ca/scams-fraudes/job-emploi-eng.htm" class="text-bcn-green font-semibold underline">Canadian Anti-Fraud Centre: job fraud</a>
+        <a href="{{ website }}/resources/how-to-spot-job-scams-in-canada/" class="text-bcn-green font-semibold underline">Read the job scam checklist</a>
+      </div>
+    </section>
+  </div>
+  <div class="mt-8 border-t border-bcn-line pt-5">
+    <h2 class="text-lg font-bold text-bcn-navy">Still deciding what to do next?</h2>
+    <p class="mt-2 text-slate-700">Compare possible career transitions, review your skills, and speak to someone in your field before paying for training.</p>
+    <a href="{{ website }}/resources/how-to-evaluate-a-career-change-in-canada/" class="mt-3 inline-block font-semibold text-bcn-green underline">Plan a career change</a>
+    <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="mt-5 block w-fit bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold rounded-xl px-5 py-3">Get my career report</a>
+  </div>
+</div>
+{% endblock %}

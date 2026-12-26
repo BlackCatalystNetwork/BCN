@@ -143,7 +143,7 @@ def resume_template_view(request):
 # Public pages search engines may list. Everything personal stays out of robots.txt's allow list.
 # Sign-up and sign-in pages stay out (AEO/SEO handover, 2026-10-24)
 SITEMAP_PAGES = ['landing', 'before_you_arrive', 'employer_directory', 'emerging', 'hiring_from_canada', 'resume_template', 'resume_check',
-                 'job_titles', 'skills_by_role', 'work_while_you_qualify', 'privacy', 'terms']
+                 'job_titles', 'skills_by_role', 'work_while_you_qualify', 'career_readiness', 'privacy', 'terms']
 # /forgot-password/ and the suggest page are not disallowed here: they carry a noindex meta tag instead,
 # which crawlers can only honour if they may fetch the page (SEO audit, 2026-12-14). /reset/ stays
 # disallowed because its addresses carry a token.
@@ -163,8 +163,9 @@ def robots_txt(request):
 # engines learn to ignore dates like that. So the dates live here instead. When you change a page's
 # content (its template or the data behind it), move its date to that day in the same change.
 SITEMAP_LASTMOD = {
-    'landing': '2026-12-14',
-    'before_you_arrive': '2026-12-14',
+    'landing': '2026-12-26',
+    'career_readiness': '2026-12-26',
+    'before_you_arrive': '2026-12-26',
     'employer_directory': '2026-12-14',
     'emerging': '2026-12-14',
     'hiring_from_canada': '2026-12-12',
@@ -226,7 +227,8 @@ LANDING_TOOL_LINKS = [('before_you_arrive', 'Moving to Canada? Start here'),
                       ('resume_check', 'Free Canadian resume check'),
                       ('skills_by_role', 'Skills needed for Canadian jobs'),
                       ('work_while_you_qualify', 'Jobs while you get licensed'),
-                      ('emerging', 'Emerging careers in Canada')]  # resume template stays off the homepage body (Banks)
+                      ('emerging', 'Emerging careers in Canada'),
+                      ('career_readiness', 'Prepare for your job search')]  # resume template stays off the homepage body (Banks)
 
 
 def landing(request):

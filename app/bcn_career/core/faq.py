@@ -109,6 +109,7 @@ def organization_schema(site_url):
 # The app's free public tools: name and one-line description. Used for their WebApplication schema and
 # llms.txt, so both say the same thing. Plain facts only: no figures, salaries or promised outcomes.
 FREE_TOOLS = {
+    'career_readiness': ('Career readiness hub', 'Prepare for applications, interviews, wage research and referrals; download a job tracker. No account needed.'),
     'app': ('BCN career app',
             'Upload your resume or list your skills to see the Canadian roles you fit, your skill gaps and next '
             'steps. Free, for Black professionals and skilled newcomers in Canada or planning to move here.'),
