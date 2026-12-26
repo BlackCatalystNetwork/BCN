@@ -15,6 +15,7 @@ from django.urls import reverse
 
 from .faq import FREE_TOOLS, breadcrumb_schema, faq_schema, free_tool_schema, seo_title
 from .models import JobTitle
+from .role_guide_links import guides_for_role
 from .normalize import TITLE_EQUIVALENTS, find_title
 
 MAX_QUERY = 80
@@ -137,6 +138,7 @@ def role_skills_view(request, slug):
         'breadcrumb_schema': breadcrumb_schema(settings.SITE_URL, [
             ('BCN career app', '/'), ('Skills by role', reverse('skills_by_role')), (name, request.path)]),
         'work_while_you_qualify_url': qualify_page_url(job.id),
+        'career_guides': guides_for_role(job.id),
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': f'The skills Canadian employers ask for in {name} jobs, from Black Catalyst Network:',
         'faq_schema': role_skills_faq(name, job.core_skills),

@@ -65,6 +65,17 @@
     <p class="mb-6"><a href="{{ work_while_you_qualify_url }}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark underline">Work you can start while you qualify</a></p>
     {% endif %}
 
+    {% if career_guides %}
+    <section class="bg-white border border-bcn-line rounded-xl p-6 mb-6" aria-labelledby="career-guides-heading">
+      <h2 id="career-guides-heading" class="text-bcn-navy font-bold text-xl mb-3">Career guides and member stories</h2>
+      <ul class="space-y-2">
+        {% for guide in career_guides %}
+        <li><a href="{{ guide.url }}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark underline">{{ guide.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
     <div class="bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center mb-8">
       <p class="text-bcn-navy font-semibold mb-4">See how close you are</p>
       <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">Check my match →</a>

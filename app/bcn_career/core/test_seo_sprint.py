@@ -195,3 +195,26 @@ class FunnelTests(TestCase):
         html = r.content.decode()
         self.assertIn('Got a career report', html)
         self.assertNotIn('a@example.com', html)
+
+class GuideCrossLinkTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_jobs', verbosity=0)
+
+    def test_mapped_roles_link_to_relevant_website_guides(self):
+        from .career_paths import CAREER_PATHS
+        from .role_guide_links import ADDITIONAL_GUIDES
+        from .skills_by_role import role_slug
+        from django.conf import settings
+        pairs = [(role, path['source']['guide']) for path in CAREER_PATHS
+                 for role in path['app_role_ids'][:1]]
+        pairs += [(role, path) for role, guides in ADDITIONAL_GUIDES.items() for _, path in guides]
+        for role, path in pairs:
+            response = self.client.get(reverse('role_skills', args=[role_slug(role)]))
+            self.assertContains(response, settings.WEBSITE_URL.rstrip('/') + path)
+
+    def test_tools_explain_their_purpose_and_link_to_website_guides(self):
+        from django.conf import settings
+        base = settings.WEBSITE_URL.rstrip('/')
+        self.assertContains(self.client.get(reverse('resume_check')), base + '/tools/canadian-resume-checker/')
+        self.assertContains(self.client.get(reverse('job_titles')), base + '/tools/canadian-job-titles-lookup/')
