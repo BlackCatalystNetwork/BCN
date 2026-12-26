@@ -196,6 +196,20 @@ Mostly flat. Cards on the website carry a soft navy-tinted shadow (`0 10px 30px 
 - **Don't** invent figures, names, partners or results. Only facts Banks has cleared go on a page.
 - **Don't** load scripts, fonts or embeds from another site without adding them to the Content-Security-Policy first.
 
+## Webinar flyers and photos
+
+Webinar flyers follow the template of the January 2027 set, so a run of them reads as BCN at a glance:
+- 640x800 (4:5), one solid brand background per flyer: navy, dark green, blue or brown. No gradients.
+- White headline with the key words on a gold block; the date and time in a box, always in Alberta time.
+- The speaker as a cut-out photo with their name and role (no photo for a speaker who presents off camera).
+- One gold "Sign up free" button, the BCN mark, and blackcatalystnetwork.ca. Say "online", never the meeting tool, and never print the meeting link.
+
+Photos:
+- Each guide has its own cover, never another guide's (1200x675 JPEG, under ~150 KB; `npm test` checks this).
+- Alt text says what is in the photo, not a mood or a story ("a person at a laptop", not "a smiling member"). Check it against the photo.
+- No stock face next to member stories: use hands, a scene or no photo, so no model reads as a member.
+- The career app uses no stock photos: sample results and the product itself carry the screens.
+
 ## Homepage and career results layout
 
 The job-seeker homepage is the editorial entry point to BCN. Its navy hero uses an edge-to-edge, unfiltered existing photo, a large single-colour headline (up to 4.25rem), the existing gold primary action, and a quieter underlined secondary action. The career journey and four free tools use flat bordered cards on warm white (#faf9f6), rather than deep shadows or a second image beside the tools. Their headings do not need the decorative gold underline. All other page templates retain the general design rules above.
