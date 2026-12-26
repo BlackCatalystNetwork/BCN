@@ -16,6 +16,9 @@ class CareerReadinessTests(TestCase):
         response = self.client.get(reverse('career_readiness'))
         self.assertContains(response, 'Practise with an AI assistant')
         self.assertContains(response, 'Ask one relevant question at a time')
+        self.assertContains(response, 'Upload or paste the public job description')
+        self.assertContains(response, 'rate it from 1 to 5')
+        self.assertContains(response, 'Use any AI assistant you have handy.')
         for url in ('https://claude.ai/', 'https://gemini.google.com/', 'https://chatgpt.com/'):
             self.assertContains(response, 'href="' + url + '"')
         self.assertContains(response, 'BCN does not send your career report to them.')
