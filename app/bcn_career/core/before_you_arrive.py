@@ -21,6 +21,7 @@ STAGES = [
     ('Prepare before you arrive', [
         ('resume_check', 'Check my resume', 'What Canadian employers leave out of a resume. No account needed.'),
         ('resume_template', 'Get a Canadian resume template', 'Word templates that hiring software can read.'),
+        ('career_readiness', 'Prepare for applications and interviews', 'A practical checklist, wage research and referral guidance.'),
         ('work_while_you_qualify', 'Jobs while you get licensed',
          'For licensed professions: roles you can start before you have a Canadian licence.'),
     ]),
