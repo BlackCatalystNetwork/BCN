@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Free Canadian resume check | BCN{% endblock %}
+{% block title %}Free Canadian resume checker online | BCN{% endblock %}
 {% block og_title %}Free Canadian resume check | Black Catalyst Network{% endblock %}
 {% block meta_description %}Check your resume for what Canadian employers leave out: date of birth, photo, ID numbers, state of origin, length and more. Free, no account, and your file is never kept.{% endblock %}
 {% block og_description %}Check your resume for what Canadian employers leave out. Free, no account, and your file is never kept.{% endblock %}
@@ -10,7 +10,9 @@
 {% block content %}
 <div class="min-h-screen flex flex-col items-center justify-center px-6 py-12 animate-fade-in">
   <div class="w-full max-w-lg">
-    <h1 class="text-2xl font-bold text-bcn-navy mb-8 text-center">Check your resume</h1>
+    <h1 class="text-2xl font-bold text-bcn-navy mb-8 text-center">Free Canadian resume check</h1>
+    <p class="text-slate-700 mb-4">Upload a PDF or Word resume to check for common Canadian resume issues, including personal details that should be left out, layout and wording. This is a checklist, not an employer's hiring decision or a guarantee of ATS compatibility.</p>
+    <p class="text-slate-700 text-sm mb-6">No account needed. Your file is not kept by this free check.</p>
 
     {% if error %}
     <div class="bg-red-50 border border-red-200 rounded-xl p-4 mb-6">
@@ -48,6 +50,7 @@
     <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-6 text-sm">
       <a href="{% url 'resume_template' %}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Resume template</a>
       <a href="{% url 'job_titles' %}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Job titles in Canada</a>
+      <a href="{{ website_url }}/tools/canadian-resume-checker/" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark underline">What the resume check looks for</a>
       <a href="{{ website_url }}/resources/how-to-convert-your-nigerian-resume-to-canadian-format/" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Canadian resume guide</a>
       <a href="{{ website_url }}/resources/choose-an-ai-tool-for-your-resume/" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">AI tools for your resume</a>
       {% if user.is_authenticated %}
