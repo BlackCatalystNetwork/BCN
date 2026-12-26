@@ -12,6 +12,14 @@ class CareerReadinessTests(TestCase):
         self.assertContains(response, 'jobbank.gc.ca/trend-analysis/search-wages')
         self.assertContains(response, 'antifraudcentre.ca/scams-fraudes/job-emploi-eng.htm')
 
+    def test_ai_practice_resources(self):
+        response = self.client.get(reverse('career_readiness'))
+        self.assertContains(response, 'Practise with an AI assistant')
+        self.assertContains(response, 'Ask one relevant question at a time')
+        for url in ('https://claude.ai/', 'https://gemini.google.com/', 'https://chatgpt.com/'):
+            self.assertContains(response, 'href="' + url + '"')
+        self.assertContains(response, 'BCN does not send your career report to them.')
+
     def test_linked_and_discoverable(self):
         path = reverse('career_readiness')
         for page in ('landing', 'before_you_arrive'):
